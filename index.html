@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Favorite Strategy Reports</title>
+  <style>
+    :root { --bg:#f6f1e8; --panel:#fffdf8; --ink:#182028; --muted:#596575; --line:#ddd5c8; --accent:#0f766e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",sans-serif; background:linear-gradient(180deg,#efe3cf 0%, var(--bg) 260px); color:var(--ink); }
+    .wrap { max-width:1100px; margin:0 auto; padding:28px 22px 56px; }
+    .hero,.panel { background:var(--panel); border:1px solid var(--line); border-radius:18px; box-shadow:0 10px 30px rgba(24,32,40,.06); }
+    .hero { padding:24px; }
+    .panel { padding:22px; margin-top:16px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:16px; }
+    .card { border:1px solid var(--line); border-radius:16px; padding:18px; background:#fffaf1; }
+    h1,h2,h3 { margin:0 0 12px; }
+    p,li { line-height:1.7; }
+    a { color:var(--accent); text-decoration:none; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:999px; background:rgba(15,118,110,.08); border:1px solid rgba(15,118,110,.18); margin-right:10px; margin-top:8px; }
+    code { background:#f2ede5; padding:2px 6px; border-radius:6px; }
+    @media (max-width:720px) { .grid { grid-template-columns:1fr; } .wrap { padding:18px 14px 42px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Favorite Strategy Reports</h1>
+      <p>This public site contains report HTML and summary pages only. Strategy code, research scripts, py backups, and internal references remain in the internal team repository.</p>
+      <p>Currently included: <code>F001 Jail Rabbit</code> and <code>F024 RnD Management v04</code>.</p>
+    </section>
+    <section class="panel">
+      <h2>Reports</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>F001 Jail Rabbit</h3>
+          <p>Includes the baseline vs v03 comparison and the baseline/v03 Finlab standard reports.</p>
+          <a class="btn" href="./f001/">Open comparison</a>
+          <a class="btn" href="./f001/f001_jail_rabbit_baseline_report.html">Baseline report</a>
+          <a class="btn" href="./f001/f001_jail_rabbit_v03_report.html">V03 report</a>
+        </div>
+        <div class="card">
+          <h3>F024 RnD Management v04</h3>
+          <p>Includes the baseline / old v02 / v04 comparison and the baseline/v04 Finlab standard reports.</p>
+          <a class="btn" href="./f024/">Open comparison</a>
+          <a class="btn" href="./f024/f024_baseline_finlab_standard_report.html">Baseline report</a>
+          <a class="btn" href="./f024/f024_v04_finlab_standard_report.html">V04 report</a>
+        </div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Public / Internal Boundary</h2>
+      <ul>
+        <li>This public site keeps HTML reports and reading entry points only.</li>
+        <li>Strategy code, optimization scripts, py backups, and internal references are not published here.</li>
+        <li>Push this folder to your own GitHub repo and enable GitHub Pages to share it publicly.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

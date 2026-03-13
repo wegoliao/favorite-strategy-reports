@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>F001 Baseline vs V03</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --panel: #fffdf8;
+      --ink: #182028;
+      --muted: #5a6472;
+      --line: #ddd5c8;
+      --good: #166534;
+      --warn: #9a3412;
+      --bad: #991b1b;
+      --accent: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(180deg, #efe3cf 0%, var(--bg) 260px);
+      color: var(--ink);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 22px 56px; }
+    .hero, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(24, 32, 40, 0.06);
+    }
+    .hero {
+      padding: 24px;
+      background: linear-gradient(140deg, rgba(15,118,110,.12), rgba(255,253,248,.96));
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 30px; }
+    .hero p { margin: 8px 0 0; color: var(--muted); line-height: 1.7; }
+    .links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .links a {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--accent);
+      background: rgba(15,118,110,.08);
+      border: 1px solid rgba(15,118,110,.18);
+    }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+    .card {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid var(--line);
+    }
+    .card .k { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .card .v { margin-top: 8px; font-size: 26px; font-weight: 700; }
+    .panel { margin-top: 16px; padding: 22px; }
+    h2 { margin: 0 0 12px; font-size: 22px; }
+    p.note { color: var(--muted); line-height: 1.7; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+    .good { color: var(--good); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+    .bad { color: var(--bad); font-weight: 700; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .wrap { padding: 18px 14px 42px; }
+      .panel, .hero { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>F001 Jail Rabbit: Baseline vs V03</h1>
+      <p>這份只比較原始 baseline 與目前保留中的最新 v03。舊的 v02 不再放進收藏夾主視圖，因為它的「提前 1 個交易日出場」已經被取消，現在主線是 v03 的「結束日出場」。</p>
+      <p>核心差異是：v03 不再亂提早出場，但把事件股做成可控版本，加入 <strong>次日進場</strong>、<strong>top_n 12</strong>、<strong>min_price 20</strong>、<strong>200 日 benchmark guard</strong>、<strong>7% 波動上限</strong>、<strong>剩餘交易天數至少 1 天</strong>。</p>
+      <div class="links">
+        <a href='./f001_jail_rabbit_baseline_report.html' target='_blank'>Baseline Finlab Report</a>
+        <a href='./f001_jail_rabbit_v03_report.html' target='_blank'>V03 Finlab Report</a>
+        <span>Strategy code and report scripts remain in the internal team repo.</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="k">Full CAGR</div>
+          <div class="v">67.39%</div>
+        </div>
+        <div class="card">
+          <div class="k">Full MDD</div>
+          <div class="v">-26.66%</div>
+        </div>
+        <div class="card">
+          <div class="k">CAGR Delta</div>
+          <div class="v">+60.5%</div>
+        </div>
+        <div class="card">
+          <div class="k">MDD Delta</div>
+          <div class="v">+52.6%</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>策略總表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>版本</th>
+            <th>選股數</th>
+            <th>單檔資金</th>
+            <th>換股週期</th>
+            <th>進出場</th>
+            <th>CAGR</th>
+            <th>MDD</th>
+            <th>Sharpe</th>
+            <th>Alpha</th>
+            <th>Trade Count</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Baseline</td><td>全部事件股</td><td>position_limit 20%</td><td>事件期間自然持有</td><td>公告日進場, 處置結束日出場</td><td>42.00%</td><td>-56.25%</td><td>1.218</td><td>40.81%</td><td>3142</td></tr>
+          <tr><td>V03</td><td>top_n 12</td><td>position_limit 20%</td><td>事件期間自然持有</td><td>次一交易日進場, 結束日出場</td><td>67.39%</td><td>-26.66%</td><td>2.012</td><td>69.17%</td><td>2344</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>大白話程式邏輯比較</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>Baseline</th>
+            <th>V03</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>事件處理</td><td>只要股票進入分盤處置，就整段持有到處置結束</td><td>保留事件本體，但改成次一交易日進場，避免公告日雜訊</td></tr>
+          <tr><td>出場規則</td><td>處置結束日出場</td><td>也是處置結束日出場，已取消舊 v02 的提前 1 日出場</td></tr>
+          <tr><td>選股控制</td><td>幾乎不做額外控制</td><td>同日事件股只留 top_n 12，避免同一天事件爆量時過度分散</td></tr>
+          <tr><td>價格與風險</td><td>沒有價格地板，也沒有波動上限</td><td>加入 min_price 20 與 max_volatility 7%，把最躁動的事件股排掉</td></tr>
+          <tr><td>大盤保護</td><td>沒有 benchmark guard</td><td>加入 200 日 benchmark guard，市場結構轉弱時先收手</td></tr>
+          <tr><td>事件剩餘天數</td><td>不檢查快結束事件</td><td>剩餘交易天數至少 1 天，避免吃到快結束、已沒肉的事件</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>近兩年 / 排除近兩年 / 全體 比較</h2>
+      <p class="note">這張表固定用同一個切法看 baseline 與 v03，避免只看全體或只看近年造成誤判。</p>
+      <table>
+        <thead>
+          <tr>
+            <th>區段</th>
+            <th>期間</th>
+            <th>Baseline CAGR</th>
+            <th>V03 CAGR</th>
+            <th>CAGR 差異</th>
+            <th>Baseline MDD</th>
+            <th>V03 MDD</th>
+            <th>MDD 改善</th>
+            <th>Baseline Sharpe</th>
+            <th>V03 Sharpe</th>
+            <th>Sharpe 差異</th>
+            <th>Baseline Alpha</th>
+            <th>V03 Alpha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>近兩年</td><td>2024-03-12 ~ 2026-03-12</td><td>77.78%</td><td>159.85%</td><td>+105.5%</td><td>-43.94%</td><td>-26.15%</td><td>+40.5%</td><td>1.654</td><td>2.711</td><td>+63.9%</td><td>41.24%</td><td>128.74%</td></tr>
+          <tr><td>排除近兩年</td><td>2007-04-23 ~ 2024-03-11</td><td>38.16%</td><td>58.51%</td><td>+53.3%</td><td>-56.25%</td><td>-26.66%</td><td>+52.6%</td><td>1.156</td><td>1.908</td><td>+65.0%</td><td>39.65%</td><td>61.86%</td></tr>
+          <tr><td>全體</td><td>2007-04-23 ~ 2026-03-12</td><td>42.00%</td><td>67.39%</td><td>+60.5%</td><td>-56.25%</td><td>-26.66%</td><td>+52.6%</td><td>1.218</td><td>2.012</td><td>+65.2%</td><td>40.81%</td><td>69.17%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>結論</h2>
+      <p class="note">如果你要的是「保留監獄兔原始事件 edge，但不要再吃舊 v02 的提前出場」，那收藏夾裡面應該同時保留兩個觀點：Baseline 用來看原始事件 alpha，V03 用來看現在實際要執行的乾淨主線。這份報告就是兩者的對照面板。</p>
+      <p class="note">因此 F001 收藏夾現在應該是：<strong>原始 baseline 檔案與原生回測</strong>，再加上 <strong>最新 v03 程式與原生回測</strong>，最後用這份 HTML 比較差異。舊 v02 仍留在 old，不回到 favorite 主視圖。</p>
+    </section>
+  </div>
+</body>
+</html>
