@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Favorite Strategies Master Dashboard — 2026-03-17</title>
+<style>
+  :root {
+    --green: #16a34a; --red: #dc2626; --orange: #ea580c;
+    --blue: #2563eb; --purple: #7c3aed; --gray: #6b7280;
+    --bg: #f9fafb; --card: #ffffff; --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: #111; font-size: 14px; line-height: 1.6; }
+  .header { background: linear-gradient(135deg, #1e3a5f, #2563eb); color: #fff; padding: 28px 32px; }
+  .header h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  .header p { opacity: 0.85; font-size: 13px; }
+  .badges { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .badge-green { background: #dcfce7; color: #166534; }
+  .badge-orange { background: #fff7ed; color: #9a3412; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .badge-gray { background: #f3f4f6; color: #374151; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px 20px; }
+  .section { background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 24px; overflow: hidden; }
+  .section-title { padding: 14px 20px; font-size: 15px; font-weight: 700; border-bottom: 1px solid var(--border); }
+  .s-invest { background: #f0fdf4; border-left: 4px solid var(--green); }
+  .s-frozen { background: #fffbeb; border-left: 4px solid var(--orange); }
+  .s-expert { background: #eff6ff; border-left: 4px solid var(--blue); }
+  .s-dead { background: #fef2f2; border-left: 4px solid var(--red); }
+  .s-alloc { background: #faf5ff; border-left: 4px solid var(--purple); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f8fafc; padding: 9px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid var(--border); white-space: nowrap; }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .metric-good { color: var(--green); font-weight: 600; }
+  .metric-warn { color: var(--orange); font-weight: 600; }
+  .metric-bad { color: var(--red); font-weight: 600; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin: 1px; }
+  .tag-invest { background: #dcfce7; color: #166534; }
+  .tag-frozen { background: #fef3c7; color: #92400e; }
+  .tag-expert { background: #dbeafe; color: #1e40af; }
+  .tag-dead { background: #fee2e2; color: #991b1b; }
+  .tag-off { background: #f0abfc; color: #701a75; }
+  .tag-def { background: #bfdbfe; color: #1e40af; }
+  .tag-core { background: #d1fae5; color: #065f46; }
+  .alloc-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; padding: 16px 20px; }
+  .alloc-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .alloc-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .alloc-card .est { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0; }
+  .alloc-card .est span { font-size: 12px; }
+  .alloc-row { display: flex; justify-content: space-between; margin: 4px 0; font-size: 12px; }
+  .frozen-box { padding: 16px 20px; }
+  .frozen-item { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+  .frozen-item h4 { font-size: 14px; font-weight: 700; color: #92400e; margin-bottom: 6px; }
+  .frozen-item ul { margin: 6px 0 0 18px; font-size: 13px; color: #374151; }
+  .expert-box { padding: 16px 20px; }
+  .expert-item { background: #eff6ff; border: 1px solid #93c5fd; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+  .expert-item h4 { font-size: 14px; font-weight: 700; color: #1e40af; margin-bottom: 6px; }
+  .note { font-size: 12px; color: var(--gray); font-style: italic; padding: 8px 12px; border-top: 1px solid var(--border); }
+  .warn { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; padding: 10px 14px; margin: 8px 20px; font-size: 12px; color: #9a3412; }
+  .entry-guide { padding: 16px 20px; }
+  .entry-table td, .entry-table th { font-size: 12px; }
+  .highlight { background: #fef9c3; padding: 2px 4px; border-radius: 3px; }
+  .kpi-row { display: flex; gap: 12px; flex-wrap: wrap; padding: 16px 20px; }
+  .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; text-align: center; min-width: 100px; }
+  .kpi .kv { font-size: 22px; font-weight: 700; }
+  .kpi .kl { font-size: 11px; color: var(--gray); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Favorite Strategies Master Dashboard</h1>
+  <p>最後更新：2026-03-17 ｜ 門檻：Full CAGR ≥ 38% AND MDD ≥ −30% ｜ 三切片驗證（Full 2015-2025 / R2Y 2024-2025 / Ex2Y 2015-2023）</p>
+  <div class="badges">
+    <span class="badge badge-green">✅ investable_favorite × 6</span>
+    <span class="badge badge-orange">🔒 frozen_favorite × 3</span>
+    <span class="badge" style="background:#dbeafe;color:#1e40af">🔬 expert_review_only × 2</span>
+    <span class="badge badge-red">🚫 dead_end / ceiling × 10+</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- KPI Summary -->
+<div class="section">
+  <div class="section-title" style="background:#f8fafc;border-left:4px solid #64748b">📊 Portfolio KPI Overview</div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kv metric-good">51.52%</div><div class="kl">最高 Full CAGR<br>(F014 cc_v02)</div></div>
+    <div class="kpi"><div class="kv metric-good">2.024</div><div class="kl">最高 Sharpe<br>(F028 v03)</div></div>
+    <div class="kpi"><div class="kv metric-good">−18.45%</div><div class="kl">最低 MDD<br>(F028 v03)</div></div>
+    <div class="kpi"><div class="kv metric-good">79.98%</div><div class="kl">最高 R2Y<br>(F014 bm200)</div></div>
+    <div class="kpi"><div class="kv">6</div><div class="kl">可投資策略數</div></div>
+    <div class="kpi"><div class="kv">3</div><div class="kl">Frozen 策略數</div></div>
+    <div class="kpi"><div class="kv metric-warn">~46%</div><div class="kl">方案B 預估 CAGR<br>(rough estimate)</div></div>
+    <div class="kpi"><div class="kv metric-good">~−25%</div><div class="kl">方案B 預估 MDD<br>(rough estimate)</div></div>
+  </div>
+</div>
+
+<!-- ===== SECTION 1: INVESTABLE FAVORITES ===== -->
+<div class="section">
+  <div class="section-title s-invest">✅ Investable Favorites — 可真金白銀進場（CAGR ≥ 38% AND MDD ≥ −30%，三切片均通過）</div>
+  <table>
+    <thead>
+      <tr>
+        <th>策略</th><th>版本</th><th>Full CAGR</th><th>R2Y CAGR</th><th>Ex2Y CAGR</th><th>MDD</th><th>Sharpe</th><th>角色</th><th>換倉</th><th>持股數</th><th>配置建議</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>F014 營收雙渦輪</b></td>
+        <td><span class="tag tag-off">cc_v02 進攻版</span></td>
+        <td class="metric-good">51.52%</td>
+        <td class="metric-good">74.56%</td>
+        <td class="metric-good">48.10%</td>
+        <td class="metric-good">−28.43%</td>
+        <td>1.728</td>
+        <td>核心進攻</td>
+        <td>月頻</td>
+        <td>~15</td>
+        <td>25~35%</td>
+      </tr>
+      <tr>
+        <td><b>F014 營收雙渦輪</b></td>
+        <td><span class="tag tag-def">bm200+pl15 保守版</span></td>
+        <td class="metric-good">46.35%</td>
+        <td class="metric-good">79.98%</td>
+        <td class="metric-good">40.66%</td>
+        <td class="metric-good">−26.94%</td>
+        <td>1.595</td>
+        <td>防守進攻</td>
+        <td>月頻</td>
+        <td>~15</td>
+        <td>20~30%</td>
+      </tr>
+      <tr>
+        <td><b>F007 第二次突破</b></td>
+        <td><span class="tag tag-core">cc_v10</span></td>
+        <td class="metric-good">45.22%</td>
+        <td class="metric-warn">31.48% ⚠</td>
+        <td class="metric-good">49.29%</td>
+        <td class="metric-warn">−29.67%</td>
+        <td>1.418</td>
+        <td>動能突破</td>
+        <td>週頻</td>
+        <td>~10</td>
+        <td>15~20%</td>
+      </tr>
+      <tr>
+        <td><b>F028 低波動 PEG</b></td>
+        <td><span class="tag tag-def">v03_extreme</span></td>
+        <td class="metric-good">40.11%</td>
+        <td class="metric-warn">19.07% ⚠</td>
+        <td class="metric-good">46.61%</td>
+        <td class="metric-good">−18.45%</td>
+        <td class="metric-good">2.024</td>
+        <td>防守核心</td>
+        <td>月頻</td>
+        <td>~8</td>
+        <td>20~25%</td>
+      </tr>
+      <tr>
+        <td><b>F002 研發師</b></td>
+        <td><span class="tag tag-core">Baseline</span></td>
+        <td class="metric-good">39.68%</td>
+        <td class="metric-warn">33.95% ⚠</td>
+        <td class="metric-good">39.71%</td>
+        <td class="metric-warn">−29.74% ⚠</td>
+        <td>~1.49</td>
+        <td>進攻輔助</td>
+        <td>月頻</td>
+        <td>~20</td>
+        <td>10~15%</td>
+      </tr>
+      <tr>
+        <td><b>Ryan03 突破策略</b><br><small>(Non-Finlab)</small></td>
+        <td><span class="tag" style="background:#e0e7ff;color:#3730a3">v01</span></td>
+        <td class="metric-good">40.47%</td>
+        <td class="metric-warn">34.70% ⚠</td>
+        <td class="metric-good">42.75%</td>
+        <td class="metric-good">−23.21%</td>
+        <td>1.584</td>
+        <td>外部突破</td>
+        <td>事件驅動</td>
+        <td>可變</td>
+        <td>10~15%</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note">⚠ R2Y 偏低（19~34%）的策略在 2024-2025 的近期市場相對弱，建議降低配置比例至 10~15%，並在 R2Y 回升後加碼。所有 6 支均通過雙門檻。</div>
+</div>
+
+<!-- ===== SECTION 2: FROZEN FAVORITES ===== -->
+<div class="section">
+  <div class="section-title s-frozen">🔒 Frozen Favorites — 有優異歷史數據，但目前不進場的原因</div>
+  <table>
+    <thead>
+      <tr>
+        <th>策略</th><th>最佳版本</th><th>Full CAGR</th><th>MDD</th><th>Frozen 原因摘要</th><th>解凍條件</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>F001 監獄兔</b><br><small>Jail Rabbit V03</small></td>
+        <td>V03</td>
+        <td>67.39%</td>
+        <td>−26.66%</td>
+        <td>事件驅動型（依賴處置股掛牌/解除）。市場規則可能改變，近兩年信號頻率與有效性未驗證。策略邏輯已優化至頂，不建議新版本。</td>
+        <td>確認 R2Y ≥ 30% + 事件信號仍有效後再評估（小倉觀察）</td>
+      </tr>
+      <tr>
+        <td><b>F024 研發管理大亂鬥</b><br><small>RnD Brawl V04</small></td>
+        <td>V04 (56.71%)</td>
+        <td>52.39% (base) → 71.48% (V02 歷史)</td>
+        <td>−26.15% (V04)</td>
+        <td>V04 含 6% 硬停損設計。但 walk-forward OOS 表現不如 Baseline，升級無明確優勢。V02 高回報未經嚴格 OOS 驗證。Sharpe 計算 bug 已修正（√252→√12）。目前觀察期。</td>
+        <td>live tracking 2 季，R2Y ≥ 36% 穩定後重新評估</td>
+      </tr>
+      <tr>
+        <td><b>F003 藏獒</b><br><small>Tibetan Mastiff V01</small></td>
+        <td>V01</td>
+        <td>51.34%</td>
+        <td>−34.94% ✗</td>
+        <td>MDD −34.94% 超過 −30% 門檻。V03 嘗試的停損/波動率過濾（20日波動率 &lt; 7%）均導致爆發力喪失。結構性問題：突破型策略天然 MDD 難低。</td>
+        <td>找到能將 MDD 壓至 −30% 以內且不顯著降低 CAGR 的版本</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="frozen-box">
+    <div class="frozen-item">
+      <h4>❓ F001 / F024 / F003 能不能重新當主投資策略？</h4>
+      <ul>
+        <li><b>F001：</b>可「條件式小倉觀察」（5~10%）——若事件信號近期仍有效且 R2Y ≥ 30%。不宜主倉，因事件頻率有不確定性。更適合作為「事件 alpha 衛星倉」。</li>
+        <li><b>F024：</b>V04 的 MDD 改善至 −26.15% 理論上符合門檻，但 walk-forward OOS 薄弱。建議 live tracking 2 季後決定。可視為「待驗證的儲備主倉」。</li>
+        <li><b>F003：</b>MDD 超標是結構性問題（突破型），不建議主倉。若市場趨勢極度清晰時可考慮小倉觀察，但本質是 expert review 候選。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 3: EXPERT REVIEW ONLY ===== -->
+<div class="section">
+  <div class="section-title s-expert">🔬 Expert Review Only — 在 favorites 資料夾，但≠可投資（需請教高手）</div>
+  <table>
+    <thead>
+      <tr>
+        <th>策略</th><th>Full CAGR</th><th>R2Y CAGR</th><th>MDD</th><th>不直接投的原因</th><th>應請教高手的核心問題</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>F018 小資族資優生</b><br><small>Small Capital Honor Roll</small></td>
+        <td class="metric-warn">35.56% ✗</td>
+        <td class="metric-bad">−3.23% ✗✗</td>
+        <td class="metric-bad">−42.98% ✗✗</td>
+        <td>Full CAGR 低於 38% 門檻。R2Y 為負（近兩年小型成長股結構性虧損）。MDD −42.98% 遠超 −30%。bm200 守衛和 SL=0.15 均為此族群毒藥因子。</td>
+        <td>台股小型成長股因子 2024-2025 系統性失效的根本原因？有無結構性修復路徑？</td>
+      </tr>
+      <tr>
+        <td><b>F019 現金流價值成長</b><br><small>Cashflow Value Growth</small></td>
+        <td class="metric-bad">28.55% ✗</td>
+        <td class="metric-bad">−0.24% ✗✗</td>
+        <td class="metric-bad">−32%+ ✗</td>
+        <td>CAGR 天花板 28.55%，遠低於 38%。近兩年 −0.24%，價值陷阱。加入技術條件（60d 新高）後 CAGR 反而降至 14.7%。結構性天花板，無優化路徑。</td>
+        <td>現金流價值因子在台股是否已失去 alpha？還是選股池與時間框架設計問題？</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="expert-box">
+    <div class="expert-item">
+      <h4>為什麼 F018 / F019 在 favorites 資料夾但不應投？</h4>
+      <ul>
+        <li>這些策略在 01.My favorite/ 目錄中存在的原因是「歷史研究參考」，不代表已通過投資門檻。</li>
+        <li>F018 歷史上（Ex2Y 46.61%）曾有強勁表現，具研究價值；近兩年 R2Y 負值是值得深入研究的現象。</li>
+        <li>F019 的價值陷阱現象值得請教高手：是否是因子失效、還是市場環境不適合？</li>
+        <li>兩者均應作為「反例研究素材」，不應作為配置標的。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 4: DEAD END ===== -->
+<div class="section">
+  <div class="section-title s-dead">🚫 Dead End / Structural Ceiling — 停止所有優化工作</div>
+  <table>
+    <thead>
+      <tr><th>策略</th><th>分類</th><th>最高 CAGR 測試</th><th>MDD</th><th>停止原因</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>F008 小蝦米跟大鯨魚</td><td><span class="tag tag-dead">dead_end</span></td><td>35.13%</td><td>—</td><td>過度集中（Top 3）導致失敗</td></tr>
+      <tr><td>F010 00733 動能</td><td><span class="tag tag-dead">dead_end</span></td><td>31.83%</td><td>−42%</td><td>R2Y = −8.25%；2024-2025 模型結構性崩潰</td></tr>
+      <tr><td>F019 現金流價值</td><td><span class="tag tag-dead">dead_end</span></td><td>28.55%</td><td>−32%+</td><td>天花板 28.55%；4 版本測試無突破</td></tr>
+      <tr><td>F030 總體多策略</td><td><span class="tag tag-dead">dead_end</span></td><td>31.60%</td><td>−31%</td><td>天花板 31.60%（平台誤稱 46.80%）</td></tr>
+      <tr><td>F018 小資族</td><td><span class="tag tag-dead">dead_end</span></td><td>35.56%</td><td>−42.98%</td><td>雙門檻均未達；R2Y 負值；5+ 版本測試</td></tr>
+      <tr><td>F004 超強績效 (VCP)</td><td><span class="tag" style="background:#f3e8ff;color:#6b21a8">structural_ceiling</span></td><td>31.87%</td><td>−31.26%</td><td>VCP 天花板；9+ 版本均無法達 CAGR 門檻</td></tr>
+      <tr><td>F026 高息烏龜</td><td><span class="tag" style="background:#f3e8ff;color:#6b21a8">structural_ceiling</span></td><td>29.09%</td><td>—</td><td>高息防守 CAGR 天花板 ~29%；無法達 38%</td></tr>
+      <tr><td>F032 營收突破</td><td><span class="tag" style="background:#f3e8ff;color:#6b21a8">structural_ceiling</span></td><td>42.68% 但 MDD −36.77%</td><td>−36.77% ✗</td><td>MDD 結構性無法壓至 −30%；17 版本測試</td></tr>
+      <tr><td>Ryan02 / Ryan04</td><td><span class="tag tag-dead">dead_end</span></td><td>Ryan02: 33.25%</td><td>−52.68%</td><td>Ryan02 MDD 結構性 −52%；Ryan04 程式碼不相容</td></tr>
+      <tr><td>F013/F005/F015-F017/F020-F025/F029</td><td><span class="tag tag-dead">dead_end</span></td><td>&lt;28%</td><td>—</td><td>全部低於 CAGR 門檻，無優化路徑</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===== SECTION 5: ALLOCATION ===== -->
+<div class="section">
+  <div class="section-title s-alloc">💰 100 萬進場配置建議（3 版本）</div>
+  <div class="warn">⚠ 以下為基於現有回測數據的情境模擬推估（rough combined estimate），並非精準回測。標記 evidence-based 的數字來自已驗證回測；標記 assumption-heavy 的數字為加權推估。實際結果因進場時機、交易成本、市場環境而異。</div>
+  <div class="alloc-box">
+
+    <div class="alloc-card">
+      <h4>🎯 方案 A：單押最強（F014 cc_v02）</h4>
+      <div style="font-size:12px;color:#6b7280;margin-bottom:8px">適合：高風險承受、操作簡化、信任單一最強策略</div>
+      <div class="alloc-row"><span>F014 cc_v02</span><span style="font-weight:700">100%（100萬）</span></div>
+      <div class="est">
+        <span>📈 CAGR：~51.5%（evidence-based）</span>
+        <span>📉 MDD：~−28.4%（evidence-based）</span>
+        <span>📦 持股：~15 檔</span>
+        <span>🔄 月頻</span>
+        <span>🧠 複雜度：低</span>
+      </div>
+      <div style="font-size:12px;color:#374151;margin-top:8px">
+        BM200 大盤守衛自動停倉保護。交易成本估：~2% 年化。<br>
+        ⚠ 缺點：單策略集中；無真實分散。
+      </div>
+    </div>
+
+    <div class="alloc-card">
+      <h4>🏗 方案 B：3 策略配置（推薦 100萬 入門）</h4>
+      <div style="font-size:12px;color:#6b7280;margin-bottom:8px">適合：均衡風險回報、希望降低集中風險</div>
+      <div class="alloc-row"><span>F014 cc_v02（進攻）</span><span style="font-weight:700">40%（40萬）</span></div>
+      <div class="alloc-row"><span>F014 bm200+pl15（保守）</span><span style="font-weight:700">35%（35萬）</span></div>
+      <div class="alloc-row"><span>F028 v03（防守）</span><span style="font-weight:700">25%（25萬）</span></div>
+      <div class="est">
+        <span>📈 CAGR：~46%（assumption-heavy）</span>
+        <span>📉 MDD：~−25%（assumption-heavy）</span>
+        <span>📦 持股：~35 檔</span>
+        <span>🔄 月頻</span>
+        <span>🧠 複雜度：中</span>
+      </div>
+      <div style="font-size:12px;color:#374151;margin-top:8px">
+        F028 Sharpe 2.024 提供風險緩衝。⚠ F014 兩版本相關性高，建議監控。<br>
+        交易成本估：~2.5% 年化。月操作 2~3 小時。
+      </div>
+    </div>
+
+    <div class="alloc-card">
+      <h4>🌐 方案 C：4~5 策略全配置（建議 200萬+）</h4>
+      <div style="font-size:12px;color:#6b7280;margin-bottom:8px">適合：資金充裕、有時間管理、追求最大分散</div>
+      <div class="alloc-row"><span>F014 cc_v02（進攻核心）</span><span style="font-weight:700">30%（30萬）</span></div>
+      <div class="alloc-row"><span>F028 v03（防守核心）</span><span style="font-weight:700">25%（25萬）</span></div>
+      <div class="alloc-row"><span>F014 bm200+pl15（保守輔助）</span><span style="font-weight:700">20%（20萬）</span></div>
+      <div class="alloc-row"><span>F007 cc_v10（動能衛星）</span><span style="font-weight:700">15%（15萬）</span></div>
+      <div class="alloc-row"><span>F002 或 Ryan03（輔助）</span><span style="font-weight:700">10%（10萬）</span></div>
+      <div class="est">
+        <span>📈 CAGR：~45%（assumption-heavy）</span>
+        <span>📉 MDD：~−22%（assumption-heavy）</span>
+        <span>📦 持股：~50 檔</span>
+        <span>🔄 週+月混合</span>
+        <span>🧠 複雜度：高</span>
+      </div>
+      <div style="font-size:12px;color:#374151;margin-top:8px">
+        4 個不同因子族群，真實分散。F007 週頻增加動態性。<br>
+        ⚠ 100萬 每策略金額過小（10~30萬），交易成本比例偏高。建議 200萬+。
+      </div>
+    </div>
+
+  </div>
+  <div class="note">
+    💡 100萬 建議從方案 B 開始。300萬+ 可上方案 C。F007 若 R2Y 持續低於 20%，建議降至觀察倉（5%）。<br>
+    台股交易成本：手續費 0.1425% × 2 + 賣出交易稅 0.3% ≈ 每次換倉 0.585%/股。月頻 15 股換倉率 40% ≈ 年化 2~3%。
+    <br>詳細三方案分析請見：<b>01.Investment_Allocation_Comparison.html</b>
+  </div>
+</div>
+
+<!-- ===== SECTION 6: ENTRY TIMING ===== -->
+<div class="section">
+  <div class="section-title" style="background:#f8fafc;border-left:4px solid #64748b">📅 實際進場時間建議（2026-03-17 基準）</div>
+  <table class="entry-table">
+    <thead>
+      <tr><th>策略</th><th>進場時機</th><th>本週（3/17-21）</th><th>4月 1 日</th><th>停用觸發</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>F014 cc_v02 / bm200+pl15</b></td>
+        <td>大盤 &gt; MA200 + 月頻信號</td>
+        <td>確認大盤位置，準備信號</td>
+        <td><span class="highlight">月初換倉 ✅ 優先進場</span></td>
+        <td>R2Y &lt; 15%（cc_v02）或 &lt; 20%（bm200）連 2 季</td>
+      </tr>
+      <tr>
+        <td><b>F007 cc_v10</b></td>
+        <td>週頻突破信號</td>
+        <td><span class="highlight">本週可追蹤信號 ✅</span></td>
+        <td>繼續週頻追蹤</td>
+        <td>R2Y &lt; 10% 連 3 個月</td>
+      </tr>
+      <tr>
+        <td><b>F028 v03_extreme</b></td>
+        <td>任何時間均可進場</td>
+        <td><span class="highlight">本週可進場 ✅</span></td>
+        <td>月初調整</td>
+        <td>Sharpe 持續低於 1.5</td>
+      </tr>
+      <tr>
+        <td><b>F002 Baseline</b></td>
+        <td>月頻信號</td>
+        <td>準備信號</td>
+        <td><span class="highlight">月初換倉 ✅</span></td>
+        <td>R2Y &lt; 15% 連 2 季</td>
+      </tr>
+      <tr>
+        <td><b>Ryan03 v01</b></td>
+        <td>事件驅動（MA5&gt;10&gt;20 + 爆量突破）</td>
+        <td>等待信號</td>
+        <td>等待信號</td>
+        <td>R2Y &lt; 15% 連 3 個月</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</div>
+
+<div style="text-align:center;padding:16px;font-size:12px;color:#6b7280;background:#f3f4f6;border-top:1px solid #e5e7eb;">
+  📋 此報告基於截至 2026-03-17 之回測數據。數字為 evidence-based / rough estimate，非保證績效。投資有風險，過往績效不代表未來結果。<br>
+  相關文件：<b>01.Investment_Allocation_Comparison.html</b> ｜ <b>02.Expert_Question_Pack.html</b> ｜ <b>03.Platform_vs_Local_vs_Investable.html</b> ｜ <b>04.Frozen_Strategies_Why.html</b> ｜ <b>05.Practical_Deployment_Guide_ZH.md</b>
+</div>
+</body>
+</html>

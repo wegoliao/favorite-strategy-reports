@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Investment Readiness Audit — Favorite Strategies 2026-03-17</title>
+<style>
+body { background: #0d1117; color: #e6edf3; font-family: 'Segoe UI', system-ui; margin: 0; padding: 20px; }
+h1 { color: #58a6ff; border-bottom: 2px solid #30363d; padding-bottom: 12px; font-size: 26px; }
+h2 { color: #79c0ff; margin-top: 36px; }
+h3 { color: #a5d6ff; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+th { background: #161b22; color: #79c0ff; padding: 10px 8px; border: 1px solid #30363d; text-align: left; }
+td { padding: 8px; border: 1px solid #21262d; }
+tr:nth-child(even) { background: #161b22; }
+tr:hover { background: #1c2128; }
+.deployable-now { color: #3fb950; font-weight: bold; }
+.guarded { color: #79c0ff; }
+.paper-only { color: #d29922; }
+.expert-first { color: #f0883e; }
+.not-ready { color: #f85149; }
+.card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 18px; margin: 12px 0; }
+.green-card { border-color: #3fb950; background: #0d1f0d; }
+.blue-card { border-color: #58a6ff; background: #0d1a2e; }
+.yellow-card { border-color: #d29922; background: #1a1200; }
+.orange-card { border-color: #f0883e; background: #1a1000; }
+.red-card { border-color: #f85149; background: #1a0808; }
+.gap-critical { color: #f85149; font-weight: bold; }
+.gap-important { color: #f0883e; }
+.gap-moderate { color: #d29922; }
+.checklist-item { padding: 6px 0; border-bottom: 1px solid #21262d; }
+.plain-lang { background: #0d2137; border-left: 4px solid #58a6ff; padding: 16px; margin: 12px 0; border-radius: 0 8px 8px 0; font-size: 15px; line-height: 1.7; }
+.score-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+.score-green { background: #1a3a1a; color: #3fb950; border: 1px solid #3fb950; }
+.score-blue { background: #0d2137; color: #58a6ff; border: 1px solid #58a6ff; }
+.score-yellow { background: #2a1a00; color: #d29922; border: 1px solid #d29922; }
+.score-orange { background: #1a1000; color: #f0883e; border: 1px solid #f0883e; }
+.score-red { background: #1a0808; color: #f85149; border: 1px solid #f85149; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.progress-bar { background: #21262d; border-radius: 4px; height: 8px; margin: 4px 0; }
+.progress-fill { height: 100%; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div style="background: linear-gradient(135deg, #0d1117, #1a2744); padding: 28px; border-radius: 12px; margin-bottom: 28px;">
+<h1 style="border: none; margin: 0 0 8px 0;">Investment Readiness Audit</h1>
+<p style="color: #8b949e; margin: 0;">能不能真的下場？— Honest Verdict on 01.My Favorite Strategies</p>
+<p style="color: #8b949e; font-size: 12px; margin: 6px 0 0 0;">2026-03-17 | Scope: 01.My Favorite | No new backtests | Plain language included</p>
+</div>
+
+<!-- SECTION 0: THE HONEST VERDICT (plain language) -->
+<h2>Section 0: 開門見山：大白話版總結</h2>
+<div class="plain-lang">
+<strong>你現在可以投嗎？</strong><br><br>
+
+<strong>可以投的（但要帶著了解去投）：</strong> F014 cc_v02、F028 v03_extreme、F007 cc_v10、F014 bm200+pl15。這四支已經達到「研究夠成熟、數字夠清楚、執行夠簡單」的門檻。但「可以投」不等於「不會虧」——而是「你已經有足夠的資訊做這個決定」。<br><br>
+
+<strong>要小心但還是可以小試的：</strong> Ryan03 / F031（需要先把非 Finlab 的執行環境搭好）、F002 Baseline（可以但不能重押，它的參數空間太脆弱）。<br><br>
+
+<strong>現在絕對不能直接投的：</strong> F001（還在觀察事件信號效度）、F024（OOS 測試失敗，等待解凍）、F003（結構問題無法修復）、F018（近兩年幾乎失效）。<br><br>
+
+<strong>你現在是缺勇氣，還是缺知識？</strong><br>
+對 F014 cc_v02 和 F028：你缺的是勇氣，不是知識。數字已經夠清楚了。<br>
+對 Ryan03：你缺的是執行基礎設施的確認，不是策略理解。<br>
+對 F001 / F024：你缺的是真正的實盤驗證，這個勇氣沒辦法補知識來替代。<br><br>
+
+<strong>如果你今天放 100 萬，最大的風險是什麼？</strong><br>
+不是選錯策略——而是在 F014 cc_v02 第一個月跌了 15%，你就手動停損出場，錯失後面的復原。最大的執行風險是情緒，不是策略本身。
+</div>
+
+<!-- SECTION 1: READINESS SCORE TABLE -->
+<h2 id="table">Section 1: Investment Readiness Score — All Strategies</h2>
+<p style="color: #8b949e; font-size: 13px;">Scoring: Strategy Validity 30% + Deployability 25% + Evidence Quality 25% + Knowledge Completeness 20% = 100</p>
+<table>
+<thead>
+<tr>
+<th>Strategy</th><th>Classification</th><th>Readiness Score</th><th>Grade</th>
+<th>Validity (30)</th><th>Deploy (25)</th><th>Evidence (25)</th><th>Knowledge (20)</th>
+<th>Key Guardrail / Blocker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F028 v03_extreme</strong></td>
+<td>investable_favorite</td>
+<td><span class="score-badge score-blue">84/100</span></td>
+<td><span class="guarded">deployable_with_guardrails</span></td>
+<td>25/30</td><td>22/25</td><td>21/25</td><td>16/20</td>
+<td>R2Y=19.07% lower in AI bull — expected regime effect, not failure signal</td>
+</tr>
+<tr>
+<td><strong>F014 cc_v02</strong></td>
+<td>investable_favorite</td>
+<td><span class="score-badge score-blue">83/100</span></td>
+<td><span class="guarded">deployable_with_guardrails</span></td>
+<td>26/30</td><td>21/25</td><td>22/25</td><td>14/20</td>
+<td>BM200 regime risk: understand bull filter amplification before deploying</td>
+</tr>
+<tr>
+<td><strong>F014 bm200+pl15</strong></td>
+<td>investable_favorite</td>
+<td><span class="score-badge score-blue">78/100</span></td>
+<td><span class="guarded">deployable_with_guardrails</span></td>
+<td>22/30</td><td>21/25</td><td>21/25</td><td>14/20</td>
+<td>High correlation with cc_v02 — do not hold both at full weight simultaneously</td>
+</tr>
+<tr>
+<td><strong>F007 cc_v10</strong></td>
+<td>investable_favorite</td>
+<td><span class="score-badge score-blue">74/100</span></td>
+<td><span class="guarded">deployable_with_guardrails</span></td>
+<td>22/30</td><td>20/25</td><td>18/25</td><td>14/20</td>
+<td>R2Y=31.48% below Ex2Y=49.29%; best as satellite, not sole strategy</td>
+</tr>
+<tr>
+<td><strong>Ryan03 / F031 v01</strong></td>
+<td>investable_favorite</td>
+<td><span class="score-badge score-yellow">69/100</span></td>
+<td><span class="paper-only">paper_trade_or_small_size_only</span></td>
+<td>23/30</td><td>16/25</td><td>18/25</td><td>12/20</td>
+<td>Non-Finlab infrastructure not yet confirmed; setup overhead unquantified</td>
+</tr>
+<tr>
+<td><strong>F002 Baseline</strong></td>
+<td>investable_favorite</td>
+<td><span class="score-badge score-yellow">61/100</span></td>
+<td><span class="paper-only">paper_trade_or_small_size_only</span></td>
+<td>18/30</td><td>17/25</td><td>14/25</td><td>12/20</td>
+<td>NRI=45 (fragile): baseline IS the ceiling; live slippage will push into weaker zone</td>
+</tr>
+<tr>
+<td><strong>F001 v03</strong></td>
+<td>frozen_favorite</td>
+<td><span class="score-badge score-orange">43/100</span></td>
+<td><span class="expert-first">expert_review_first</span></td>
+<td>24/30</td><td>5/25</td><td>8/25</td><td>6/20</td>
+<td>FROZEN: Event signal validity unverified 2024-2025. 2Q live tracking required.</td>
+</tr>
+<tr>
+<td><strong>F024 v04</strong></td>
+<td>frozen_favorite</td>
+<td><span class="score-badge score-red">38/100</span></td>
+<td><span class="not-ready">not_ready_for_capital</span></td>
+<td>22/30</td><td>5/25</td><td>6/25</td><td>5/20</td>
+<td>FROZEN: OOS walk-forward failed. Cannot deploy until re-validated.</td>
+</tr>
+<tr>
+<td><strong>F003</strong></td>
+<td>structural_dead_end</td>
+<td><span class="score-badge score-red">22/100</span></td>
+<td><span class="not-ready">not_ready_for_capital</span></td>
+<td>10/30</td><td>5/25</td><td>4/25</td><td>3/20</td>
+<td>Signal and excessive MDD (-34.94%) are architecturally inseparable. No path.</td>
+</tr>
+<tr>
+<td><strong>F018</strong></td>
+<td>expert_review_only</td>
+<td><span class="score-badge score-red">18/100</span></td>
+<td><span class="not-ready">not_ready_for_capital</span></td>
+<td>8/30</td><td>3/25</td><td>4/25</td><td>3/20</td>
+<td>Triple failure: R2Y=-3.23%, MDD=-42.98%, TOI disqualified. Research only.</td>
+</tr>
+</tbody>
+</table>
+
+<!-- SECTION 2: READINESS PANELS -->
+<h2>Section 2: Readiness Panels — Plain Language for Each Tier</h2>
+
+<div class="card blue-card">
+<h3>deployable_with_guardrails (Score 70-85)</h3>
+<p style="color:#8b949e;">These strategies meet the minimum bar for real capital deployment. Deploy with documented guardrails. Understand the guardrail BEFORE you press buy.</p>
+<div class="grid2">
+<div>
+<strong>F028 v03_extreme (84)</strong><br><br>
+<em>Plain language:</em> This is the safest of the strong performers. Sharpe 2.024 is the highest of all investable favorites. MDD -18.45% means in the worst historical scenario you lost less than 20% from peak. The lower recent-2Y performance (R2Y 19.07%) is because PEG/value signals underperform in AI-driven bull markets — that is an explanation, not a failure. Full CAGR 40.11% still passes the 38% threshold.<br><br>
+<strong>Guardrail:</strong> Accept that this strategy may underperform in strong bull markets. It is your shock absorber, not your return maximizer. Do not measure it against F014 in bull years.
+</div>
+<div>
+<strong>F014 cc_v02 (83)</strong><br><br>
+<em>Plain language:</em> The highest CAGR of all investable strategies (51.52%). The BM200 filter means it amplifies returns in bull markets and suppresses them in bear markets — by design. The TOI=42 warning is because of this structural feature, not because the strategy is cherry-picked. NRI=72 with plateau confirmed across cc_v01/bm200_relax nearby variants.<br><br>
+<strong>Guardrail:</strong> Know that if the market enters a long sideways or bear phase, BM200 will trigger and the strategy will underperform significantly. That is the price of the bull-market amplification. Your expected drawdown: up to -28.43% from peak in worst historical case.
+</div>
+</div>
+<div class="grid2" style="margin-top: 16px;">
+<div>
+<strong>F014 bm200+pl15 (78)</strong><br><br>
+<em>Plain language:</em> The conservative version of F014 with a 15% position limit per stock. R2Y 79.98% is the highest recent-2Y performance of all favorites. Lowest MDD in the F014 family (-26.94%). If holding alongside cc_v02, treat them as ONE F014 allocation — they are likely highly correlated.<br><br>
+<strong>Guardrail:</strong> If running both F014 variants, count them as one strategy for risk budgeting. Do not double-weight F014 exposure accidentally.
+</div>
+<div>
+<strong>F007 cc_v10 (74)</strong><br><br>
+<em>Plain language:</em> Strong CAGR (45.22%) and highest Ex2Y (49.29%) of all favorites — meaning its long historical track record is strong. R2Y=31.48% is below Ex2Y, consistent with breakout strategies underperforming in AI-cap bull market regimes. MDD -29.67% is at the edge of the threshold.<br><br>
+<strong>Guardrail:</strong> Best used as a satellite contributor alongside F028/F014, not as the sole primary strategy. Monitor R2Y every quarter — if it drops below 20% for 2 consecutive quarters, reduce weight.
+</div>
+</div>
+</div>
+
+<div class="card yellow-card">
+<h3>paper_trade_or_small_size_only (Score 55-70)</h3>
+<p style="color:#8b949e;">These strategies pass the basic thresholds but have unresolved execution or evidence gaps. Start small, confirm the gap is manageable, then scale.</p>
+<div class="grid2">
+<div>
+<strong>Ryan03 / F031 v01 (69)</strong><br><br>
+<em>Plain language:</em> The most period-consistent strategy across all investable favorites (TOI=18, the lowest = most robust). The Ex2Y > R2Y pattern (42.75% vs 34.70%) is healthy — it means this strategy was NOT just lucky in the recent bull market. It uses a genuinely different signal (trend breakout + institutional flow + volume surge) so it provides real diversification.<br><br>
+The problem: It runs on non-Finlab infrastructure. Until you have confirmed that the data pipeline works, the signals fire on time, and execution is manageable, you do not know what the real operational cost is.<br><br>
+<strong>Path to upgrade:</strong> Set up Ryan03 infrastructure, paper trade for 1-2 months, confirm execution matches backtest timing. If confirmed, upgrade to deployable_with_guardrails (75+ score).
+</div>
+<div>
+<strong>F002 Baseline (61)</strong><br><br>
+<em>Plain language:</em> The most period-consistent of all Finlab strategies (TOI=12, near-zero dispersion between Full and Ex2Y: 39.68% vs 39.71%). This means the RnD factor has worked consistently since 2015. But NRI=45 means the parameter space is fragile — the baseline version IS the best version, and there is no nearby parameter that is equally good. Any execution timing difference (e.g., 1 day late on rebalance) pushes you into territory that is measurably weaker.<br><br>
+<strong>Path to upgrade:</strong> Live track for 2+ months. If slippage does not materially change performance, keep as a small anchor (max 10% of portfolio). Never make it the primary position.
+</div>
+</div>
+</div>
+
+<div class="card orange-card">
+<h3>expert_review_first (Score 40-55)</h3>
+<strong>F001 v03 (43)</strong><br><br>
+<em>Plain language:</em> The highest raw CAGR of all strategies (67.39%). MDD -26.66% passes the threshold. Sharpe ~1.8 is strong. On paper, this is the best strategy in the entire universe. The only reason it is frozen: the event signal that drives it has not been verified as still effective in the 2024-2026 market environment. Before 2024, the signal worked. Whether it still fires correctly NOW is unknown.<br><br>
+<em>What to do:</em> Watch the event signal for 2 quarters (until September 2026). Track whether the signals fire and whether they are followed by expected price behavior. If yes consistently, F001 could become the #1 investable strategy. Do NOT deploy capital until you have 2 quarters of documented evidence.<br><br>
+<em>Why the score is 43 despite great metrics:</em> Deployability drops to 5/25 because it is explicitly frozen. Evidence quality drops to 8/25 because TOI/NRI cannot be computed. Until unfrozen, the raw metrics are not enough.
+</div>
+
+<div class="card red-card">
+<h3>not_ready_for_capital (Score below 40)</h3>
+<p><strong>F024 v04 (38):</strong> CAGR 56.71%, MDD -26.15%, Sharpe 1.714 — all pass thresholds. But OOS walk-forward failed. This is a more serious concern than F001 because in-sample the strategy looks strong but breaks down when tested on true out-of-sample data. This means the optimization may have overfit to the historical period. Need OOS re-validation on post-2025 data and 2Q live observation before any deployment consideration.</p>
+<p><strong>F003 (22):</strong> CAGR 51.34% but MDD -34.94% which structurally exceeds the -30% threshold. Every MDD compression attempt (stop-loss, volatility filter, regime filter) confirmed to also destroy CAGR — the momentum breakout signal that generates alpha IS the same mechanism that generates drawdowns. They cannot be separated. No deployment path exists in current form.</p>
+<p><strong>F018 (18):</strong> Three simultaneous failures: R2Y=-3.23% (negative returns in 2024-2025), MDD=-42.98% (far beyond any threshold), TOI disqualified (extreme regime dependence). The strategy worked in a specific 2015-2022 small-cap regime that no longer exists. Research and academic value only.</p>
+</div>
+
+<!-- SECTION 3: 100W PORTFOLIO READINESS -->
+<h2>Section 3: 100W Portfolio Readiness Judgment</h2>
+<div class="card">
+<h3>If you deploy 100W (1,000,000 NTD) today — honest status</h3>
+<table>
+<tr><th>Allocation</th><th>Strategy</th><th>Amount (NTD)</th><th>Weight</th><th>Readiness</th><th>Key Risk</th></tr>
+<tr><td>Core Alpha</td><td>F014 cc_v02</td><td>400,000</td><td>40%</td><td class="guarded">deployable_with_guardrails</td><td>BM200 bear regime underperformance; max -28.43% MDD from peak</td></tr>
+<tr><td>Defensive Core</td><td>F028 v03_extreme</td><td>250,000</td><td>25%</td><td class="guarded">deployable_with_guardrails</td><td>May underperform in strong AI-driven bull market; R2Y=19.07%</td></tr>
+<tr><td>Conservative Supplement</td><td>F014 bm200+pl15</td><td>350,000</td><td>35%</td><td class="guarded">deployable_with_guardrails (treated as F014 pair)</td><td>High correlation with cc_v02 — treat as one F014 allocation</td></tr>
+</table>
+<p style="color:#d29922; font-size:13px;"><strong>Note:</strong> The 100W plan above (F014 cc_v02 40% + F028 25% + F014 bm200+pl15 35%) matches the recommended 3-strategy Plan B from 05.Practical_Deployment_Guide_ZH.md. F014 cc_v02 and bm200+pl15 together form one F014 exposure (~75% combined). F028 provides drawdown protection at 25%.</p>
+
+<h3 style="margin-top: 20px;">If expanding to 4-strategy portfolio (300W+ recommended)</h3>
+<table>
+<tr><th>Allocation</th><th>Strategy</th><th>Weight</th><th>Readiness</th><th>Key Risk</th></tr>
+<tr><td>Offensive Core</td><td>F014 cc_v02</td><td>30%</td><td class="guarded">deployable_with_guardrails</td><td>Bull filter amplification creates regime concentration</td></tr>
+<tr><td>Defensive Core</td><td>F028 v03_extreme</td><td>25%</td><td class="guarded">deployable_with_guardrails</td><td>Underperforms in bull; cushions drawdowns</td></tr>
+<tr><td>Conservative F014</td><td>F014 bm200+pl15</td><td>20%</td><td class="guarded">deployable_with_guardrails (F014 pair)</td><td>Pair correlation with cc_v02</td></tr>
+<tr><td>Satellite</td><td>F007 cc_v10</td><td>15%</td><td class="guarded">deployable_with_guardrails</td><td>R2Y lower in current regime</td></tr>
+<tr><td>Anchor</td><td>F002 Baseline</td><td>10%</td><td class="paper-only">small_size_only</td><td>NRI fragile — keep weight low</td></tr>
+</table>
+
+<div style="margin-top: 16px; padding: 12px; background: #1a2744; border-radius: 6px;">
+<strong>Transaction Cost Reality Check (100W):</strong><br>
+Monthly rebalance of 3-4 strategies × avg 15-20 stocks each = significant friction<br>
+Estimated per-rebalance cost: 0.585% per stock × estimated 40% turnover<br>
+Annual friction estimate: <strong>2-4% drag on CAGR</strong> (evidence-based from Deployment Guide)<br>
+Net expected CAGR after costs: <strong>roughly 4-8% lower</strong> than backtested CAGR<br>
+Example: F014 cc_v02 backtested 51.52% → realistic net: ~43-47%
+</div>
+</div>
+
+<!-- SECTION 4: 7 KEY QUESTIONS ANSWERED -->
+<h2>Section 4: 7 Key Questions — Honest Answers</h2>
+<div class="card">
+<table>
+<tr><th style="width:5%">Q</th><th style="width:30%">Question</th><th style="width:35%">Answer (Professional)</th><th style="width:30%">Answer (Plain Language)</th></tr>
+<tr>
+<td>A</td>
+<td>Which strategies can actually deploy real capital today?</td>
+<td>F028 v03_extreme (84), F014 cc_v02 (83), F014 bm200+pl15 (78), F007 cc_v10 (74) — all with documented guardrails</td>
+<td>These 4 are ready. Just make sure you understand and accept the guardrail before you press buy. "Ready" does not mean "guaranteed to win."</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Which should be small size only?</td>
+<td>Ryan03/F031 (non-Finlab infra unconfirmed, score 69), F002 (NRI fragile, score 61)</td>
+<td>Don't put serious money into Ryan03 until you have confirmed the execution pipeline works. F002 is fine as a small anchor (max 10%) but dangerous to overweight.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Which needs live tracking first (no capital)?</td>
+<td>F001 v03 (event signal validity unknown 2024-2026), F024 v04 (OOS failure unresolved)</td>
+<td>These need observation, not capital. Watch them for 2 quarters. If F001's event signal keeps firing correctly, it could become the #1 strategy. But right now you don't know.</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Which are research-only in disguise?</td>
+<td>F003 (MDD structurally -34.94%, no unlock path), F018 (R2Y=-3.23%, regime broken)</td>
+<td>Beautiful research subjects. Dangerous investment candidates. They helped us understand what signals matter — that's their value.</td>
+</tr>
+<tr>
+<td>E</td>
+<td>What is the biggest knowledge gap before deploying 100W?</td>
+<td>G16 (personal MDD tolerance — cannot be answered by AI), G7 (real slippage from live execution), G12 (F014 pair correlation quantification)</td>
+<td>You do not know how you will feel when you are down 150K from peak. That is the real unknown. Simulate it emotionally before you put money in.</td>
+</tr>
+<tr>
+<td>F</td>
+<td>What knowledge would most increase your confidence?</td>
+<td>G7 (calculate exact slippage from broker data or paper trade), G11 (model full-year transaction cost), G9 (actually set up Ryan03 infra), G13 (define exit rules before entry)</td>
+<td>Calculate your real net return after costs — model one full year of rebalances on paper. It will feel much more real and manageable.</td>
+</tr>
+<tr>
+<td>G</td>
+<td>What gap = "just forcing it" / gambling if not filled?</td>
+<td>G16 (personal risk tolerance undetermined), G13 (no exit rules defined before entry), G7 (slippage not estimated)</td>
+<td>If you don't know your exit rules before you enter, you're gambling, not investing. "I'll figure it out when it drops" is not a plan.</td>
+</tr>
+</table>
+</div>
+
+<!-- SECTION 5: KNOWLEDGE GAP SUMMARY TABLE -->
+<h2>Section 5: Knowledge Gap Map — All 20 Gaps</h2>
+<table>
+<thead>
+<tr><th>Gap</th><th>Category</th><th>Description</th><th>Criticality</th><th>AI Can Help?</th><th>Expert Needed?</th><th>Live Track?</th><th>Blocks Deploy?</th></tr>
+</thead>
+<tbody>
+<tr><td>G1</td><td>Strategy</td><td>F001 event signal validity in current market (2024-2026)</td><td class="gap-critical">CRITICAL</td><td>No</td><td>Yes</td><td>Yes (2Q)</td><td>Blocks F001</td></tr>
+<tr><td>G2</td><td>Strategy</td><td>F024 OOS walk-forward failure — WHY did it fail?</td><td class="gap-critical">CRITICAL</td><td>Partial</td><td>Yes</td><td>Yes</td><td>Blocks F024</td></tr>
+<tr><td>G3</td><td>Strategy</td><td>F018 regime collapse timing — what changed 2022-2023?</td><td class="gap-important">IMPORTANT</td><td>Partial</td><td>Yes</td><td>No</td><td>No (research only)</td></tr>
+<tr><td>G4</td><td>Strategy</td><td>F014 BM200 extended bear scenario — 6+ month deactivation impact</td><td class="gap-important">IMPORTANT</td><td>Yes</td><td>No</td><td>No</td><td>No (affects sizing only)</td></tr>
+<tr><td>G5</td><td>Strategy</td><td>F003 signal-risk decoupling — is there truly no separation?</td><td class="gap-moderate">MODERATE</td><td>No</td><td>Yes</td><td>No</td><td>No (dead-end confirmed)</td></tr>
+<tr><td>G6</td><td>Strategy</td><td>F028 R2Y=19.07% vs Full 40.11% — structural AI-bull disadvantage?</td><td class="gap-moderate">MODERATE</td><td>Partial</td><td>No</td><td>No</td><td>No (explains known gap)</td></tr>
+<tr><td>G7</td><td>Execution</td><td>Real slippage estimate for monthly rebalance with 15-20 stocks</td><td class="gap-critical">CRITICAL</td><td>Partial</td><td>No</td><td>Yes</td><td>Affects net CAGR by 2-4%</td></tr>
+<tr><td>G8</td><td>Execution</td><td>Capacity constraint — at what AUM does signal degrade?</td><td class="gap-important">IMPORTANT</td><td>No</td><td>Yes</td><td>No</td><td>100W likely fine; 1000W+ uncertain</td></tr>
+<tr><td>G9</td><td>Execution</td><td>Ryan03 non-Finlab infrastructure setup time and ongoing cost</td><td class="gap-important">IMPORTANT</td><td>No</td><td>No (just do it)</td><td>Yes</td><td>Blocks Ryan03 full deploy</td></tr>
+<tr><td>G10</td><td>Execution</td><td>Rebalance timing sensitivity — 1-2 day delay impact</td><td class="gap-moderate">MODERATE</td><td>Yes</td><td>No</td><td>No</td><td>Small impact, manageable</td></tr>
+<tr><td>G11</td><td>Execution</td><td>Transaction tax + fee compound effect on net CAGR</td><td class="gap-important">IMPORTANT</td><td>Yes</td><td>No</td><td>No</td><td>Reduces CAGR by ~2-4%</td></tr>
+<tr><td>G12</td><td>Portfolio</td><td>F014 cc_v02 + bm200+pl15 correlation — are they truly separate?</td><td class="gap-critical">CRITICAL</td><td>Yes</td><td>No</td><td>No</td><td>If corr &gt;0.8, treat as one allocation</td></tr>
+<tr><td>G13</td><td>Portfolio</td><td>Stop-loss / strategy suspension rules — when to pull the plug</td><td class="gap-critical">CRITICAL</td><td>Partial</td><td>No</td><td>No</td><td>Must define BEFORE entry</td></tr>
+<tr><td>G14</td><td>Portfolio</td><td>Capital scaling — 100W vs 300W vs 1000W execution differences</td><td class="gap-moderate">MODERATE</td><td>Yes</td><td>No</td><td>No</td><td>No (100W fine)</td></tr>
+<tr><td>G15</td><td>Portfolio</td><td>Multi-strategy rebalance coordination — same day or staggered?</td><td class="gap-moderate">MODERATE</td><td>Yes</td><td>No</td><td>No</td><td>Operational, can design</td></tr>
+<tr><td>G16</td><td>Expert/Personal</td><td>Personal MDD tolerance — what does -280K feel like emotionally?</td><td class="gap-critical">CRITICAL</td><td>No (personal)</td><td>No (introspection)</td><td>No</td><td>Must resolve before 100W deploy</td></tr>
+<tr><td>G17</td><td>Expert</td><td>F003 — any practitioner succeeded with similar drawdown guard?</td><td class="gap-important">IMPORTANT</td><td>No</td><td>Yes</td><td>No</td><td>Research only</td></tr>
+<tr><td>G18</td><td>Expert</td><td>F001 event signal specifics — what events, and are they priced faster now?</td><td class="gap-important">IMPORTANT</td><td>No</td><td>Yes</td><td>Yes</td><td>F001 unlock key</td></tr>
+<tr><td>G19</td><td>Expert</td><td>Taiwan small-cap bid-ask spread impact for 15-20 position portfolios</td><td class="gap-important">IMPORTANT</td><td>No</td><td>Yes</td><td>Yes</td><td>Affects true net returns</td></tr>
+<tr><td>G20</td><td>Expert</td><td>Portfolio hedging options for Finlab strategies (TW market instruments)</td><td class="gap-moderate">MODERATE</td><td>Partial</td><td>Yes</td><td>No</td><td>Optional enhancement</td></tr>
+</tbody>
+</table>
+
+<!-- SECTION 6: PRE-DEPLOY CHECKLIST SUMMARY -->
+<h2>Section 6: Critical Pre-Deploy Checklist (Summary)</h2>
+<div class="card">
+<h3>Before deploying ANY real capital (minimum requirements):</h3>
+<p style="color:#f85149; font-weight:bold;">These items are NOT optional. Skipping them = gambling, not investing.</p>
+<table>
+<tr><th>#</th><th>Item</th><th>Why Critical</th><th>What if skipped</th></tr>
+<tr><td>1</td><td>Finlab subscription active and data confirmed working</td><td>Signals require live data</td><td>Cannot execute signals correctly</td></tr>
+<tr><td>2</td><td>Emotionally simulate: "My portfolio drops 280K (28%) — what do I do?"</td><td>Emotional exit is the #1 execution failure</td><td>You will sell at the bottom and miss the recovery</td></tr>
+<tr><td>3</td><td>Define exit rule before entry: "I will pause if drawdown exceeds X%"</td><td>Cannot make rational decisions under P&amp;L stress</td><td>No plan = panic = wrong decision at worst time</td></tr>
+<tr><td>4</td><td>Calculate realistic net CAGR after transaction costs (estimate 2-4% annual drag)</td><td>Backtest CAGR is before costs</td><td>Overestimate returns; may under-size reserve cash</td></tr>
+<tr><td>5</td><td>Decide F014 cc_v02 + bm200+pl15 allocation: treat as ONE F014 exposure, not two separate strategies</td><td>Pair correlation risk</td><td>Unintentionally double-concentrate F014 exposure</td></tr>
+<tr><td>6</td><td>Paper trade at least 1 full rebalance cycle</td><td>Confirms you understand execution</td><td>First real rebalance may have errors (order sizes, stock illiquidity)</td></tr>
+<tr><td>7</td><td>Verify broker can execute 15-20 orders within acceptable time window</td><td>Market impact of large orders in small-caps</td><td>Worse execution prices than assumed</td></tr>
+</table>
+</div>
+
+<div style="background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 16px; margin-top: 20px; color: #8b949e; font-size: 12px;">
+<strong>Data sources used:</strong> 11.Favorite_Single_Strategy_TOI_NRI_Ranking.csv, 12.Favorite_Master_Comparison_TOI_NRI.csv, 05.Practical_Deployment_Guide_ZH.md, docs/AI_HANDOFF/00_AI_MASTER_CONTEXT_EN.md, docs/AI_HANDOFF/01_HUMAN_DASHBOARD_ZH.md, docs/AI_HANDOFF/04_METHOD_PLAYBOOK_EN.md<br>
+<strong>Score labels:</strong> evidence-based (from file data) | rough-estimate (inferred from surrounding data) | assumption-heavy (marked where applied)<br>
+<strong>Generated:</strong> 2026-03-17 | File: 13.Investment_Readiness_Audit.html | DO NOT run new backtests based on this file
+</div>
+</body>
+</html>

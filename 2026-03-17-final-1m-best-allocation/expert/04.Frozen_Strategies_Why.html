@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Frozen Strategies — 為什麼 Frozen？何時可解凍？</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #fffbeb; color: #111; font-size: 14px; line-height: 1.7; }
+  .header { background: linear-gradient(135deg, #78350f, #b45309); color: #fff; padding: 28px 32px; }
+  .header h1 { font-size: 22px; font-weight: 700; }
+  .header p { opacity: 0.85; font-size: 13px; margin-top: 6px; }
+  .container { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  .frozen-card { background: #fff; border: 1px solid #fcd34d; border-radius: 12px; margin-bottom: 28px; overflow: hidden; }
+  .frozen-card .card-header { background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 18px 22px; border-bottom: 1px solid #fcd34d; }
+  .frozen-card .card-header h2 { font-size: 20px; font-weight: 700; color: #78350f; }
+  .frozen-card .card-header .subtitle { font-size: 13px; color: #92400e; margin-top: 4px; }
+  .card-body { padding: 20px 22px; }
+  .metric-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
+  .metric { background: #fef9c3; border: 1px solid #fde68a; border-radius: 8px; padding: 10px 14px; text-align: center; min-width: 90px; }
+  .metric .val { font-size: 20px; font-weight: 700; color: #78350f; }
+  .metric .lbl { font-size: 11px; color: #92400e; margin-top: 2px; }
+  .metric.good .val { color: #166534; }
+  .metric.bad .val { color: #dc2626; }
+  .reason-section { margin: 16px 0; }
+  .reason-section h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .reason-section ul { margin-left: 18px; font-size: 13px; color: #374151; }
+  .reason-section ul li { margin-bottom: 6px; }
+  .can-invest { background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+  .cannot-invest { background: #fef2f2; border: 1px solid #fca5a5; border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+  .condition-box { background: #eff6ff; border: 1px solid #93c5fd; border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+  .condition-box h3 { font-size: 14px; font-weight: 700; color: #1e40af; margin-bottom: 8px; }
+  .timeline { background: #f8fafc; border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+  .timeline h3 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .timeline-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+  .tl-dot { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; margin-top: 5px; flex-shrink: 0; }
+  .tl-dot.active { background: #16a34a; }
+  .tl-dot.blocked { background: #dc2626; }
+  .vs-box { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+  .vs-item { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 14px; }
+  .vs-item h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .t-frozen { background: #fef3c7; color: #92400e; }
+  .t-invest { background: #dcfce7; color: #166534; }
+  .t-cond { background: #ffe4e6; color: #9f1239; }
+  @media (max-width: 600px) { .vs-box { grid-template-columns: 1fr; } }
+  .diff-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+  .diff-table th { background: #fef3c7; padding: 8px 12px; text-align: left; font-weight: 600; border-bottom: 1px solid #fcd34d; }
+  .diff-table td { padding: 8px 12px; border-bottom: 1px solid #fef3c7; }
+  .diff-table tr:last-child td { border-bottom: none; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🔒 Frozen Strategies Deep Dive — 為什麼 Frozen？何時可解凍？</h1>
+  <p>深入解析 F001 / F024 / F003 被 frozen 的完整理由，以及條件式啟用的前提 ｜ 2026-03-17</p>
+</div>
+
+<div class="container">
+
+<!-- F001 -->
+<div class="frozen-card">
+  <div class="card-header">
+    <h2>🐰 F001 監獄兔（Jail Rabbit）</h2>
+    <div class="subtitle">事件驅動型 ｜ 主線版本 V03 ｜ CAGR 67.39% / MDD −26.66%（本地最佳）</div>
+  </div>
+  <div class="card-body">
+
+    <div class="metric-row">
+      <div class="metric"><div class="val">42.00%</div><div class="lbl">Baseline CAGR<br>（平台原版）</div></div>
+      <div class="metric good"><div class="val">67.39%</div><div class="lbl">V03 Best CAGR<br>（本地最佳）</div></div>
+      <div class="metric bad"><div class="val">−56.25%</div><div class="lbl">Baseline MDD<br>（不可接受）</div></div>
+      <div class="metric good"><div class="val">−26.66%</div><div class="lbl">V03 MDD<br>（通過門檻）</div></div>
+    </div>
+
+    <div class="reason-section">
+      <h3>❄️ 為什麼 Frozen？— 5 個原因</h3>
+      <ul>
+        <li><b>原因 1：事件 Alpha 的穩定性未經近期驗證。</b>F001 依賴台灣「處置股」制度（交易所對異常股票的特殊處置措施）的價格反應。這是監管行政性規則，可能在未通知的情況下改變頻率、條件或執行方式，導致策略 alpha 來源消失。</li>
+        <li><b>原因 2：近兩年（R2Y）數據缺失，無法確認信號仍有效。</b>V03 的 3-period 驗證中，R2Y 數字未被明確確認通過門檻（策略目前沒有公開的 R2Y CAGR 數字）。在確認近兩年事件仍在觸發且策略仍有效之前，不宜進主倉。</li>
+        <li><b>原因 3：策略邏輯已優化至頂，繼續優化風險過擬合。</b>V03 已加入 200MA 守衛 + 波動保護 + 次日進場等多個保護機制。目前認為這是最優版本，不建議繼續修改，因此「定版 + frozen」。</li>
+        <li><b>原因 4：流動性與事件頻率問題。</b>處置股事件的觸發頻率和可選股票數量有上限，若市場進入長期多頭或監管收緊，信號可能長期不出現。</li>
+        <li><b>原因 5：Baseline MDD −56.25% 的警示。</b>雖然 V03 將 MDD 壓至 −26.66%，但 Baseline 的 −56.25% 說明這個策略在沒有保護機制時風險極高，需要高度戒慎。</li>
+      </ul>
+    </div>
+
+    <div class="cannot-invest">
+      <b>❌ 不能直接當主投資策略的核心原因：</b>近兩年有效性未驗證，事件 Alpha 穩定性存疑。
+    </div>
+
+    <div class="can-invest">
+      <b>✅ 適合條件式啟用的場景：</b>若確認以下條件後，可考慮「觀察倉（5~10%）」：
+      <ul style="margin:6px 0 0 18px;font-size:13px">
+        <li>處置股事件近 2 季持續觸發（頻率正常）</li>
+        <li>模擬信號 R2Y ≥ 30%（近兩年仍有效）</li>
+        <li>監管規則無重大改變</li>
+      </ul>
+    </div>
+
+    <div class="condition-box">
+      <h3>🎯 解凍前提（同時符合以下條件）</h3>
+      <ul style="margin-left:18px;font-size:13px">
+        <li>等待 2 季 live tracking：記錄每次信號觸發時間、持倉、實際回報</li>
+        <li>確認 R2Y ≥ 30% + 事件頻率正常（每季 ≥ 3~5 次信號）</li>
+        <li>無監管規則重大改動</li>
+        <li>才可升至「衛星倉 10%」，而非立即主倉</li>
+      </ul>
+    </div>
+
+    <div class="reason-section">
+      <h3>📊 F001 vs 「你原本 Summary」的差異比較</h3>
+      <table class="diff-table">
+        <thead><tr><th>項目</th><th>原本 Summary 理解</th><th>本次修正後理解</th></tr></thead>
+        <tbody>
+          <tr><td>F001 的投資狀態</td><td>「有 67.39% CAGR，是優秀策略」</td><td>「CAGR 優秀，但 frozen = 不進主倉，需先驗證近兩年有效性」</td></tr>
+          <tr><td>Frozen 原因</td><td>「定版，不再優化」</td><td>「定版 + 近兩年信號有效性未驗證 = frozen」（兩個原因疊加）</td></tr>
+          <tr><td>進場建議</td><td>無明確進場建議</td><td>必須先 2 季 live tracking，符合條件才可 5~10% 觀察倉</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- F024 -->
+<div class="frozen-card">
+  <div class="card-header">
+    <h2>🥊 F024 研發管理大亂鬥（RnD Brawl）</h2>
+    <div class="subtitle">研發因子 + 動能突破 ｜ V04 含 6% 硬停損 ｜ 歷史最高 Old V02 CAGR 71.48%</div>
+  </div>
+  <div class="card-body">
+
+    <div class="metric-row">
+      <div class="metric"><div class="val">52.39%</div><div class="lbl">Baseline CAGR</div></div>
+      <div class="metric bad"><div class="val">−33.35%</div><div class="lbl">Baseline MDD<br>（超標）</div></div>
+      <div class="metric good"><div class="val">71.48%</div><div class="lbl">Old V02 CAGR<br>（歷史最高）</div></div>
+      <div class="metric bad"><div class="val">−32.70%</div><div class="lbl">Old V02 MDD<br>（超標）</div></div>
+      <div class="metric good"><div class="val">56.71%</div><div class="lbl">V04 CAGR<br>（最新）</div></div>
+      <div class="metric good"><div class="val">−26.15%</div><div class="lbl">V04 MDD<br>（通過門檻）</div></div>
+    </div>
+
+    <div class="reason-section">
+      <h3>❄️ 為什麼 Frozen？— 4 個原因</h3>
+      <ul>
+        <li><b>原因 1：Walk-Forward OOS 失敗。</b>F024 的 walk-forward 分析顯示，V04 的 OOS（Out-of-Sample）平均選擇目標低於 Baseline，3 期中勝過 Baseline 的次數為 0/3 或 2/5。這表示「訓練集上的改進在 OOS 上無法重現」——過擬合風險高。</li>
+        <li><b>原因 2：Old V02 的高回報（71.48%）未經嚴格 OOS 驗證。</b>V02 的歷史最高 CAGR 是在特定時期的參數設置，沒有足夠的 OOS 驗證證明這個高回報是可重現的（而非時期特定的過擬合）。</li>
+        <li><b>原因 3：Sharpe 計算 Bug 的影響。</b>2026-03-17 發現 F024 的分析報告使用 √252（日頻）計算月頻資料的 Sharpe，導致 Sharpe 被低估約 4.58 倍。修正後 Sharpe 顯著提升（V04 R2Y: 0.329→1.508），但這也意味著舊報告中基於 Sharpe 的排名和結論需要重新審視。</li>
+        <li><b>原因 4：近兩年研發因子效益需重新驗證。</b>2024-2025 年的台股市場受 AI / 半導體集中影響，傳統研發因子（研發費用率 / 管理費用率）是否仍有效提供 alpha 需要近期數據確認。</li>
+      </ul>
+    </div>
+
+    <div class="vs-box">
+      <div class="vs-item">
+        <h4>❌ 不能直接當主投資策略</h4>
+        <ul style="margin-left:16px;font-size:12px;color:#374151">
+          <li>Walk-Forward OOS 薄弱</li>
+          <li>71.48% 的歷史最高未 OOS 驗證</li>
+          <li>Baseline MDD −33.35% 超標</li>
+        </ul>
+      </div>
+      <div class="vs-item">
+        <h4>✅ V04 理論上最接近可投資</h4>
+        <ul style="margin-left:16px;font-size:12px;color:#374151">
+          <li>MDD −26.15% 通過門檻</li>
+          <li>CAGR 56.71% 通過門檻</li>
+          <li>含 6% 硬停損保護</li>
+          <li>→ 但 OOS 薄弱，需再驗證</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="condition-box">
+      <h3>🎯 解凍前提（V04 升格為「待驗證儲備倉」的條件）</h3>
+      <ul style="margin-left:18px;font-size:13px">
+        <li>Live tracking 2 季（2026 Q2~Q3），記錄每季實際回報</li>
+        <li>確認 R2Y ≥ 36%（近兩年研發因子仍有效）</li>
+        <li>Walk-forward OOS 勝出率 ≥ 3/5 期</li>
+        <li>符合後，可升至「衛星倉 10~15%」，之後再評估主倉可行性</li>
+      </ul>
+    </div>
+
+    <div class="reason-section">
+      <h3>📊 F024 vs 「你原本 Summary」的差異比較</h3>
+      <table class="diff-table">
+        <thead><tr><th>項目</th><th>原本 Summary 理解</th><th>本次修正後理解</th></tr></thead>
+        <tbody>
+          <tr><td>F024 V04 的狀態</td><td>「V04 已改善 MDD，應可投資」</td><td>「V04 MDD 通過門檻，但 OOS 薄弱 → frozen，需 live tracking 再決定」</td></tr>
+          <tr><td>Old V02 71.48% 的意義</td><td>「歷史最高，證明策略有潛力」</td><td>「歷史最高但 OOS 未驗證 = 過擬合風險。MDD −32.70% 也超標。不能採用。」</td></tr>
+          <tr><td>Sharpe 問題</td><td>分析報告 Sharpe 偏低（如 V04 R2Y Sharpe 0.329）</td><td>已修正：√252 錯誤 → √12，V04 R2Y Sharpe 實為 1.508（修正 2026-03-17）</td></tr>
+          <tr><td>「可投資」的定義</td><td>只看 CAGR + MDD 兩個指標</td><td>需同時通過：CAGR ≥ 38% + MDD ≥ −30% + OOS 驗證 + R2Y 確認</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- F003 -->
+<div class="frozen-card">
+  <div class="card-header">
+    <h2>🐕 F003 藏獒（Tibetan Mastiff）</h2>
+    <div class="subtitle">技術突破型 ｜ V01 最佳 CAGR 51.34% ｜ MDD −34.94%（結構性超標）</div>
+  </div>
+  <div class="card-body">
+
+    <div class="metric-row">
+      <div class="metric"><div class="val">46.00%</div><div class="lbl">Baseline CAGR<br>（平台）</div></div>
+      <div class="metric bad"><div class="val">~−40%</div><div class="lbl">Baseline MDD<br>（超標）</div></div>
+      <div class="metric good"><div class="val">51.34%</div><div class="lbl">V01 Best CAGR</div></div>
+      <div class="metric bad"><div class="val">−34.94%</div><div class="lbl">V01 MDD<br>（仍超標）</div></div>
+    </div>
+
+    <div class="reason-section">
+      <h3>❄️ 為什麼 Frozen？— 結構性 MDD 問題</h3>
+      <ul>
+        <li><b>原因 1：MDD −34.94% 超過 −30% 門檻，且無法壓縮。</b>V01 已是最優版本，CAGR 提升至 51.34%，但 MDD 仍 −34.94%，超過門檻 4.94ppt。</li>
+        <li><b>原因 2：V03 的 MDD 壓縮嘗試均導致爆發力喪失。</b>兩個 MDD 壓縮方向：(1) 10% 硬停損 → 頻繁觸發雙邊洗盤（whipsaw）；(2) 20日波動率 &lt; 7% 過濾 → 殺死起漲前的低波動期，CAGR 大幅下降。</li>
+        <li><b>原因 3：突破型策略天然 MDD 難低。</b>藏獒的核心邏輯是「年新高 + 營收底部脫離」——這類高動能股在牛熊轉換時本來就容易大幅回撤。這是策略族群的結構性問題。</li>
+      </ul>
+    </div>
+
+    <div class="cannot-invest">
+      <b>❌ 不能直接投資的核心原因：</b>MDD 結構性超標。即使最佳版本 V01 CAGR 高達 51.34%，但 MDD −34.94% 代表 100 萬帳戶最壞情境可能虧損約 35 萬，超過可接受風險上限。
+    </div>
+
+    <div class="condition-box">
+      <h3>🎯 何時才值得重新測試？</h3>
+      <ul style="margin-left:18px;font-size:13px">
+        <li>若發現能在不犧牲 CAGR 的前提下將 MDD 壓縮至 −30% 以內的新方法（非停損、非波動率過濾）</li>
+        <li>例如：動態部位規模調整、配對對沖、市場環境切換信號等</li>
+        <li>目前已知方向（停損 + 波動率）均失敗，需要全新思路</li>
+        <li>這是「請教高手」的核心問題之一（見 02.Expert_Question_Pack.html Q22）</li>
+      </ul>
+    </div>
+
+    <div class="reason-section">
+      <h3>🔄 F003 的替代定位：Frozen 但非放棄</h3>
+      <ul>
+        <li><b>Expert Review 定位：</b>F003 應作為「等待突破的候選策略」——保留在研究中，一旦有新方法解決 MDD 問題，立即重新測試。</li>
+        <li><b>事件觀察定位：</b>在台股趨勢極度清晰（如 2023-2024 AI 行情）的時期，可考慮 F003 的小倉觀察（5%），但不作主倉。</li>
+        <li><b>組合縮放思路：</b>理論上，若只部署 50% 資金在 F003（另 50% 在低 MDD 策略），組合層面 MDD 可能在 −27% 左右——但這是「組合層面控制」非「策略層面修復」。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- Summary -->
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px;margin-top:4px;">
+  <h3 style="font-size:15px;font-weight:700;margin-bottom:14px">📋 三個 Frozen 策略的核心區分</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr style="background:#f1f5f9">
+        <th style="padding:9px 12px;text-align:left;border-bottom:2px solid #e5e7eb">策略</th>
+        <th style="padding:9px 12px;text-align:left;border-bottom:2px solid #e5e7eb">Frozen 類型</th>
+        <th style="padding:9px 12px;text-align:left;border-bottom:2px solid #e5e7eb">MDD 問題？</th>
+        <th style="padding:9px 12px;text-align:left;border-bottom:2px solid #e5e7eb">OOS 問題？</th>
+        <th style="padding:9px 12px;text-align:left;border-bottom:2px solid #e5e7eb">信號有效性問題？</th>
+        <th style="padding:9px 12px;text-align:left;border-bottom:2px solid #e5e7eb">最可能的解凍路徑</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:9px 12px;border-bottom:1px solid #f3f4f6"><b>F001 監獄兔</b></td>
+        <td style="padding:9px 12px;border-bottom:1px solid #f3f4f6"><span class="tag t-cond">信號有效性待驗</span></td>
+        <td style="padding:9px 12px;border-bottom:1px solid #f3f4f6;color:#166534">否（V03 −26.66%）</td>
+        <td style="padding:9px 12px;border-bottom:1px solid #f3f4f6;color:#166534">否（策略定版）</td>
+        <td style="padding:9px 12px;border-bottom:1px solid #f3f4f6;color:#dc2626">是（近兩年未驗證）</td>
+        <td style="padding:9px 12px;border-bottom:1px solid #f3f4f6">確認 R2Y ≥ 30% + 事件頻率正常</td>
+      </tr>
+      <tr>
+        <td style="padding:9px 12px;border-bottom:1px solid #f3f4f6"><b>F024 研發大亂鬥</b></td>
+        <td style="padding:9px 12px;border-bottom:1px solid #f3f4f6"><span class="tag t-frozen">OOS 待驗</span></td>
+        <td style="padding:9px 12px;border-bottom:1px solid #f3f4f6;color:#166534">否（V04 −26.15%）</td>
+        <td style="padding:9px 12px;border-bottom:1px solid #f3f4f6;color:#dc2626">是（walk-forward 失敗）</td>
+        <td style="padding:9px 12px;border-bottom:1px solid #f3f4f6;color:#ea580c">部分（研發因子近期效益待確認）</td>
+        <td style="padding:9px 12px;border-bottom:1px solid #f3f4f6">Live tracking 2 季，R2Y ≥ 36%</td>
+      </tr>
+      <tr>
+        <td style="padding:9px 12px"><b>F003 藏獒</b></td>
+        <td style="padding:9px 12px"><span class="tag t-frozen">MDD 結構性超標</span></td>
+        <td style="padding:9px 12px;color:#dc2626">是（V01 −34.94%）</td>
+        <td style="padding:9px 12px;color:#166534">否（V01 無 OOS 問題）</td>
+        <td style="padding:9px 12px;color:#166534">否（突破信號仍有效）</td>
+        <td style="padding:9px 12px">新方法將 MDD 壓至 −30% 以內且不犧牲 CAGR</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</div>
+
+<div style="text-align:center;padding:16px;font-size:12px;color:#6b7280;background:#f3f4f6;border-top:1px solid #e5e7eb;margin-top:20px;">
+  此文件基於截至 2026-03-17 之回測研究。Frozen 狀態不等於放棄，而是「等待特定條件再評估」。
+</div>
+</body>
+</html>

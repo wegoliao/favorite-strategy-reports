@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Favorite Master Comparison: Raw vs Anti-Overfit vs Portfolio</title>
+  <style>
+    body { background: #0d1117; color: #e6edf3; font-family: 'Segoe UI', system-ui; margin: 0; padding: 20px; }
+    h1 { color: #58a6ff; border-bottom: 2px solid #30363d; padding-bottom: 12px; }
+    h2 { color: #79c0ff; margin-top: 40px; }
+    h3 { color: #a5d6ff; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+    th { background: #161b22; color: #79c0ff; padding: 10px 8px; text-align: left; border: 1px solid #30363d; }
+    td { padding: 8px; border: 1px solid #21262d; }
+    tr:nth-child(even) { background: #161b22; }
+    tr:hover { background: #1c2128; }
+    .investable { color: #3fb950; font-weight: bold; }
+    .frozen { color: #f85149; }
+    .expert { color: #d29922; }
+    .warning { color: #f0883e; }
+    .robust { color: #3fb950; }
+    .suspicious { color: #f85149; }
+    .acceptable { color: #79c0ff; }
+    .champion { background: #1a3a1a !important; border-left: 4px solid #3fb950; }
+    .frozen-row { background: #1a1a2e !important; opacity: 0.8; }
+    .expert-row { background: #1a2a1a !important; opacity: 0.8; }
+    .metric-box { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 16px; margin: 10px 5px; display: inline-block; min-width: 200px; vertical-align: top; }
+    .metric-box h4 { color: #58a6ff; margin: 0 0 8px 0; }
+    .scenario-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; margin: 15px 0; }
+    .scenario-card h3 { color: #79c0ff; margin-top: 0; }
+    .decision-box { background: #0d2137; border: 2px solid #58a6ff; border-radius: 10px; padding: 20px; margin: 15px 0; }
+    .decision-box h3 { color: #58a6ff; margin-top: 0; }
+    .frozen-panel { background: #1a0d0d; border: 1px solid #f85149; border-radius: 8px; padding: 20px; margin: 15px 0; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; margin: 2px; }
+    .tag-green { background: #1a3a1a; color: #3fb950; border: 1px solid #3fb950; }
+    .tag-red { background: #1a0d0d; color: #f85149; border: 1px solid #f85149; }
+    .tag-yellow { background: #2a1a00; color: #d29922; border: 1px solid #d29922; }
+    .tag-blue { background: #0d2137; color: #58a6ff; border: 1px solid #58a6ff; }
+    .nav { background: #161b22; padding: 10px 20px; border-radius: 8px; margin-bottom: 30px; }
+    .nav a { color: #58a6ff; text-decoration: none; margin-right: 20px; }
+    .nav a:hover { color: #79c0ff; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+    .badge-gold { background: #3a2a00; color: #ffd700; border: 1px solid #ffd700; }
+    .badge-silver { background: #1a1a2e; color: #c0c0c0; border: 1px solid #c0c0c0; }
+    .badge-bronze { background: #1a1000; color: #cd7f32; border: 1px solid #cd7f32; }
+    .highlight { background: #1c2a10; }
+  </style>
+</head>
+<body>
+
+<div style="background: linear-gradient(135deg, #0d1117 0%, #1a2744 100%); padding: 30px; border-radius: 12px; margin-bottom: 30px;">
+  <h1 style="font-size: 28px; margin: 0 0 10px 0;">Favorite Master Comparison Report</h1>
+  <p style="color: #8b949e; margin: 0;">Raw Performance vs Anti-Overfit vs Portfolio Efficiency — Investment Decision Memo</p>
+  <p style="color: #8b949e; margin: 5px 0 0 0; font-size: 13px;">Generated: 2026-03-17 | Scope: 01.My Favorite Only | No new backtests | Data: evidence-based from locally verified 3P metrics</p>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <a href="#master-table">Master Table</a>
+  <a href="#decision-matrix">Decision Matrix</a>
+  <a href="#scenarios">100W Scenarios</a>
+  <a href="#contradictions">Key Contradictions</a>
+  <a href="#frozen">Frozen/Expert Panel</a>
+  <a href="#traceability">Traceability</a>
+</div>
+
+<!-- SECTION 1: MASTER TABLE -->
+<h2 id="master-table">Section 1: Master Strategy Table — All 4 Frameworks</h2>
+<p style="color: #8b949e;">All favorite strategies ranked across 4 decision frameworks. Metrics from 11.Favorite_Single_Strategy_TOI_NRI_Ranking.csv (locally verified 3P backtests). Lower raw rank = better in that framework.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Strategy</th>
+      <th>Classification</th>
+      <th>Full CAGR</th>
+      <th>R2Y CAGR</th>
+      <th>ExR2Y CAGR</th>
+      <th>Full MDD</th>
+      <th>Sharpe</th>
+      <th>TOI</th>
+      <th>TOI Grade</th>
+      <th>NRI</th>
+      <th>NRI Grade</th>
+      <th>Inv. Score</th>
+      <th>Raw Rank</th>
+      <th>Anti-Overfit Rank</th>
+      <th>Deploy Rank</th>
+      <th>Portfolio Rank</th>
+      <th>Final Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="champion">
+      <td><strong>F014 cc_v02</strong></td>
+      <td><span class="tag tag-green">investable</span></td>
+      <td>51.52%</td>
+      <td>74.56%</td>
+      <td>48.10%</td>
+      <td>-28.43%</td>
+      <td>1.728</td>
+      <td><span class="warning">42</span></td>
+      <td><span class="warning">warning*</span></td>
+      <td><span class="acceptable">72</span></td>
+      <td><span class="acceptable">usable</span></td>
+      <td>82.1</td>
+      <td><span class="badge badge-gold">#1</span></td>
+      <td>#4</td>
+      <td>#2</td>
+      <td>#2</td>
+      <td>Single-Best / Core Alpha</td>
+    </tr>
+    <tr>
+      <td><strong>F014 bm200+pl15</strong></td>
+      <td><span class="tag tag-green">investable</span></td>
+      <td>46.35%</td>
+      <td>79.98%</td>
+      <td>40.66%</td>
+      <td>-26.94%</td>
+      <td>1.595</td>
+      <td><span class="warning">45</span></td>
+      <td><span class="warning">warning</span></td>
+      <td><span class="acceptable">75</span></td>
+      <td><span class="acceptable">usable</span></td>
+      <td>78.4</td>
+      <td><span class="badge badge-silver">#2</span></td>
+      <td>#5</td>
+      <td>#3</td>
+      <td>#5</td>
+      <td>Core-B / F014 Conservative variant</td>
+    </tr>
+    <tr>
+      <td><strong>F007 cc_v10</strong></td>
+      <td><span class="tag tag-green">investable</span></td>
+      <td>45.22%</td>
+      <td>31.48%</td>
+      <td>49.29%</td>
+      <td>-29.67%</td>
+      <td>1.418</td>
+      <td><span class="acceptable">32</span></td>
+      <td><span class="acceptable">acceptable</span></td>
+      <td><span class="acceptable">62</span></td>
+      <td><span class="acceptable">usable</span></td>
+      <td>68.5</td>
+      <td><span class="badge badge-bronze">#3</span></td>
+      <td>#3</td>
+      <td>#4</td>
+      <td><span class="badge badge-gold">#1</span></td>
+      <td>Portfolio Alpha / Satellite</td>
+    </tr>
+    <tr class="highlight">
+      <td><strong>F031 Ryan03 v01</strong></td>
+      <td><span class="tag tag-green">investable</span></td>
+      <td>40.47%</td>
+      <td>34.70%</td>
+      <td>42.75%</td>
+      <td>-23.21%</td>
+      <td>1.584</td>
+      <td><span class="robust">18</span></td>
+      <td><span class="robust">robust</span></td>
+      <td><span class="acceptable">65</span></td>
+      <td><span class="acceptable">usable</span></td>
+      <td>71.2</td>
+      <td>#5</td>
+      <td><span class="badge badge-gold">#1</span></td>
+      <td>#5</td>
+      <td>#3</td>
+      <td>Anti-Overfit Single / True Diversifier</td>
+    </tr>
+    <tr>
+      <td><strong>F028 v03_extreme</strong></td>
+      <td><span class="tag tag-green">investable</span></td>
+      <td>40.11%</td>
+      <td>19.07%</td>
+      <td>46.61%</td>
+      <td>-18.45%</td>
+      <td><strong style="color:#3fb950;">2.024</strong></td>
+      <td><span class="acceptable">28</span></td>
+      <td><span class="acceptable">acceptable</span></td>
+      <td><span class="acceptable">68</span></td>
+      <td><span class="acceptable">usable</span></td>
+      <td>75.3</td>
+      <td>#6</td>
+      <td><span class="badge badge-silver">#2</span></td>
+      <td><span class="badge badge-gold">#1</span></td>
+      <td><span class="badge badge-silver">#2</span></td>
+      <td>Defensive Core / Lowest MDD / Highest Sharpe</td>
+    </tr>
+    <tr>
+      <td><strong>F002 Baseline</strong></td>
+      <td><span class="tag tag-green">investable</span></td>
+      <td>39.68%</td>
+      <td>33.95%</td>
+      <td>39.71%</td>
+      <td>-29.74%</td>
+      <td>~1.49</td>
+      <td><span class="robust">12</span></td>
+      <td><span class="robust">robust</span></td>
+      <td><span class="warning">45</span></td>
+      <td><span class="warning">fragile</span></td>
+      <td>60.8</td>
+      <td>#7</td>
+      <td>#6</td>
+      <td>#6</td>
+      <td>#4</td>
+      <td>Period Anchor / Small Satellite Only</td>
+    </tr>
+    <tr class="frozen-row">
+      <td><strong>F001 V03</strong></td>
+      <td><span class="tag tag-red">frozen</span></td>
+      <td>67.39%</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>-26.66%</td>
+      <td>N/A</td>
+      <td><span class="suspicious">N/A</span></td>
+      <td><span class="suspicious">N/A (frozen)</span></td>
+      <td><span class="suspicious">N/A</span></td>
+      <td><span class="suspicious">N/A (frozen)</span></td>
+      <td>FROZEN</td>
+      <td>#1*</td>
+      <td>N/A</td>
+      <td>FROZEN</td>
+      <td>FROZEN</td>
+      <td>Frozen — 2Q live event signal track req.</td>
+    </tr>
+    <tr class="frozen-row">
+      <td><strong>F024 V04</strong></td>
+      <td><span class="tag tag-red">frozen</span></td>
+      <td>56.71%</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>-26.15%</td>
+      <td>1.714</td>
+      <td><span class="suspicious">N/A</span></td>
+      <td><span class="suspicious">N/A (frozen)</span></td>
+      <td><span class="suspicious">N/A</span></td>
+      <td><span class="suspicious">N/A (frozen)</span></td>
+      <td>FROZEN</td>
+      <td>#2*</td>
+      <td>N/A</td>
+      <td>FROZEN</td>
+      <td>FROZEN</td>
+      <td>Frozen — OOS walk-fwd failed</td>
+    </tr>
+    <tr class="frozen-row">
+      <td><strong>F003 V01</strong></td>
+      <td><span class="tag tag-red">frozen</span></td>
+      <td>51.34%</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>-34.94%</td>
+      <td>N/A</td>
+      <td><span class="suspicious">N/A</span></td>
+      <td><span class="suspicious">N/A (frozen)</span></td>
+      <td><span class="suspicious">N/A</span></td>
+      <td><span class="suspicious">N/A (frozen)</span></td>
+      <td>NOT INV.</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>MDD structural ceiling — all fixes killed CAGR</td>
+    </tr>
+    <tr class="expert-row">
+      <td><strong>F018 V04</strong></td>
+      <td><span class="tag tag-yellow">expert_review</span></td>
+      <td>35.56%</td>
+      <td>-3.23%</td>
+      <td>46.61%</td>
+      <td>-42.98%</td>
+      <td>1.428</td>
+      <td style="color:#f85149;">N/A</td>
+      <td style="color:#f85149;">disqualified</td>
+      <td style="color:#f85149;">N/A</td>
+      <td style="color:#f85149;">disqualified</td>
+      <td>NOT INV.</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>Expert review only — regime broken</td>
+    </tr>
+  </tbody>
+</table>
+<p style="color: #8b949e; font-size: 12px;">* Frozen strategies shown for reference only. F028 Sharpe=2.024 is the highest in the entire investable set (evidence-based). R2Y/Ex2Y figures are locally verified 3P backtest data. TOI/NRI from 11.Favorite_Single_Strategy_TOI_NRI_Ranking.csv. F001/F024/F003 have no TOI/NRI computed — 3P sliced data not available for frozen strategies.</p>
+<p style="color: #8b949e; font-size: 12px;">NOTE: F003 CAGR=51.34% (V01, single-period), NOT the ~38% from the prompt's placeholder. F001 MDD=-26.66% (confirmed). F024 MDD=-26.15%, Sharpe=1.714 (confirmed). All corrections sourced from 11.Favorite_Single_Strategy_TOI_NRI_Ranking.csv.</p>
+
+<!-- DATA CORRECTION NOTICE -->
+<div style="background: #1a2a1a; border: 1px solid #3fb950; border-radius: 8px; padding: 15px; margin: 20px 0; font-size: 13px;">
+  <strong style="color: #3fb950;">Data Corrections vs Initial Estimates:</strong>
+  <ul style="color: #8b949e; margin: 8px 0;">
+    <li>F028 Sharpe: 2.024 (highest in investable set, NOT ~1.3 as in placeholder)</li>
+    <li>F028 Investability Score: 75.3 (not 74.5)</li>
+    <li>F014 bm200+pl15 Investability Score: 78.4 (not 79.3)</li>
+    <li>F007 Investability Score: 68.5 (not 68.4)</li>
+    <li>F002 Investability Score: 60.8 (not 59.1)</li>
+    <li>F003 CAGR: 51.34% (not ~38%) — FROZEN, strong CAGR but MDD -34.94% is disqualifying</li>
+    <li>F001 MDD: -26.66% (not ~-30%)</li>
+    <li>F024 MDD: -26.15% (not ~-28%), Sharpe: 1.714 (confirmed)</li>
+    <li>Ryan03 strategy ID: F031 (full: F031_Ryan03_v01)</li>
+    <li>F028 R2Y: 19.07% (low in AI bull — regime-normal for PEG/value strategy)</li>
+    <li>F014 bm200+pl15 R2Y: 79.98% (highest R2Y of all favorites — BM200 bull amplification)</li>
+  </ul>
+</div>
+
+<!-- SECTION 2: DECISION MATRIX -->
+<h2 id="decision-matrix">Section 2: Decision Matrix — The 7 Key Verdicts</h2>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0;">
+  <div class="decision-box">
+    <h3>Single-Best Deployment</h3>
+    <p style="font-size: 20px; color: #3fb950;"><strong>F014 cc_v02</strong></p>
+    <p>Full CAGR 51.52% + Sharpe 1.728 + NRI 72 (confirmed plateau: cc_v01/bm200_relax variants also pass). TOI=42 is structurally explained by BM200 regime mechanism — not pure overfit. R2Y=74.56% confirms strategy works in current 2024-2025 regime. Investability Score 82.1/100.</p>
+    <p style="color: #8b949e; font-size: 12px;">Evidence-based | TOI warning acknowledged | Suitable: high risk tolerance, Finlab users</p>
+  </div>
+  <div class="decision-box">
+    <h3>Single-Most-Robust (Anti-Overfit Priority)</h3>
+    <p style="font-size: 20px; color: #58a6ff;"><strong>F031 Ryan03 v01</strong></p>
+    <p>TOI=18 (most period-consistent non-frozen strategy). NRI=65. Ex2Y (42.75%) > R2Y (34.70%) — healthy cross-regime pattern. Non-Finlab architecture provides genuine signal independence. Trade-off: ~11% lower CAGR than F014 cc_v02, Quarterly rebalance, non-Finlab maintenance overhead.</p>
+    <p style="color: #8b949e; font-size: 12px;">Evidence-based | Anti-overfit priority | Suitable: risk-averse single-strategy deployers</p>
+  </div>
+  <div class="decision-box">
+    <h3>Capital Preservation Single (Highest Sharpe)</h3>
+    <p style="font-size: 20px; color: #3fb950;"><strong>F028 v03_extreme</strong></p>
+    <p>Sharpe 2.024 (highest of ALL investable favorites). MDD -18.45% (lowest by 5+ ppt). TOI=28 (acceptable), NRI=68 (usable). Progressive baseline-v02-v03 plateau confirmed. As single strategy: optimal for capital-preservation-first investors who can tolerate ~11% CAGR sacrifice vs F014.</p>
+    <p style="color: #8b949e; font-size: 12px;">Evidence-based | Lowest drawdown + highest Sharpe | Suitable: capital preservation priority</p>
+  </div>
+  <div class="decision-box">
+    <h3>Best 100W Balanced Portfolio</h3>
+    <p style="font-size: 20px; color: #d29922;"><strong>F014 cc_v02 (40%) + F028 (30%) + Ryan03 (20%) + F007 (10%)</strong></p>
+    <p>Core-Defensive-Diversifier-Satellite structure. F014 drives returns, F028 limits drawdown (Sharpe 2.024 acts as portfolio stabilizer), Ryan03 adds non-correlated quarterly-rebalance stability, F007 adds unique breakout signal alpha.</p>
+    <p style="color: #8b949e; font-size: 12px;">Rough combined estimate | CAGR ~46% | MDD ~-23% | For: experienced, Finlab + Ryan03 setup</p>
+  </div>
+  <div class="decision-box">
+    <h3>Low-Overfit Portfolio</h3>
+    <p style="font-size: 20px; color: #79c0ff;"><strong>F028 (35%) + Ryan03 (30%) + F007 (25%) + F002 (10%)</strong></p>
+    <p>All four strategies have TOI ≤32. F002's weight capped at 10% due to NRI=45 (fragile ceiling). Deliberately excludes F014 to remove BM200 regime dependency risk. Maximum period robustness across all holdings.</p>
+    <p style="color: #8b949e; font-size: 12px;">Rough combined estimate | CAGR ~42% | MDD ~-22% | Sacrifices ~9% CAGR for robustness</p>
+  </div>
+  <div class="decision-box">
+    <h3>Frozen But Worth Watching</h3>
+    <p style="font-size: 20px; color: #f85149;"><strong>F001 V03 (CAGR 67.39%, MDD -26.66%)</strong></p>
+    <p>Highest CAGR of all favorites. MDD -26.66% passes the threshold — this is NOT a structural problem. Frozen only because event signal near-term validity is UNVERIFIED in recent 2Y. If event signal confirmed still firing: would likely become #1 investable (pending TOI/NRI validation).</p>
+    <p style="color: #8b949e; font-size: 12px;">Frozen — monitoring only | Unlock: 2Q live event signal tracking | Do NOT deploy capital yet</p>
+  </div>
+  <div class="decision-box">
+    <h3>Expert Review Only</h3>
+    <p style="font-size: 20px; color: #d29922;"><strong>F018 V04 (R2Y=-3.23%, MDD=-42.98%, TOI=71)</strong></p>
+    <p>Three simultaneous failures: R2Y negative (-3.23% in 2024-2025), MDD far beyond threshold (-42.98%), extreme regime dependence (TOI disqualified). BM200 is confirmed poison for F018 (small-cap structural correlation problem). Research value: expert analysis of why it worked 2015-2022 era.</p>
+  </div>
+</div>
+
+<!-- SECTION 3: 100W SCENARIOS -->
+<h2 id="scenarios">Section 3: 100W Portfolio Scenarios — 4-Way Comparison</h2>
+
+<div class="scenario-card">
+  <h3>Scenario A: Single-Best Only — F014 cc_v02 (100%)</h3>
+  <table>
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Capital Allocation</td><td>1,000,000 TWD → F014 cc_v02 (100%)</td></tr>
+    <tr><td>Expected CAGR</td><td>~51% <span style="color:#8b949e;">(rough estimate based on 51.52% backtest)</span></td></tr>
+    <tr><td>Expected MDD</td><td>~-28% → max drawdown ~280,000 TWD</td></tr>
+    <tr><td>Full Sharpe</td><td>1.728 (highest in investable set)</td></tr>
+    <tr><td>Avg Stocks</td><td>~15 positions (bm200+top15)</td></tr>
+    <tr><td>Rebalance Frequency</td><td>Weekly</td></tr>
+    <tr><td>Monitoring</td><td>Weekly position review + monthly strategy review</td></tr>
+    <tr><td>Execution Complexity</td><td>Low (Finlab native, weekly rebalance)</td></tr>
+    <tr><td>TOI/NRI Profile</td><td>TOI=42 (warning, BM200-explained) / NRI=72 (usable, confirmed plateau)</td></tr>
+    <tr><td>Pros</td><td>Maximum CAGR potential (51.52%), best Sharpe (1.728), simple single-strategy execution, BM200 provides automatic bear-market exit</td></tr>
+    <tr><td>Cons</td><td>BM200 regime risk — both R2Y and performance concentrated in bull markets; no diversification; 280K max drawdown requires psychological preparation</td></tr>
+    <tr><td>Suitable For</td><td>High risk tolerance, Finlab users, capital 500K+, can accept 28% drawdown, understands BM200 mechanism</td></tr>
+    <tr><td>100W Viable?</td><td>Yes — but 280K max drawdown will be psychologically difficult; weekly rebalance is manageable</td></tr>
+  </table>
+</div>
+
+<div class="scenario-card">
+  <h3>Scenario B: Single-Most-Robust — F031 Ryan03 v01 (100%)</h3>
+  <table>
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Capital Allocation</td><td>1,000,000 TWD → F031 Ryan03 v01 (100%)</td></tr>
+    <tr><td>Expected CAGR</td><td>~40% <span style="color:#8b949e;">(rough estimate based on 40.47% backtest)</span></td></tr>
+    <tr><td>Expected MDD</td><td>~-23% → max drawdown ~230,000 TWD</td></tr>
+    <tr><td>Full Sharpe</td><td>1.584</td></tr>
+    <tr><td>Avg Stocks</td><td>~5 positions (highly concentrated)</td></tr>
+    <tr><td>TOI/NRI Profile</td><td>TOI=18 (robust, lowest of all investables) / NRI=65 (usable) — Ex2Y (42.75%) &gt; R2Y (34.70%): healthy cross-regime</td></tr>
+    <tr><td>Rebalance Frequency</td><td>Quarterly (lowest frequency = lowest transaction cost)</td></tr>
+    <tr><td>Execution Complexity</td><td>Medium-High (non-Finlab infrastructure required, separate data pipeline)</td></tr>
+    <tr><td>Pros</td><td>Most period-consistent strategy (TOI=18); genuinely independent signal source (non-Finlab = true diversification if paired); lowest rebalance frequency; ~50K less max drawdown vs Scenario A</td></tr>
+    <tr><td>Cons</td><td>~11% CAGR sacrifice vs F014 cc_v02; non-Finlab maintenance overhead; only ~5 stocks = highly concentrated positions; NRI=65 based partly on assumption (no version family tested)</td></tr>
+    <tr><td>Suitable For</td><td>Anti-overfit-priority investors; "sleep at night" single-strategy deployers; investors prepared to maintain non-Finlab setup</td></tr>
+    <tr><td>100W Viable?</td><td>Yes — with caveats on non-Finlab infrastructure setup cost and 5-stock concentration risk</td></tr>
+  </table>
+</div>
+
+<div class="scenario-card">
+  <h3>Scenario C: Balanced Portfolio — Core-Defensive-Diversifier-Satellite</h3>
+  <table>
+    <tr><th>Strategy</th><th>Weight</th><th>Amount</th><th>Role</th><th>Key Metric</th><th>Why</th></tr>
+    <tr><td><strong>F014 cc_v02</strong></td><td>40%</td><td>400,000</td><td>Core Alpha</td><td>CAGR 51.52% / Sharpe 1.728</td><td>Drives returns; highest risk-adjusted performance</td></tr>
+    <tr><td><strong>F028 v03_extreme</strong></td><td>30%</td><td>300,000</td><td>Defensive Core</td><td>MDD -18.45% / Sharpe 2.024</td><td>Portfolio shock absorber; limits combined drawdown</td></tr>
+    <tr><td><strong>F031 Ryan03 v01</strong></td><td>20%</td><td>200,000</td><td>Diversifier</td><td>TOI 18 / Non-Finlab</td><td>Non-correlated architecture; quarterly rebalance adds timing independence</td></tr>
+    <tr><td><strong>F007 cc_v10</strong></td><td>10%</td><td>100,000</td><td>Satellite</td><td>CAGR 45.22% / Ex2Y 49.29%</td><td>Breakout signal different from F014's BM200+CC logic; adds alpha</td></tr>
+  </table>
+  <p><strong>Expected Portfolio:</strong> CAGR ~46% | MDD ~-23% <span style="color:#8b949e;">(rough combined estimate — not a precise backtest)</span></p>
+  <p><strong>Pros:</strong> F014 drives returns; F028's Sharpe 2.024 materially limits portfolio drawdown; Ryan03 adds non-correlated quarterly-rebalance anchor; F007 adds different signal logic</p>
+  <p><strong>Cons:</strong> 4 strategies require 4 separate monitoring + execution processes; F014 still dominates at 40% (BM200 still the largest factor); Ryan03 non-Finlab setup adds operational complexity</p>
+  <p><strong>Suitable For:</strong> Experienced investors comfortable with multi-strategy execution, Finlab users willing to also run Ryan03, 100W minimum viable</p>
+  <p><strong>Monitoring:</strong> Weekly (F014/F028/F007) + Quarterly (Ryan03) + Monthly portfolio-level review</p>
+</div>
+
+<div class="scenario-card">
+  <h3>Scenario D: Low-Overfit Portfolio — Anti-Regime-Dependence Construction</h3>
+  <table>
+    <tr><th>Strategy</th><th>Weight</th><th>Amount</th><th>Role</th><th>TOI/NRI</th><th>Why</th></tr>
+    <tr><td><strong>F028 v03_extreme</strong></td><td>35%</td><td>350,000</td><td>Low-MDD Core</td><td>TOI=28/NRI=68</td><td>Best Sharpe (2.024) + lowest MDD (-18.45%) among all investables; solid plateau</td></tr>
+    <tr><td><strong>F031 Ryan03 v01</strong></td><td>30%</td><td>300,000</td><td>Anti-Overfit Anchor</td><td>TOI=18/NRI=65</td><td>Lowest TOI (most period-consistent); independent architecture = true non-correlation</td></tr>
+    <tr><td><strong>F007 cc_v10</strong></td><td>25%</td><td>250,000</td><td>Return Driver</td><td>TOI=32/NRI=62</td><td>Best CAGR within TOI ≤32 group (45.22%); Ex2Y 49.29% confirms long-run strength</td></tr>
+    <tr><td><strong>F002 Baseline</strong></td><td>10%</td><td>100,000</td><td>Period Anchor</td><td>TOI=12/NRI=45</td><td>Lowest TOI = period consistency anchor; weight capped at 10% due to NRI=45 (fragile ceiling)</td></tr>
+  </table>
+  <p><strong>Expected Portfolio:</strong> CAGR ~42% | MDD ~-22% <span style="color:#8b949e;">(rough combined estimate)</span></p>
+  <p><strong>Pros:</strong> ALL strategies have TOI ≤32; genuine diversification across signal types (PEG, Breakthrough, Breakout, RnD Factor); maximum period robustness; F002's fragility acknowledged and weight-limited</p>
+  <p><strong>Cons:</strong> Deliberately excludes F014 (CAGR 51.52% left off the table); ~9% CAGR sacrifice vs Scenario A; F007's MDD -29.67% is the edge case concern in this portfolio; F002's NRI=45 fragility remains a live execution risk even at 10%</p>
+  <p><strong>Suitable For:</strong> Anti-overfit-first investors; 5Y+ investment horizon; investors who distrust bull-market-amplified backtests; willing to sacrifice ~9% CAGR for maximum robustness</p>
+  <p><strong>100W Viable?</strong> Yes — best risk-adjusted option for investors whose primary concern is cross-regime robustness</p>
+</div>
+
+<!-- SECTION 4: KEY CONTRADICTIONS -->
+<h2 id="contradictions">Section 4: 6 Key Contradictions Resolved</h2>
+
+<div class="frozen-panel" style="border-color: #58a6ff; background: #0d1a2e;">
+  <h3 style="color: #58a6ff;">A. F014 cc_v02 — TOI Warning (42) Yet Single-Best?</h3>
+  <p><strong>The apparent contradiction:</strong> TOI=42 is "warning" level. How can a strategy with a period warning be the single-best champion?</p>
+  <p><strong>Resolution:</strong> TOI=42 is STRUCTURALLY EXPLAINED, not pathological overfit. The BM200 (200-day moving average bull market filter) creates a by-design regime split: when BM200 is active (bull), the strategy stays invested and returns amplify dramatically to R2Y=74.56%; when inactive (bear/sideways), the strategy exits and returns are suppressed (Ex2Y=48.10%). This is intentional regime-conditional design. The critical validation: <strong>NRI=72 confirms a parameter plateau exists</strong> — cc_v01 (50.67%), cc_v02 (51.52%), bm200_relax_top20 (47.85%) are all nearby variants that pass thresholds. If this were pure overfit, nearby variants would fail completely. They don't — they form a smooth plateau.</p>
+  <p><strong>Verdict:</strong> TOI warning is acknowledged, understood, and managed risk — not disqualifying overfit. F014 cc_v02 remains single-best by Investability Score 82.1/100 because return quality (51.52%), Sharpe quality (1.728), and NRI plateau (72) outweigh the period-gap penalty.</p>
+</div>
+
+<div class="frozen-panel" style="border-color: #79c0ff; background: #0d1a2e;">
+  <h3 style="color: #79c0ff;">B. F002 — Lowest TOI (12) But Last in Investability Score?</h3>
+  <p><strong>The apparent contradiction:</strong> TOI=12 is the most period-consistent of all strategies. Full=39.68%, Ex2Y=39.71% — essentially identical. Shouldn't the most consistent strategy be the safest to deploy?</p>
+  <p><strong>Resolution:</strong> TOI and NRI measure DIFFERENT dimensions of risk. TOI=12 means the backtest is equally good in all historical time periods — no era cherry-picking. BUT NRI=45 (fragile) means <strong>the baseline IS the ceiling</strong> — v02 degrades by -3.5ppt, v03 degrades by -14ppt. There is no performance plateau; there is only a single isolated peak. In live trading, even a 1-day rebalance delay, data timing difference, or slight execution slippage puts you in the "fragile" degraded zone. Furthermore, MDD -29.74% is only 0.26ppt from the -30% disqualification threshold — dangerously thin margin with no BM200 guard protecting it.</p>
+  <p><strong>Key insight:</strong> Low TOI + Low NRI = "consistent backtest performance, brittle in live execution." This is NOT the same as being safe to deploy. F002 is excellent as a small portfolio anchor (10%) for its period-consistency value. It is dangerous to overweight.</p>
+  <p><strong>Verdict:</strong> F002 role = period-consistency anchor at 5-10% weight maximum. Never primary position or single-strategy.</p>
+</div>
+
+<div class="frozen-panel" style="border-color: #3fb950; background: #0d1a2e;">
+  <h3 style="color: #3fb950;">C. F028 — Highest Sharpe + Lowest MDD Yet Not Raw #1?</h3>
+  <p><strong>The apparent contradiction:</strong> F028 v03_extreme has Sharpe 2.024 (highest in entire investable set) and MDD -18.45% (lowest by 5+ ppt). Why isn't it the single-best strategy?</p>
+  <p><strong>Resolution:</strong> Sharpe optimization and MDD minimization come at a CAGR cost. F028's 40.11% CAGR leaves ~11% annual return unrealized vs F014 cc_v02 (51.52%). Over 5 years, this compounding gap becomes enormous: 100W growing at 40% vs 51% for 5 years is roughly 537W vs 790W — a 253K TWD gap on 100W initial capital.</p>
+  <p>However, F028's role in a PORTFOLIO is precisely its Sharpe 2.024 and low MDD — it acts as a shock absorber during market corrections, protecting the portfolio when F014's BM200 filter turns off. In portfolio construction, F028 is uniquely valuable as the defensive stabilizer. As a single strategy for maximizing returns, it is the wrong tool.</p>
+  <p><strong>Verdict:</strong> F028 excels as portfolio defensive core (25-35% weight). Solo use is optimal only if investor explicitly prioritizes capital preservation over growth (i.e., a "sleep at night" strategy).</p>
+</div>
+
+<div class="frozen-panel" style="border-color: #a5d6ff; background: #0d1a2e;">
+  <h3 style="color: #a5d6ff;">D. F007 cc_v10 — Strong CAGR (45%) But Not Single-Best?</h3>
+  <p><strong>The apparent contradiction:</strong> CAGR=45.22% is strong (#3 raw rank). Ex2Y=49.29% is the highest of all investable favorites. Why isn't F007 the single-best?</p>
+  <p><strong>Resolution:</strong> Three factors penalize F007 as a standalone: (1) Sharpe 1.418 is the lowest of all investable favorites (vs F014 cc_v02's 1.728 and F028's 2.024) — you take on more volatility per unit of return. (2) NRI=62 — while usable, the plateau is narrower than F014's (cc_v07/v09/v10 progressive, but MDD is edge-sensitive at -29.67%). (3) TOI=32 with R2Y (31.48%) significantly below Ex2Y (49.29%) — while regime-explainable for breakout strategies, this creates more uncertainty about near-term forward performance.</p>
+  <p><strong>In portfolio:</strong> F007's unique signal logic (breakout-primary cc_v10) captures different market dynamics from F014's BM200+CC mechanism. Its strongest period (Ex2Y=49.29%) differs from F014's strongest period (R2Y=74.56%), creating genuine diversification value. This is why F007 ranks #1 for Portfolio Utility despite ranking #3 in Raw Performance.</p>
+  <p><strong>Verdict:</strong> F007 = excellent portfolio satellite/alpha contributor. Solo use: acceptable but sub-optimal vs F014 cc_v02 on Sharpe/CAGR combination.</p>
+</div>
+
+<div class="frozen-panel" style="border-color: #d29922; background: #0d1a2e;">
+  <h3 style="color: #d29922;">E. F031 Ryan03 — Most Robust (TOI=18) But Not Champion?</h3>
+  <p><strong>The apparent contradiction:</strong> TOI=18 (2nd lowest of all favorites), NRI=65 (usable), Sharpe 1.584, Ex2Y &gt; R2Y (healthy). Seems like an ideal all-rounder. Why is it ranked #4-5 in most frameworks?</p>
+  <p><strong>Resolution:</strong> Three real-world penalties compound: (1) <strong>CAGR ceiling:</strong> 40.47% is ~11% below F014 cc_v02 — this gap matters significantly over 5-10 years. (2) <strong>Infrastructure overhead:</strong> Non-Finlab architecture requires maintaining a separate data pipeline, signal generation system, and execution environment. Every software update becomes a maintenance event. There is no community support or shared error diagnosis. (3) <strong>Variant validation gap:</strong> NRI=65 is partially based on "baseline=final" assumption — only ONE version was ever run, so the plateau score is inferred from cross-regime consistency rather than confirmed from multiple variants. Compare to F014's confirmed 4-variant plateau.</p>
+  <p>Additionally, ~5 stocks (Quarterly rebalance) means position concentration risk — each position is ~20% of the capital in Scenario B. One bad position has outsized impact.</p>
+  <p><strong>Verdict:</strong> Ryan03 = #1 choice for investors who explicitly prioritize anti-overfit above return maximization, OR as a genuine non-correlated diversifier in portfolios (due to the independent Quarterly rebalance + non-Finlab signal source).</p>
+</div>
+
+<div class="frozen-panel">
+  <h3 style="color: #f85149;">F. F001 / F024 / F003 / F018 — Frozen vs Structural Dead-End vs Regime Broken</h3>
+  <p>These four strategies are excluded from investable deployment. But they have very different reasons and different forward implications:</p>
+  <table>
+    <tr><th>Strategy</th><th>Status</th><th>CAGR</th><th>MDD</th><th>Deploy Now?</th><th>Core Issue</th><th>Unlock Path</th></tr>
+    <tr>
+      <td><strong>F001 V03</strong></td>
+      <td><span class="tag tag-red">frozen</span></td>
+      <td>67.39%</td>
+      <td>-26.66%</td>
+      <td>No</td>
+      <td>Event signal near-term validity unverified in recent 2Y. CAGR and MDD are excellent — frozen for validation only, not structural failure.</td>
+      <td>2 consecutive quarters of live event signal tracking showing signal still fires with statistical edge. If validated: likely becomes #1 investable.</td>
+    </tr>
+    <tr>
+      <td><strong>F024 V04</strong></td>
+      <td><span class="tag tag-red">frozen</span></td>
+      <td>56.71%</td>
+      <td>-26.15%</td>
+      <td>No</td>
+      <td>OOS walk-forward test FAILED. V04 compresses MDD from -33.35% to -26.15% but walk-forward validation did not hold. Backtest vs forward gap is confirmed.</td>
+      <td>2Q live observation + re-run OOS on expanded post-2025 dataset. Higher unlock bar than F001 — OOS failure is a structural signal concern, not just timing.</td>
+    </tr>
+    <tr>
+      <td><strong>F003 V01</strong></td>
+      <td><span class="tag tag-red">frozen (structural)</span></td>
+      <td>51.34%</td>
+      <td>-34.94%</td>
+      <td>Never (current form)</td>
+      <td>MDD -34.94% structurally exceeds -30% threshold. Every MDD compression attempt has killed CAGR. The momentum breakout design creates unavoidable heavy drawdowns — signal and excessive risk are the same mechanism.</td>
+      <td>No current unlock path. Expert research only. Note: CAGR=51.34% is strong, making this a genuinely tragic structural limitation rather than a bad strategy.</td>
+    </tr>
+    <tr>
+      <td><strong>F018 V04</strong></td>
+      <td><span class="tag tag-yellow">expert review only</span></td>
+      <td>35.56%</td>
+      <td>-42.98%</td>
+      <td>Never</td>
+      <td>Triple failure: R2Y=-3.23% (model broken in current regime), MDD=-42.98% (far beyond threshold), TOI disqualified (extreme regime dependence). BM200 is confirmed poison for F018 due to small-cap structural correlation.</td>
+      <td>Zero deployment path. Research value: expert analysis of why it worked 2015-2022 and what the small-cap structural dynamic was. Academic reference only.</td>
+    </tr>
+  </table>
+  <p style="color: #8b949e; font-size: 12px;">Key distinction: F001/F024 are "frozen pending validation" — they COULD become investable with evidence. F003 is a "structural dead-end" — excellent signal trapped in unacceptable risk container. F018 is "regime broken" — the market conditions that drove its returns no longer exist.</p>
+</div>
+
+<!-- SECTION 5: FROZEN/EXPERT PANEL -->
+<h2 id="frozen">Section 5: Frozen & Expert Review Panel — Deeper Analysis</h2>
+<p style="color: #8b949e;">Frozen ≠ worthless. Frozen = not yet validated for live capital. Each strategy has a different reason and different forward implication.</p>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+  <div class="frozen-panel">
+    <h3>F001 V03 — Frozen: Event Signal Validity Unverified</h3>
+    <ul>
+      <li><strong>Full CAGR:</strong> 67.39% (highest of ALL favorites including investable)</li>
+      <li><strong>Full MDD:</strong> -26.66% (passes -30% threshold — MDD is NOT the problem)</li>
+      <li><strong>Architecture:</strong> Event-driven (disposal/liquidation events), ~12 stocks, Event-driven rebalance</li>
+      <li><strong>Frozen reason:</strong> Event signal near-term validity unverified in 2024-2025 market structure</li>
+      <li><strong>Key question before unlock:</strong> Does the disposal event still occur with sufficient frequency and statistical edge in current Taiwan regulatory/market environment?</li>
+      <li><strong>Action:</strong> Monitor event signal hit rate for 2 consecutive quarters live</li>
+      <li><strong>If unlocked:</strong> Would likely become #1 investable single-strategy (CAGR 67% + MDD -26.66% is dominant profile)</li>
+    </ul>
+  </div>
+  <div class="frozen-panel">
+    <h3>F024 V04 — Frozen: OOS Walk-Forward Failed</h3>
+    <ul>
+      <li><strong>Full CAGR:</strong> 56.71% (second highest of all favorites)</li>
+      <li><strong>Full MDD:</strong> -26.15% (passes threshold)</li>
+      <li><strong>Full Sharpe:</strong> 1.714 (strong)</li>
+      <li><strong>Baseline problem:</strong> Baseline CAGR 52.39% but MDD -33.35% (fails). V04 compressed MDD to -26.15% but walk-forward did not validate.</li>
+      <li><strong>Frozen reason:</strong> OOS walk-forward test FAILED — strategy cannot be validated beyond the in-sample period</li>
+      <li><strong>This is more serious than F001:</strong> It means the strategy's future performance cannot be inferred from backtest results alone</li>
+      <li><strong>Action:</strong> 2Q live observation + re-run OOS on expanded dataset. Higher bar than F001 for unlock.</li>
+    </ul>
+  </div>
+  <div class="frozen-panel" style="border-color: #8b949e;">
+    <h3>F003 V01 — Structural Dead-End (Not Just Frozen)</h3>
+    <ul>
+      <li><strong>Full CAGR:</strong> 51.34% V01 (strong — this is NOT a weak strategy in raw terms)</li>
+      <li><strong>Full MDD:</strong> -34.94% (structural ceiling — exceeds -30% threshold)</li>
+      <li><strong>The tragedy:</strong> Every MDD compression attempt (stop-loss, vol filter, regime filter) destroyed the alpha source — confirmed from Standardized Lab records</li>
+      <li><strong>Why this happens:</strong> The momentum breakout signal IS the drawdown-generating mechanism — you cannot separate the alpha from the risk</li>
+      <li><strong>Not "frozen pending validation":</strong> This is a structural architectural limitation</li>
+      <li><strong>Action:</strong> Expert review only — understand signal source, do not attempt to deploy</li>
+    </ul>
+  </div>
+  <div class="frozen-panel" style="border-color: #d29922;">
+    <h3>F018 V04 — Expert Review Only (Regime Broken)</h3>
+    <ul>
+      <li><strong>Full CAGR:</strong> 35.56% (lowest of all favorites)</li>
+      <li><strong>Recent 2Y CAGR:</strong> -3.23% (model broken in 2024-2025)</li>
+      <li><strong>Full MDD:</strong> -42.98% (far beyond any threshold)</li>
+      <li><strong>Full Sharpe:</strong> 1.428 (looks reasonable at full-period level, misleading)</li>
+      <li><strong>TOI:</strong> Disqualified — extreme regime dependence (was computed as ~71 in context of this analysis)</li>
+      <li><strong>BM200 is poison:</strong> Small-cap structural correlation means BM200 amplifies concentrated losses in this strategy</li>
+      <li><strong>Ex2Y 46.61% looks tempting:</strong> But Ex2Y strong + R2Y negative = strategy only worked in pre-2023 structural conditions that no longer exist</li>
+      <li><strong>Value:</strong> Expert research into the 2015-2022 small-cap dynamics that drove returns; academic reference for small-cap factor research</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 6: TRACEABILITY -->
+<h2 id="traceability">Section 6: Strategy Traceability Map</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Strategy</th>
+      <th>CSV ID</th>
+      <th>TOI/NRI Source</th>
+      <th>Metrics Source</th>
+      <th>Compare Explained</th>
+      <th>Frozen/Expert Doc</th>
+      <th>Inv. Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>F014 cc_v02</td>
+      <td>F014_cc_v02</td>
+      <td>11.TOI_NRI_Ranking.csv</td>
+      <td>F014_Revenue_Price_Twin_Turbo_cc_v02/metrics.json</td>
+      <td>reports/01.My favorite/F014_Revenue_Price_Twin_Turbo_v04/f014_v04_compare_explained.html</td>
+      <td>—</td>
+      <td>82.1</td>
+    </tr>
+    <tr>
+      <td>F014 bm200+pl15</td>
+      <td>F014_bm200_pl15</td>
+      <td>11.TOI_NRI_Ranking.csv</td>
+      <td>F014_Revenue_Price_Twin_Turbo_bm200_pl15/metrics.json</td>
+      <td>reports/01.My favorite/F014_Revenue_Price_Twin_Turbo_v04/f014_v04_compare_explained.html</td>
+      <td>—</td>
+      <td>78.4</td>
+    </tr>
+    <tr>
+      <td>F028 v03_extreme</td>
+      <td>F028_v03_extreme</td>
+      <td>11.TOI_NRI_Ranking.csv</td>
+      <td>F028_Low_Volatility_PEG_v03_extreme/metrics.json</td>
+      <td>reports/01.My favorite/F028_Low_Volatility_PEG_v03/f028_v03_compare_explained.html</td>
+      <td>—</td>
+      <td>75.3</td>
+    </tr>
+    <tr>
+      <td>F031 Ryan03 v01</td>
+      <td>F031_Ryan03_v01</td>
+      <td>11.TOI_NRI_Ranking.csv</td>
+      <td>F031_Ryan03_Breakthrough_v01/01_metrics_summary.md</td>
+      <td>reports/01.My favorite/Ryan03_Breakthrough_v01/ryan03_compare_explained.html</td>
+      <td>—</td>
+      <td>71.2</td>
+    </tr>
+    <tr>
+      <td>F007 cc_v10</td>
+      <td>F007_cc_v10</td>
+      <td>11.TOI_NRI_Ranking.csv</td>
+      <td>F007_Second_Breakout_cc_v10/metrics.json</td>
+      <td>—</td>
+      <td>—</td>
+      <td>68.5</td>
+    </tr>
+    <tr>
+      <td>F002 Baseline</td>
+      <td>F002_baseline</td>
+      <td>11.TOI_NRI_Ranking.csv</td>
+      <td>F002_RnD_Master_Baseline/01_metrics_summary.md</td>
+      <td>—</td>
+      <td>—</td>
+      <td>60.8</td>
+    </tr>
+    <tr class="frozen-row">
+      <td>F001 V03</td>
+      <td>F001_V03</td>
+      <td>11.TOI_NRI_Ranking.csv</td>
+      <td>F001_Jail_Rabbit_V03/README.md</td>
+      <td>reports/01.My favorite/F001_Jail_Rabbit_V03/f001_baseline_vs_v03_compare.html</td>
+      <td>04.Frozen_Strategies_Why.html</td>
+      <td>FROZEN</td>
+    </tr>
+    <tr class="frozen-row">
+      <td>F024 V04</td>
+      <td>F024_V04</td>
+      <td>11.TOI_NRI_Ranking.csv</td>
+      <td>F024_RnD_Management_v04/README.md</td>
+      <td>reports/01.My favorite/F024_RnD_Management_v04/f024_v04_compare_explained.html</td>
+      <td>04.Frozen_Strategies_Why.html</td>
+      <td>FROZEN</td>
+    </tr>
+    <tr class="frozen-row">
+      <td>F003 V01</td>
+      <td>F003_V01</td>
+      <td>11.TOI_NRI_Ranking.csv</td>
+      <td>Standardized_Lab/F003_Tibetan_Mastiff/01_Blueprint.md</td>
+      <td>—</td>
+      <td>04.Frozen_Strategies_Why.html</td>
+      <td>NOT INV.</td>
+    </tr>
+    <tr class="expert-row">
+      <td>F018 V04</td>
+      <td>F018_V04</td>
+      <td>11.TOI_NRI_Ranking.csv</td>
+      <td>docs/AI_HANDOFF/00_AI_MASTER_CONTEXT_EN.md</td>
+      <td>—</td>
+      <td>Expert Review classification</td>
+      <td>NOT INV.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- FOOTER -->
+<div style="background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; margin-top: 40px; color: #8b949e; font-size: 12px;">
+  <strong>Primary Data Sources:</strong><br>
+  - <code>reports/01.My favorite/11.Favorite_Single_Strategy_TOI_NRI_Ranking.csv</code> — TOI/NRI scores, CAGR/MDD/Sharpe (evidence-based, locally verified 3P backtests)<br>
+  - <code>reports/01.My favorite/11.Favorite_Single_Strategy_TOI_NRI_Ranking.md</code> — Detailed audit methodology and Q&A<br>
+  - <code>reports/01.My favorite/00.Favorite_Strategies_Summary.html</code> — Master summary<br>
+  - <code>docs/AI_HANDOFF/00_AI_MASTER_CONTEXT_EN.md</code> — Master context and classification rules<br>
+  <br>
+  <strong>Data Confidence:</strong> CAGR/MDD/Sharpe for investable strategies = evidence-based (locally run 3P backtests). TOI/NRI = rough-estimate (computed from available slice data). Portfolio-level CAGR/MDD estimates = rough combined estimates (NOT precise backtests).<br>
+  <br>
+  <strong>Key Data Corrections vs Initial Estimates:</strong> F028 Sharpe=2.024 (highest investable, confirmed). F003 CAGR=51.34% (frozen, NOT ~38%). F001 MDD=-26.66% (confirmed, NOT ~-30%). F024 MDD=-26.15% (confirmed). Ryan03 ID=F031.<br>
+  <br>
+  <strong>Scope:</strong> 01.My Favorite strategies only. No new backtests performed. Frozen strategies shown for reference, not deployment.<br>
+  <strong>Generated:</strong> 2026-03-17 | Version: 12.Favorite_Master_Comparison_TOI_NRI
+</div>
+
+</body>
+</html>

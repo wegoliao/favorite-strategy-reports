@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Expert Question Pack — 25+ 高價值提問大綱</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #111; font-size: 14px; line-height: 1.7; }
+  .header { background: linear-gradient(135deg, #1e293b, #334155); color: #fff; padding: 28px 32px; }
+  .header h1 { font-size: 22px; font-weight: 700; }
+  .header p { opacity: 0.8; font-size: 13px; margin-top: 6px; }
+  .container { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  .context-box { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+  .context-box h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #0f172a; }
+  .context-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .context-table th { background: #f1f5f9; padding: 8px 12px; text-align: left; font-weight: 600; border-bottom: 1px solid #e5e7eb; }
+  .context-table td { padding: 8px 12px; border-bottom: 1px solid #f3f4f6; }
+  .context-table tr:last-child td { border-bottom: none; }
+  .section { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; margin-bottom: 20px; overflow: hidden; }
+  .section-header { padding: 14px 20px; font-size: 15px; font-weight: 700; border-bottom: 1px solid #e5e7eb; }
+  .sh-strat { background: #f0fdf4; border-left: 4px solid #16a34a; }
+  .sh-compare { background: #eff6ff; border-left: 4px solid #2563eb; }
+  .sh-risk { background: #fff7ed; border-left: 4px solid #ea580c; }
+  .sh-frozen { background: #fefce8; border-left: 4px solid #ca8a04; }
+  .sh-meta { background: #faf5ff; border-left: 4px solid #7c3aed; }
+  .q-list { padding: 16px 20px; }
+  .q-item { margin-bottom: 16px; border-left: 3px solid #e5e7eb; padding-left: 14px; }
+  .q-item.hard { border-left-color: #dc2626; }
+  .q-item.medium { border-left-color: #f59e0b; }
+  .q-item.key { border-left-color: #2563eb; }
+  .q-num { display: inline-block; background: #1e293b; color: #fff; border-radius: 4px; padding: 1px 7px; font-size: 11px; font-weight: 700; margin-right: 8px; }
+  .q-text { font-weight: 600; color: #0f172a; }
+  .q-sub { font-size: 12px; color: #64748b; margin-top: 4px; }
+  .q-edge { font-size: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; padding: 4px 10px; margin-top: 6px; color: #166534; }
+  .q-doubt { font-size: 12px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 4px; padding: 4px 10px; margin-top: 4px; color: #991b1b; }
+  .strat-context { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px 20px; }
+  .strat-mini { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 14px; }
+  .strat-mini h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .strat-mini .metrics { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; }
+  .strat-mini .m { background: #fff; border: 1px solid #e5e7eb; padding: 3px 8px; border-radius: 4px; }
+  .highlight { background: #fef9c3; padding: 1px 4px; border-radius: 3px; }
+  .edge { color: #166534; font-weight: 600; }
+  .doubt { color: #dc2626; font-weight: 600; }
+  @media (max-width: 600px) { .strat-context { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🎯 Expert Question Pack — 拿去請教高手的 25+ 高價值提問大綱</h1>
+  <p>基於截至 2026-03-17 的策略研究與回測結果。適合直接帶去向量化投資高手請益。</p>
+</div>
+
+<div class="container">
+
+<!-- Context -->
+<div class="context-box">
+  <h3>📋 目前真的在考慮投入的策略（含數據基礎）</h3>
+  <div class="strat-context">
+    <div class="strat-mini">
+      <h4>F014 cc_v02（進攻版）— 主力進攻核心</h4>
+      <div class="metrics">
+        <span class="m">Full 51.52%</span><span class="m">R2Y 74.56%</span><span class="m">Ex2Y 48.10%</span><span class="m">MDD −28.43%</span><span class="m">Sharpe 1.73</span>
+      </div>
+      <div style="font-size:12px;margin-top:6px;color:#374151">BM200 大盤守衛 + Top15。已通過 3-period 驗證。近兩年強勢。</div>
+    </div>
+    <div class="strat-mini">
+      <h4>F014 bm200+pl15（保守版）— 保守核心</h4>
+      <div class="metrics">
+        <span class="m">Full 46.35%</span><span class="m">R2Y 79.98%</span><span class="m">Ex2Y 40.66%</span><span class="m">MDD −26.94%</span><span class="m">Sharpe 1.60</span>
+      </div>
+      <div style="font-size:12px;margin-top:6px;color:#374151">同族群保守版：position_limit=0.15 限制單股集中。</div>
+    </div>
+    <div class="strat-mini">
+      <h4>F028 v03_extreme — 防守核心</h4>
+      <div class="metrics">
+        <span class="m">Full 40.11%</span><span class="m">R2Y 19.07%</span><span class="m">Ex2Y 46.61%</span><span class="m">MDD −18.45%</span><span class="m">Sharpe 2.02</span>
+      </div>
+      <div style="font-size:12px;margin-top:6px;color:#374151">最低 MDD、最高 Sharpe。近兩年偏弱（PEG value 失利）。</div>
+    </div>
+    <div class="strat-mini">
+      <h4>F007 cc_v10 — 動能突破衛星</h4>
+      <div class="metrics">
+        <span class="m">Full 45.22%</span><span class="m">R2Y 31.48%</span><span class="m">Ex2Y 49.29%</span><span class="m">MDD −29.67%</span><span class="m">Sharpe 1.42</span>
+      </div>
+      <div style="font-size:12px;margin-top:6px;color:#374151">週頻。第二次突破 + rev_yoy + Top10 + SL=20%。BM200 是此族毒藥。</div>
+    </div>
+    <div class="strat-mini">
+      <h4>F002 Baseline — 研發因子輔助</h4>
+      <div class="metrics">
+        <span class="m">Full 39.68%</span><span class="m">R2Y 33.95%</span><span class="m">Ex2Y 39.71%</span><span class="m">MDD −29.74%</span>
+      </div>
+      <div style="font-size:12px;margin-top:6px;color:#374151">研發因子長效。MDD 邊緣（距門檻 0.26ppt）。Baseline 即天花板。</div>
+    </div>
+    <div class="strat-mini">
+      <h4>Ryan03 v01 — 外部突破衛星</h4>
+      <div class="metrics">
+        <span class="m">Full 40.47%</span><span class="m">R2Y 34.70%</span><span class="m">Ex2Y 42.75%</span><span class="m">MDD −23.21%</span><span class="m">Sharpe 1.58</span>
+      </div>
+      <div style="font-size:12px;margin-top:6px;color:#374151">Non-Finlab。多層過濾（MA5>10>20 + 爆量 + 法人淨買）。MA7 為出場。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q1-6: Per-strategy edge & doubt -->
+<div class="section">
+  <div class="section-header sh-strat">🔬 Part 1：每個策略的核心 Edge 與最該被質疑的點（Q1~Q12）</div>
+  <div class="q-list">
+
+    <div class="q-item key">
+      <span class="q-num">Q1</span><span class="q-text">F014 的 BM200 守衛是真正的 alpha，還是只是 backtest 中「運氣好地避開 2022 大跌」造成的假效果？</span>
+      <div class="q-sub">背景：BM200 guard 在 F014 上 MDD 從 −35% 壓至 −27%。但在 F010 / F018 / F032 族群上是毒藥。</div>
+      <div class="q-edge">Edge：強制在大盤空頭期出場，避免持倉跟著大盤下跌。R2Y 79.98% 顯示近兩年有效。</div>
+      <div class="q-doubt">質疑：這個機制在台股 Flash Crash 或單日大跌後快速反彈的情境下，是否會錯失關鍵反彈？</div>
+    </div>
+
+    <div class="q-item hard">
+      <span class="q-num">Q2</span><span class="q-text">F014 兩版本（cc_v02 vs bm200+pl15）相關性有多高？在 2020、2022 等大波動期，它們是否同時觸發 BM200 停倉？</span>
+      <div class="q-sub">核心：若兩版本同步停倉，75% 資金同時清空，方案 B 的「分散」是否只是幻覺？</div>
+      <div class="q-doubt">質疑：兩版本本質上是同因子族（營收動能 + BM200），高相關在熊市將消除分散效益。</div>
+    </div>
+
+    <div class="q-item key">
+      <span class="q-num">Q3</span><span class="q-text">F028（低波動 PEG）的 Sharpe 2.024 是否只在特定市場（如 2015-2022 均值回歸）有效？2024-2025 的 AI/半導體行情下，R2Y 僅 19%，這個策略是否已結構性失效？</span>
+      <div class="q-edge">Edge：PEG 低波動策略在高不確定性市場提供穩定性，MDD 僅 −18.45%。</div>
+      <div class="q-doubt">質疑：2024-2025 台股以 AI / 半導體主導，動能因子凌駕價值因子，PEG 低波是否成了「拿著舊地圖走新路」？</div>
+    </div>
+
+    <div class="q-item medium">
+      <span class="q-num">Q4</span><span class="q-text">F007（第二次突破）的 R2Y 31.48% 是暫時性還是結構性問題？「第二次突破」這個概念在台股中是否已被過度 alpha decay？</span>
+      <div class="q-edge">Edge：Ex2Y 49.29% 顯示長期有效；rev_yoy 過濾弱基本面；SL=20% 切損控制回撤。</div>
+      <div class="q-doubt">質疑：突破型策略最怕 alpha decay——隨著更多資金追逐突破信號，信號擁擠後回報是否會繼續下降？</div>
+    </div>
+
+    <div class="q-item medium">
+      <span class="q-num">Q5</span><span class="q-text">F002（研發師）MDD −29.74% 距門檻僅 0.26ppt。在實際交易中（含滑點、手續費），這個邊際 MDD 是否會被突破成為 −32%~−33%？</span>
+      <div class="q-edge">Edge：研發因子在台灣科技股長期有效，Full ≈ Ex2Y ≈ 39.7%，無明顯時期過擬合。</div>
+      <div class="q-doubt">質疑：MDD 距門檻極近，策略「通過門檻」的可信度有多高？Baseline 是天花板，無任何上調空間。</div>
+    </div>
+
+    <div class="q-item key">
+      <span class="q-num">Q6</span><span class="q-text">Ryan03 是 Non-Finlab 策略，執行邏輯完全獨立（需要另外追蹤 MA5>10>20 + 爆量 + 法人淨買信號）。在實際執行上的 operability 有多高？信號延遲問題如何處理？</span>
+      <div class="q-edge">Edge：MDD 僅 −23.21%，多層過濾（機構動向 + 價格動能 + 量）較 Finlab 策略邏輯更接近「真實籌碼面」。</div>
+      <div class="q-doubt">質疑：Non-Finlab 策略需要用戶自行實作信號追蹤，execution risk 遠高於 Finlab 自動化。</div>
+    </div>
+
+    <div class="q-item medium">
+      <span class="q-num">Q7</span><span class="q-text">只追高 Sharpe（選 F028），會不會錯過 CAGR？只追高 CAGR（選 F014 cc_v02），會不會死在 MDD？如何在這兩個維度找到個人最適點？</span>
+      <div class="q-sub">數據：F028 Sharpe 2.024 / CAGR 40.11% vs F014 cc_v02 Sharpe 1.73 / CAGR 51.52%。差距 11ppt CAGR vs 0.3 Sharpe。</div>
+    </div>
+
+    <div class="q-item medium">
+      <span class="q-num">Q8</span><span class="q-text">F014 保守版 vs 進攻版到底該怎麼選？position_limit=0.15 加入的 trade-off 是什麼？CAGR 差 5ppt（51.52% vs 46.35%），MDD 差 1.5ppt（−28.43% vs −26.94%）——對個人財務目標，哪版更合理？</span>
+      <div class="q-sub">保守版：R2Y 79.98%（近期更強）。進攻版：Full CAGR 更高。換倉行為完全相同（月頻）。</div>
+    </div>
+
+    <div class="q-item medium">
+      <span class="q-num">Q9</span><span class="q-text">F007 / F028 / F002 / Ryan03 在組合中各自扮演什麼角色？它們之間的相關性（互補性）如何評估？有無歷史上同時大跌的時期？</span>
+    </div>
+
+    <div class="q-item hard">
+      <span class="q-num">Q10</span><span class="q-text">回測數據的 3-period 一致性（Full / R2Y / Ex2Y）是否足夠反映真實 live trading 表現？特別是台股的「財報時間點」偏差問題，回測是否有 look-ahead bias？</span>
+      <div class="q-doubt">質疑：Finlab 的 .deadline() 機制設計是否完全消除財報前瞻偏差？在實際換倉時，信號出現到執行之間是否有 slippage 問題？</div>
+    </div>
+
+    <div class="q-item hard">
+      <span class="q-num">Q11</span><span class="q-text">所有策略的 MDD 都是在月頻換倉下計算的。若換倉執行延遲（如某個月初無法換倉），MDD 的實際暴露是否會更大？</span>
+    </div>
+
+    <div class="q-item key">
+      <span class="q-num">Q12</span><span class="q-text">策略組合中，哪個策略的 Edge 最難被市場複製（護城河最深）？F014 的「營收動能 + BM200 守衛」、F007 的「第二次突破」、F028 的「PEG 低波動」，哪個在未來 5 年最能持續 outperform？</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q13-18: Single vs Multi strategy -->
+<div class="section">
+  <div class="section-header sh-compare">⚖ Part 2：單押 vs 多策略的真正爭點（Q13~Q18）</div>
+  <div class="q-list">
+
+    <div class="q-item key">
+      <span class="q-num">Q13</span><span class="q-text">100 萬資金，單押 F014 cc_v02（CAGR ~51.5%，MDD −28.4%）vs 三策略配置（CAGR ~46%，MDD ~−25%）——在實際 drawdown 心理承受上，哪種更適合長期持有？</span>
+      <div class="q-sub">數據差距：5ppt CAGR vs 3.4ppt MDD 壓縮。5 年後差距：100萬 × 1.515^5 = ~838萬 vs 100萬 × 1.46^5 = ~664萬，差距 ~174萬。</div>
+    </div>
+
+    <div class="q-item hard">
+      <span class="q-num">Q14</span><span class="q-text">方案 B 中，F014 兩版本佔 75% 且高度相關——這真的算「3 策略配置」嗎？還是實質上是「1.5 個策略」？有沒有更好的第三個策略替代 F014 bm200+pl15 來提升真正的分散？</span>
+    </div>
+
+    <div class="q-item medium">
+      <span class="q-num">Q15</span><span class="q-text">100 萬下，方案 C（4~5 策略）每策略 10~30 萬，每檔股票金額約 1~2 萬——這樣的資金規模下，交易成本（手續費 + 稅）佔 CAGR 的比例是多少？是否影響策略有效性？</span>
+      <div class="q-sub">估算：10萬/策略，15 檔，每檔 ~6,667 元。月頻換倉率 40% = 每月換 6 檔，每次 ~6,667 元。手續費 + 稅 ~0.585% × 6,667 = ~39 元/股/次。年化成本顯著。</div>
+    </div>
+
+    <div class="q-item medium">
+      <span class="q-num">Q16</span><span class="q-text">如果我要「本週就進場」，應該先從哪一個策略開始？F014 月頻需要等月初、F007 週頻可以本週就開始、F028 隨時可進——如何安排首次建倉的優先順序？</span>
+    </div>
+
+    <div class="q-item key">
+      <span class="q-num">Q17</span><span class="q-text">多策略配置的「策略層勝率」應該怎麼評估？目前只有 CAGR / MDD / Sharpe，沒有完整的 monthly return distribution 和正報酬月比例——高手如何從有限數據推估這些指標？</span>
+    </div>
+
+    <div class="q-item medium">
+      <span class="q-num">Q18</span><span class="q-text">多策略配置的再平衡時機：每月固定再平衡 vs 當某策略大幅偏離目標比例才再平衡——哪種方式的實際 CAGR 影響更小？</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q19-22: Frozen strategies -->
+<div class="section">
+  <div class="section-header sh-frozen">🔒 Part 3：Frozen 策略的定位問題（Q19~Q22）</div>
+  <div class="q-list">
+
+    <div class="q-item key">
+      <span class="q-num">Q19</span><span class="q-text">F001（監獄兔，CAGR 67.39%）的事件 alpha 現在還有效嗎？台灣的「處置股制度」近年是否有改動，導致此類策略的 alpha 來源已不再穩健？</span>
+      <div class="q-sub">背景：F001 是事件驅動策略，依賴處置股的價格反應。此類 alpha 有被市場學習淘汰的風險。</div>
+      <div class="q-doubt">質疑：67.39% 的回測 CAGR 是否仍可重現？若近兩年 R2Y 已大幅下降，frozen 就不應解凍。</div>
+    </div>
+
+    <div class="q-item key">
+      <span class="q-num">Q20</span><span class="q-text">F024（研發管理大亂鬥，V02 歷史 CAGR 71.48%）的 walk-forward OOS 失敗說明了什麼？是策略本身過擬合，還是近兩年研發費用因子在台股失效？</span>
+      <div class="q-sub">F024 V04 加入 6% 硬停損設計，MDD 改善至 −26.15%，但 walk-forward OOS 表現仍不如 Baseline。</div>
+      <div class="q-doubt">質疑：OOS 失敗率有多高？是所有期間都失敗，還是只是 2024-2025 特殊環境？</div>
+    </div>
+
+    <div class="q-item medium">
+      <span class="q-num">Q21</span><span class="q-text">F001 和 F024 能否作為「衛星倉（5~10%）」而非主倉部署？在觀察期間如何設計 live tracking 門檻，判斷是否升格為主倉？</span>
+    </div>
+
+    <div class="q-item medium">
+      <span class="q-num">Q22</span><span class="q-text">F003（藏獒，CAGR 51.34%，MDD −34.94%）的 MDD 超標是否可以透過「縮小部位規模」而非「策略層面控制」來解決？例如，只部署 50% 資金在 F003，等效 MDD 降至 −17%？</span>
+      <div class="q-sub">概念：若 F003 部署 50% 資金，整體組合 MDD = F003 50% × −34.94% + 其他 50% × −20% = 約 −27%，可能通過組合層面門檻。</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q23-27: Expert review only strategies -->
+<div class="section">
+  <div class="section-header sh-risk">🔬 Part 4：Expert Review Only 策略的診斷問題（Q23~Q27）</div>
+  <div class="q-list">
+
+    <div class="q-item key">
+      <span class="q-num">Q23</span><span class="q-text">F018（小資族資優生，R2Y −3.23%，MDD −42.98%）的近兩年惡化是台股市場結構性問題，還是選股因子問題？小型成長股因子在 AI/半導體集中市場中是否有「重新設計的空間」？</span>
+      <div class="q-edge">歷史上（Ex2Y）表現 46.61%，顯示策略並非完全沒有效——是環境問題還是因子問題？</div>
+      <div class="q-doubt">質疑：bm200 守衛 + SL=0.15 在 F018 族均為毒藥——是否暗示此族群的核心問題是「無法有效控制回撤」？</div>
+    </div>
+
+    <div class="q-item medium">
+      <span class="q-num">Q24</span><span class="q-text">F019（現金流價值成長，CAGR 28.55%，近兩年 −0.24%）的「價值陷阱」現象說明什麼？在台股，純粹的現金流 + 價值因子（無動能過濾）是否仍能產生 alpha？</span>
+    </div>
+
+    <div class="q-item key">
+      <span class="q-num">Q25</span><span class="q-text">「只追 CAGR 會死在 MDD，只追 Sharpe 會錯過 CAGR」這個 trade-off 有沒有台股量化的實戰解法？如何設計一個同時滿足 CAGR ≥ 40% + MDD ≤ −25% + Sharpe ≥ 1.8 的策略？</span>
+      <div class="q-sub">目前最接近的是 F014 bm200+pl15（46.35% / −26.94% / 1.60）但 Sharpe 還差 0.2。F028 Sharpe 夠但 CAGR 僅 40%。</div>
+    </div>
+
+    <div class="q-item medium">
+      <span class="q-num">Q26</span><span class="q-text">目前六個可投資策略（F014×2、F007、F028、F002、Ryan03）的 alpha 來源各自是什麼？若未來 5 年台股市場環境改變（如外資減少、ETF 主導），哪個策略的 alpha 最脆弱？</span>
+    </div>
+
+    <div class="q-item hard">
+      <span class="q-num">Q27</span><span class="q-text">這套回測系統（Finlab + 本地 3-period 驗證）的最大盲點是什麼？有哪些我們「以為在做但實際上沒做到」的風險控制？</span>
+      <div class="q-sub">例如：是否有足夠的 OOS 驗證？是否考慮了流動性衝擊（持倉規模過大時的滑點）？是否有模型過擬合檢驗？</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Meta questions -->
+<div class="section">
+  <div class="section-header sh-meta">🔮 Part 5：方法論與系統層面提問（Q28~Q30）</div>
+  <div class="q-list">
+    <div class="q-item key">
+      <span class="q-num">Q28</span><span class="q-text">這套「3-period 驗證（Full / R2Y / Ex2Y）+ MDD ≥ −30% + CAGR ≥ 38%」的門檻設計，是否足夠防止過擬合？相比 Walkforward / Monte Carlo 模擬，缺少了什麼？</span>
+    </div>
+    <div class="q-item medium">
+      <span class="q-num">Q29</span><span class="q-text">Sharpe 計算的年化方式（月頻資料用 √12，日頻資料用 √252）——這套系統中是否所有策略都已正確使用？F024 曾出現 √252 誤用月頻資料的 bug，其他策略是否有同樣問題？</span>
+    </div>
+    <div class="q-item hard">
+      <span class="q-num">Q30</span><span class="q-text">如果只能選一個策略長期（10 年）持有不動，應該選哪個？為什麼？這個選擇背後的推理是否會被「高 R2Y 的近期偏差」影響？</span>
+    </div>
+  </div>
+</div>
+
+<div style="background:#f1f5f9;border-radius:10px;padding:16px 20px;margin-top:20px;font-size:13px;color:#334155;">
+  <b>使用說明：</b>帶著這份問題清單和策略數據去請教高手時，建議先從 Q1、Q2、Q8、Q13 開始——這四個問題覆蓋了最核心的不確定點。<br>
+  標示 <span style="border-left:3px solid #dc2626;padding-left:6px">紅線</span> = 最難問題（需要高手直接挑刺）；<span style="border-left:3px solid #2563eb;padding-left:6px">藍線</span> = 關鍵問題（決策層面）；<span style="border-left:3px solid #f59e0b;padding-left:6px">黃線</span> = 中等問題（可延伸討論）
+</div>
+
+</div>
+
+<div style="text-align:center;padding:16px;font-size:12px;color:#6b7280;background:#f3f4f6;border-top:1px solid #e5e7eb;margin-top:20px;">
+  此文件基於截至 2026-03-17 之回測研究。提問設計旨在幫助發現研究盲點，非投資建議。
+</div>
+</body>
+</html>

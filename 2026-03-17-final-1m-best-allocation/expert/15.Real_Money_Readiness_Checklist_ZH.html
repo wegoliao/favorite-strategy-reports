@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Real Money Readiness Checklist — 真錢部署就緒清單 2026-03-17</title>
+<style>
+body { background: #0d1117; color: #e6edf3; font-family: 'Segoe UI', system-ui; margin: 0; padding: 20px; }
+h1 { color: #58a6ff; border-bottom: 2px solid #30363d; padding-bottom: 12px; font-size: 26px; }
+h2 { color: #79c0ff; margin-top: 36px; }
+h3 { color: #a5d6ff; }
+.card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 18px; margin: 12px 0; }
+.critical-card { border-color: #f85149; background: #0d0808; }
+.important-card { border-color: #f0883e; background: #0d0a08; }
+.info-card { border-color: #58a6ff; background: #080d14; }
+.plain-lang { background: #0d2137; border-left: 4px solid #58a6ff; padding: 16px; margin: 12px 0; border-radius: 0 8px 8px 0; font-size: 15px; line-height: 1.7; }
+.checklist-section { margin: 20px 0; }
+.checklist-item { padding: 14px; border-bottom: 1px solid #21262d; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+.checklist-item:last-child { border-bottom: none; }
+.checkbox { width: 20px; height: 20px; border: 2px solid #30363d; border-radius: 4px; margin-top: 2px; flex-shrink: 0; background: #0d1117; }
+.item-content { flex: 1; }
+.item-title { font-weight: bold; color: #e6edf3; margin-bottom: 4px; font-size: 14px; }
+.item-why { font-size: 12px; color: #8b949e; margin-bottom: 4px; }
+.item-if-not { font-size: 12px; color: #f0883e; }
+.critical-item .item-title { color: #ff7b72; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; margin-right: 4px; margin-bottom: 4px; }
+.tag-critical { background: #2d0d0d; color: #f85149; border: 1px solid #f85149; }
+.tag-important { background: #2d1800; color: #f0883e; border: 1px solid #f0883e; }
+.tag-basic { background: #162035; color: #58a6ff; border: 1px solid #58a6ff; }
+.verdict-box { border-radius: 12px; padding: 24px; margin: 24px 0; }
+.verdict-go { background: linear-gradient(135deg, #0d1f0d, #0d2137); border: 2px solid #3fb950; }
+.verdict-paper { background: linear-gradient(135deg, #1a1200, #1a1000); border: 2px solid #d29922; }
+.verdict-no { background: linear-gradient(135deg, #1a0808, #1a0d00); border: 2px solid #f85149; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+th { background: #161b22; color: #79c0ff; padding: 8px; border: 1px solid #30363d; text-align: left; }
+td { padding: 8px; border: 1px solid #21262d; vertical-align: top; }
+</style>
+</head>
+<body>
+
+<div style="background: linear-gradient(135deg, #0d1117, #1a2744); padding: 28px; border-radius: 12px; margin-bottom: 28px;">
+<h1 style="border: none; margin: 0 0 8px 0;">Real Money Readiness Checklist</h1>
+<p style="color: #8b949e; margin: 0;">真錢部署就緒清單 — 你真的準備好了嗎？</p>
+<p style="color: #8b949e; font-size: 12px; margin: 6px 0 0 0;">2026-03-17 | 24 個核心確認項目 | 3 個層次：單一策略 / 多策略 / 100W 全部署</p>
+</div>
+
+<!-- PLAIN LANGUAGE INTRO -->
+<div class="plain-lang">
+<strong>這份清單的目的：</strong>不是嚇你，而是讓你帶著清醒進場。<br><br>
+清單上的大多數項目你可以在 1 天內完成。但有幾個項目你必須在進場前完成，否則你是在賭博，不是在投資。這份清單能幫你分清楚「我已經準備好了」和「我是因為心急而跳過了重要的步驟」。<br><br>
+<strong>重要提示：</strong>如果你現在完成了 CRITICAL 項目，你就可以進場了。IMPORTANT 和 BASIC 項目可以在進場後逐步補齊。
+</div>
+
+<!-- SECTION 1: SINGLE STRATEGY CHECKLIST -->
+<h2>Part 1: 單一策略就緒清單 (F014 cc_v02)</h2>
+<p style="color:#8b949e;">在部署任何單一策略的真實資金之前，請確認以下 10 項。</p>
+
+<div class="card">
+<div class="checklist-section">
+
+<div class="checklist-item critical-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-critical">CRITICAL</span> 1. 我知道最壞情況是什麼，並且接受它</div>
+<div class="item-why">F014 cc_v02 歷史最大回撤 -28.43%。100 萬投入，最壞情況下帳戶從最高點下跌 284,300 元。這不是問題問題，而是這個策略的正常運作範圍。</div>
+<div class="item-if-not">若未做：第一個下跌月份你可能恐慌賣出，在底部出場，然後錯過後面的復原。這是最常見的投資失敗模式。</div>
+</div>
+</div>
+
+<div class="checklist-item critical-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-critical">CRITICAL</span> 2. 我已定義「暫停策略」的明確條件</div>
+<div class="item-why">參考 05.md：F014 cc_v02 停用觸發條件 = R2Y &lt; 15% 連續 2 季，或實際 MDD 超過 -35%。</div>
+<div class="item-if-not">若未做：策略表現惡化時你不知道什麼時候該停，會無限等待或過早停止。沒有出場規則 = 賭博。</div>
+</div>
+</div>
+
+<div class="checklist-item critical-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-critical">CRITICAL</span> 3. Finlab 訂閱有效，數據正常，可以獲取每月信號</div>
+<div class="item-why">策略依賴 Finlab 提供的 BM200/cc_v02 信號。若訂閱中斷，無法執行策略。</div>
+<div class="item-if-not">若未做：無法在月初正確換倉，策略失效或產生錯誤倉位。</div>
+</div>
+</div>
+
+<div class="checklist-item critical-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-critical">CRITICAL</span> 4. 我有 3-6 個月的緊急備用金，完全獨立於交易資金之外</div>
+<div class="item-why">投資的第一條規則：不投你「需要用到」的錢。如果交易帳戶下跌 28% 會影響你的日常生活，你投入的金額太高了。</div>
+<div class="item-if-not">若未做：生活壓力會迫使你在最差的時機賣出。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-important">IMPORTANT</span> 5. 我了解 BM200 機制，並且接受它的副作用</div>
+<div class="item-why">BM200 = 大盤在 200 日均線以上時才持倉。熊市中 BM200 觸發，策略進入低倉位或空倉。這讓你在熊市少虧，但也讓你在大盤橫盤時少賺。</div>
+<div class="item-if-not">若未做：看到策略長期空倉時，你會誤以為它壞掉了，並且做出不必要的調整。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-important">IMPORTANT</span> 6. 我已計算扣除交易成本後的現實 CAGR</div>
+<div class="item-why">月換倉 15 檔，每次換倉約 0.585% 成本，年化估計 2-3% 交易成本。F014 cc_v02 回測 51.52% → 現實預期約 48-49%。</div>
+<div class="item-if-not">若未做：對回報有不切實際的期待，可能在「表現符合回測但扣費後較低」時誤以為策略失效。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-important">IMPORTANT</span> 7. 我已執行至少 1 次紙面換倉，確認我能看懂信號並正確下單</div>
+<div class="item-why">第一次操作時找不到信號、看不懂格式、下單錯誤是很常見的問題。先用紙面操作確認流程。</div>
+<div class="item-if-not">若未做：第一次真實換倉可能發生操作錯誤（例如錯誤計算股數、找不到正確信號來源）。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-important">IMPORTANT</span> 8. 我了解如何處理小市值股票的流動性問題</div>
+<div class="item-why">F014 持倉可能包含日交易量小的小市值股票。一次買入太多可能推高自己的成交價。</div>
+<div class="item-if-not">若未做：實際執行成本可能遠高於預估，小市值股票的滑點影響可能達到 1-2%。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-basic">BASIC</span> 9. 我已設定每月固定換倉時間，並且承諾遵守月初紀律</div>
+<div class="item-why">F014 是月頻策略，每月初 1-3 日換倉。不在信號之外的時間手動干預。</div>
+<div class="item-if-not">若未做：「今天市場看起來不好，我再等一下」的心理偏誤，導致錯過最佳換倉時機。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-basic">BASIC</span> 10. 我知道如何查看月末對帳，追蹤策略實際表現 vs 預期</div>
+<div class="item-why">需要建立一個簡單的追蹤表（Excel/Sheets），記錄每個月的策略回報，與回測 R2Y 比較。</div>
+<div class="item-if-not">若未做：無法判斷策略是否在正常範圍內表現，也無法在時機到時觸發停用條件。</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- SECTION 2: MULTI-STRATEGY CHECKLIST -->
+<h2>Part 2: 多策略投資組合就緒清單</h2>
+<p style="color:#8b949e;">在部署多策略投資組合（F014 + F028 + 其他）之前，確認以下 7 項（建立在 Part 1 已完成的基礎上）。</p>
+
+<div class="card">
+<div class="checklist-section">
+
+<div class="checklist-item critical-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-critical">CRITICAL</span> 1. 我已為每個策略分別完成 Part 1 的所有 CRITICAL 項目</div>
+<div class="item-why">每個策略有不同的停用條件、不同的回撤特徵、不同的執行複雜度。</div>
+<div class="item-if-not">若未做：你有策略但沒有管理框架，相當於沒有安全帶。</div>
+</div>
+</div>
+
+<div class="checklist-item critical-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-critical">CRITICAL</span> 2. 我已決定如何處理 F014 cc_v02 + F014 bm200+pl15 的相關性問題</div>
+<div class="item-why">這兩個版本可能高度相關（回報相關性可能 >0.8）。如果兩個都以完整權重持有，你實際上是 75% 持 F014 曝險，而不是 40%+35% 的「兩個策略」。</div>
+<div class="item-if-not">若未做：在 F014 不佳的月份，你的損失可能比預期多 2 倍，因為你把一個策略的曝險計算成了兩個。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-important">IMPORTANT</span> 3. 我有一個追蹤所有策略的簡單監控方式</div>
+<div class="item-why">即使是簡單的 Excel 表格，記錄每個策略的月度回報和累積 MDD，就足夠了。</div>
+<div class="item-if-not">若未做：看不到單個策略的退化，直到整體投資組合已嚴重受損。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-important">IMPORTANT</span> 4. 我已決定多個策略的換倉日程協調方式</div>
+<div class="item-why">建議：F014（月頻）+ F028（月頻）+ F002（月頻）= 月初同一天統一換倉。F007（週頻）= 每週五追蹤信號，次週一執行。</div>
+<div class="item-if-not">若未做：換倉日程混亂，容易漏掉或重複操作。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-important">IMPORTANT</span> 5. 我已設定每個策略的最低資金門檻，確認每檔持股金額合理</div>
+<div class="item-why">F014 持 15 檔，100 萬 × 40% = 40 萬 ÷ 15 = 每檔約 2.7 萬。確認這個金額可以購買至少一張股票，且不會因為最小下單單位而造成比例偏差。</div>
+<div class="item-if-not">若未做：小資金策略中，「每檔 2.7 萬」可能只夠買 0.5-1 張，導致持倉與信號比例不符。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-important">IMPORTANT</span> 6. 我知道當兩個策略同時持有同一支股票時如何處理</div>
+<div class="item-why">F014 和 F007 可能同時選到相同的股票。需要決定：合併計算（總持倉 = 兩策略之和）還是以一個策略的倉位為主。</div>
+<div class="item-if-not">若未做：單支股票集中度可能超過預期，增加個股風險。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-basic">BASIC</span> 7. 我已確認總年化交易成本（所有策略合計）</div>
+<div class="item-why">多策略的交易成本是各策略成本的總和。4 個策略都積極換倉，年化成本可能達到 4-6%。</div>
+<div class="item-if-not">若未做：低估總交易成本，最終淨回報低於預期。</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- SECTION 3: 100W FULL DEPLOYMENT CHECKLIST -->
+<h2>Part 3: 100W 全額部署就緒清單</h2>
+<p style="color:#8b949e;">在投入完整 100 萬之前，確認以下 7 項（建立在 Part 1+2 已完成的基礎上）。</p>
+
+<div class="card">
+<div class="checklist-section">
+
+<div class="checklist-item critical-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-critical">CRITICAL</span> 1. 我已完成至少 1 個完整換倉週期的紙面或小規模實際操作</div>
+<div class="item-why">理論和實際之間有差距。至少做過一次真實或近似真實的換倉，才能確認執行流程無誤。</div>
+<div class="item-if-not">若未做：第一次真實全額換倉時出現的操作錯誤，可能會造成比滑點更大的損失。</div>
+</div>
+</div>
+
+<div class="checklist-item critical-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-critical">CRITICAL</span> 2. 我已做好情緒壓力測試：100 萬帳戶第 1 個月就下跌 15%，我的計畫是什麼？</div>
+<div class="item-why">下跌 15% = 150,000 元浮虧。這不是策略失效——這可能是正常的月度波動。你需要在這發生之前就想清楚你的反應。</div>
+<div class="item-if-not">若未做：恐慌性出場是最常見的行為偏誤，通常在虧損最大時賣出，在回復時觀望。</div>
+</div>
+</div>
+
+<div class="checklist-item critical-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-critical">CRITICAL</span> 3. 我已明確寫下完全退出的條件（什麼情況會讓我全部清倉？）</div>
+<div class="item-why">例如：監管規則重大改變 / Finlab 平台停止服務 / 連續 3 季所有策略 R2Y 均為負。這些是「不管市場在哪，我都退出」的條件。</div>
+<div class="item-if-not">若未做：沒有定義出場條件 = 在壓力下靠情緒決定，通常是最糟糕的決定。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-important">IMPORTANT</span> 4. 我已驗證券商可以在合理時間窗口內執行 15-20 筆訂單</div>
+<div class="item-why">月初換倉可能需要在 1-2 小時內執行 15-20 筆訂單。確認你的券商平台支援這個速度，且不會有技術問題。</div>
+<div class="item-if-not">若未做：換倉時間拉長可能導致部分訂單以更差的價格成交。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-important">IMPORTANT</span> 5. 我已計算並接受完整的交易成本現實</div>
+<div class="item-why">詳細計算：0.585% × 換倉比例 × 換倉次數 × 持倉數量。月換倉 40% 周轉率，15 檔，12 次/年 = 約 2-3% 年化成本。F014 cc_v02 淨 CAGR 預期約 48-49%，不是 51.52%。</div>
+<div class="item-if-not">若未做：每年實際比預期少 2-3%，若複利計算，5 年後累積差距可觀。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-important">IMPORTANT</span> 6. 我已規劃稅務：交易稅義務、資本利得計算方法</div>
+<div class="item-why">台股已納入交易稅（0.3% 賣出稅）在成本計算中。但頻繁交易的個人所得稅計算需要了解。</div>
+<div class="item-if-not">若未做：稅季時面臨意外的稅款，可能需要動用交易資金。</div>
+</div>
+</div>
+
+<div class="checklist-item">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-title"><span class="tag tag-basic">BASIC</span> 7. 我已設立 6 個月定期評估的時間表</div>
+<div class="item-why">每 6 個月評估：每個策略的實際表現 vs 回測 R2Y；是否有策略接近停用觸發條件；是否需要調整配置比例。</div>
+<div class="item-if-not">若未做：可能讓一個已經轉差的策略繼續大比例持倉，直到損失過大才發現。</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- READINESS VERDICT -->
+<h2>就緒判定</h2>
+
+<div class="verdict-box verdict-go">
+<h3 style="color:#3fb950; margin-top:0;">可以進場（GO）</h3>
+<p>如果你已完成：</p>
+<ul>
+<li>Part 1 的所有 4 個 CRITICAL 項目（項目 1-4）</li>
+<li>Part 3 項目 1 和 2（紙面操作 + 情緒壓力測試）</li>
+</ul>
+<p style="color:#3fb950; font-weight:bold;">你有足夠的基礎進場了。IMPORTANT 和 BASIC 項目可以在進場後逐步補齊。</p>
+<p style="color:#8b949e; font-size:13px;">這不代表你一定不會虧損。這代表你已經以清醒、知情的狀態做出決定，而不是賭博。</p>
+</div>
+
+<div class="verdict-box verdict-paper">
+<h3 style="color:#d29922; margin-top:0;">小規模先試（PAPER TRADE / SMALL SIZE）</h3>
+<p>如果你：</p>
+<ul>
+<li>完成了 Part 1 CRITICAL 項目，但還沒做 Part 3 項目 1（紙面操作）</li>
+<li>對 BM200 機制或換倉流程還不確定</li>
+<li>資金是你「承擔不起失去」的</li>
+</ul>
+<p style="color:#d29922; font-weight:bold;">先以 10-20% 的計畫金額試跑 1-2 個月，確認執行無問題後再擴充。</p>
+</div>
+
+<div class="verdict-box verdict-no">
+<h3 style="color:#f85149; margin-top:0;">還沒準備好（NOT YET）</h3>
+<p>如果你：</p>
+<ul>
+<li>還沒完成 Part 1 的 CRITICAL 項目（特別是沒有定義停用條件）</li>
+<li>無法回答「如果跌 28% 我的計畫是什麼？」</li>
+<li>Finlab 訂閱尚未啟動</li>
+<li>還沒有獨立的緊急備用金</li>
+</ul>
+<p style="color:#f85149; font-weight:bold;">先補完這些基礎，再進場。補完通常只需要 1-3 天，不是很大的障礙。</p>
+</div>
+
+<!-- REFERENCE TABLE -->
+<h2>快速參考：各策略停用觸發條件</h2>
+<div class="card">
+<table>
+<tr>
+<th>策略</th>
+<th>量化停用條件</th>
+<th>定性停用條件</th>
+<th>當前狀態</th>
+</tr>
+<tr>
+<td><strong>F014 cc_v02</strong></td>
+<td>R2Y &lt; 15% 連續 2 季 OR 實際 MDD &gt; -35%</td>
+<td>Finlab 數據源中斷；監管重大改變</td>
+<td style="color:#3fb950;">可部署</td>
+</tr>
+<tr>
+<td><strong>F014 bm200+pl15</strong></td>
+<td>R2Y &lt; 20% 連續 2 季</td>
+<td>同 cc_v02</td>
+<td style="color:#3fb950;">可部署</td>
+</tr>
+<tr>
+<td><strong>F028 v03_extreme</strong></td>
+<td>Sharpe &lt; 1.5 持續 2 季</td>
+<td>PEG 因子因會計準則改變失真</td>
+<td style="color:#3fb950;">可部署</td>
+</tr>
+<tr>
+<td><strong>F007 cc_v10</strong></td>
+<td>R2Y &lt; 10% 連續 3 個月</td>
+<td>突破信號 3 個月無效</td>
+<td style="color:#3fb950;">可部署（週頻需監控）</td>
+</tr>
+<tr>
+<td><strong>F002 Baseline</strong></td>
+<td>R2Y &lt; 15% 連續 2 季</td>
+<td>研發費用率因子因會計準則失真</td>
+<td style="color:#d29922;">小規模只（max 10%）</td>
+</tr>
+<tr>
+<td><strong>Ryan03 v01</strong></td>
+<td>R2Y &lt; 15% 連續 3 個月</td>
+<td>非 Finlab 數據源問題</td>
+<td style="color:#d29922;">基礎設施確認後再部署</td>
+</tr>
+<tr>
+<td><strong>F001 v03</strong></td>
+<td colspan="2">FROZEN：事件信號效度未驗證。2 季 live tracking 後重新評估。</td>
+<td style="color:#f85149;">凍結 — 不可主倉</td>
+</tr>
+<tr>
+<td><strong>F024 v04</strong></td>
+<td colspan="2">FROZEN：OOS walk-forward 失敗。需要 OOS 重新驗證。</td>
+<td style="color:#f85149;">凍結 — 不可主倉</td>
+</tr>
+</table>
+</div>
+
+<div style="background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 16px; margin-top: 20px; color: #8b949e; font-size: 12px;">
+<strong>停用條件來源：</strong> 05.Practical_Deployment_Guide_ZH.md（Section 四）| 11.Favorite_Single_Strategy_TOI_NRI_Ranking.csv<br>
+<strong>關聯文件：</strong> 13.Investment_Readiness_Audit.html | 14.Knowledge_Gap_Map_ZH.html<br>
+<strong>生成時間：</strong> 2026-03-17 | 15.Real_Money_Readiness_Checklist_ZH
+</div>
+</body>
+</html>
