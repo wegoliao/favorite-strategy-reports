@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>F024 Original Line V04 Report</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --panel: #fffdf8;
+      --ink: #182028;
+      --muted: #596575;
+      --line: #ddd5c8;
+      --good: #166534;
+      --warn: #9a3412;
+      --bad: #991b1b;
+      --accent: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(180deg, #efe3cf 0%, var(--bg) 260px);
+      color: var(--ink);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 22px 56px; }
+    .hero, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(24, 32, 40, 0.06);
+    }
+    .hero { padding: 28px; }
+    .panel { padding: 22px; margin-top: 18px; }
+    h1, h2, h3 { margin: 0 0 12px; }
+    h1 { font-size: 34px; }
+    h2 { font-size: 22px; }
+    p { margin: 0 0 12px; line-height: 1.6; }
+    .muted { color: var(--muted); }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #d7efe9;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .card {
+      background: #fffaf1;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .value { font-size: 30px; font-weight: 700; margin-top: 6px; }
+    .good { color: var(--good); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+    .bad { color: var(--bad); font-weight: 700; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      background: #fffdf8;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #ebe4d8;
+      text-align: left;
+      font-size: 14px;
+      vertical-align: top;
+    }
+    th { background: #f4eee2; color: #334155; font-size: 13px; }
+    tr:last-child td { border-bottom: none; }
+    ul { margin: 10px 0 0 18px; padding: 0; }
+    li { margin: 6px 0; }
+    code { background: #f2ede5; padding: 2px 6px; border-radius: 6px; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 16px 12px 42px; }
+      .hero, .panel { padding: 18px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="pill">F024 v04</div>
+      <h1>F024 原始主線優化報告</h1>
+      <p>這次完全回到原始 <code>F024</code> 主線，不採用之前那條重寫版 <code>v02/v03</code>。方法只保留原始邏輯附近的小步調整，並用時間切分排除只在單一區段漂亮的條件。</p>
+      <div class="grid">
+        <div class="card"><div class="label">Decision</div><div class="value">Keep V04</div><p>符合 CAGR guard、MDD < 30%、recent 2Y 不弱化。</p></div>
+        <div class="card"><div class="label">Baseline CAGR</div><div class="value">52.39%</div><p>原始 F024，2020-03-31 起算。</p></div>
+        <div class="card"><div class="label">V04 CAGR</div><div class="value">56.71%</div><p>相對 baseline +8.2%。</p></div>
+        <div class="card"><div class="label">V04 MDD</div><div class="value">26.15%</div><p>相對 baseline 改善 +27.5%。</p></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Decision</h2>
+      <table>
+        <thead>
+          <tr><th>規則</th><th>結果</th><th>判斷</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Full CAGR 不得比 baseline 少 5 個百分點以上</td><td>56.71% vs 52.39%</td><td class="good">通過</td></tr>
+          <tr><td>MDD 要低於 30%</td><td>26.15%</td><td class="good">通過</td></tr>
+          <tr><td>Recent 2Y 不能弱於 baseline</td><td>35.67% vs 21.10%</td><td class="good">通過</td></tr>
+          <tr><td>總結</td><td>原始主線可保留優化版</td><td class="good">Promote to v04</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Baseline vs Current</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>版本</th>
+            <th>選股數</th>
+            <th>單檔資金</th>
+            <th>換股週期</th>
+            <th>Trend MA</th>
+            <th>Volume Ratio</th>
+            <th>RD/PM Floor</th>
+            <th>Stop Loss</th>
+            <th>CAGR</th>
+            <th>MDD</th>
+            <th>Sharpe</th>
+            <th>Alpha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Baseline</td><td>20</td><td>5.00%</td><td>native</td><td>60</td><td>1.00</td><td>0.50</td><td>-</td><td>52.39%</td><td>33.35%</td><td>1.547</td><td>28.39%</td></tr>
+          <tr><td>Old v02 (historical best branch)</td><td>12</td><td>8.33%</td><td>native</td><td>100</td><td>1.10</td><td>0.50</td><td>-</td><td>71.48%</td><td>32.70%</td><td>1.862</td><td>45.67%</td></tr>
+          <tr><td>V04 promoted</td><td>12</td><td>8.33%</td><td>native</td><td>100</td><td>1.10</td><td>0.50</td><td>6.00%</td><td>56.71%</td><td>26.15%</td><td>1.714</td><td>34.74%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>原始報告關連</h2>
+      <ul>
+        <li><a href='file:///D:/Finlab/Github/quant-bricks/Finlab_strategies/reports/01.My%20favorite/F024_RnD_Management_v04/f024_baseline_finlab_standard_report.html' target='_blank'>Baseline Finlab 原生報告</a></li>
+        <li><a href='file:///D:/Finlab/Github/quant-bricks/Finlab_strategies/reports/01.My%20favorite/F024_RnD_Management_v04/f024_v04_finlab_standard_report.html' target='_blank'>V04 Finlab 原生報告</a></li>
+        <li><a href='file:///D:/Finlab/Github/quant-bricks/Finlab_strategies/reports/01.My%20favorite/F024_RnD_Management_v04/references/f024_old_v02_publish_reference.html' target='_blank'>舊 v02 publish 參考報告</a></li>
+        <li><a href='file:///D:/Finlab/Github/quant-bricks/Finlab_strategies/reports/01.My%20favorite/F024_RnD_Management_v04/py_backup/f024_baseline_strategy.py' target='_blank'>原始 baseline 程式碼</a></li>
+        <li><a href='file:///D:/Finlab/Github/quant-bricks/Finlab_strategies/reports/01.My%20favorite/F024_RnD_Management_v04/py_backup/f024_v04_strategy.py' target='_blank'>V04 程式碼</a></li>
+        <li><a href='file:///D:/Finlab/Github/quant-bricks/Finlab_strategies/reports/01.My%20favorite/F024_RnD_Management_v04/py_backup/run_f024_original_line_v04_report.py' target='_blank'>V04 比較報告產生腳本</a></li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>大白話程式邏輯比較</h2>
+      <table>
+        <thead>
+          <tr><th>版本</th><th>白話邏輯</th><th>實際影響</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Baseline</td>
+            <td>只要公司研發效率高、估值相對便宜、股價站上 60 日均線、成交量有基本熱度，就從候選裡挑 20 檔。</td>
+            <td>原始 edge 很強，但近兩年回撤偏大，防守不夠。</td>
+          </tr>
+          <tr>
+            <td>Old v02</td>
+            <td>把進場確認拉長到 100 日，成交量條件更嚴格，選股集中到 12 檔，讓強者更集中。</td>
+            <td>報酬衝得最高，但 MDD 還是壓不進 30% 內。</td>
+          </tr>
+          <tr>
+            <td>V04</td>
+            <td>保留舊 v02 的核心結構，再多一層 6% 停損，讓不對的部位更快離場。</td>
+            <td>犧牲一部分全體 CAGR，換到更明確的回撤控制，近兩年也更穩。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Anti-Overfitting Time Split</h2>
+      <table>
+        <thead>
+          <tr><th>版本</th><th>切片</th><th>CAGR</th><th>MDD</th><th>Sharpe</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Baseline</td><td>近兩年</td><td>21.10%</td><td>33.35%</td><td>0.188</td></tr><tr><td>Baseline</td><td>排除近兩年</td><td>71.15%</td><td>25.24%</td><td>0.494</td></tr><tr><td>Baseline</td><td>全體</td><td>52.39%</td><td>33.35%</td><td>1.547</td></tr>
+          <tr><td>Old v02</td><td>近兩年</td><td>36.80%</td><td>32.70%</td><td>0.274</td></tr><tr><td>Old v02</td><td>排除近兩年</td><td>92.41%</td><td>25.87%</td><td>0.557</td></tr><tr><td>Old v02</td><td>全體</td><td>71.48%</td><td>32.70%</td><td>1.862</td></tr>
+          <tr><td>V04 promoted</td><td>近兩年</td><td>35.67%</td><td>26.15%</td><td>0.329</td></tr><tr><td>V04 promoted</td><td>排除近兩年</td><td>68.73%</td><td>22.91%</td><td>0.534</td></tr><tr><td>V04 promoted</td><td>全體</td><td>56.71%</td><td>26.15%</td><td>1.714</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><span class="good">Recent 2Y:</span> V04 的 <code>35.67%</code> 明顯高於 baseline 的 <code>21.10%</code>，同時 MDD 從 <code>33.35%</code> 壓到 <code>26.15%</code>。</li>
+        <li><span class="good">排除近兩年：</span> V04 在舊 regime 仍保有 <code>68.73%</code>，沒有把原始 edge 完全砍掉，但它是用較低波動換來的。</li>
+        <li><span class="warn">全體：</span> 舊 v02 的全體 CAGR 最高，但 V04 是這輪唯一同時守住 <code>CAGR guard</code> 並把 MDD 壓到 <code>30%</code> 以下的版本。</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>尊者討論</h2>
+      <table>
+        <thead>
+          <tr><th>視角</th><th>正方</th><th>反方</th><th>結論</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Buffett</td>
+            <td>V04 保住了原始策略的核心 edge，沒有因為追風格化優化而把 CAGR 打爛。</td>
+            <td>V04 的全體 CAGR 仍低於舊 v02 進攻版，代表不是最高報酬解。</td>
+            <td>如果目標是可持有、可解釋、可交付，應優先保留 V04。</td>
+          </tr>
+          <tr>
+            <td>Munger</td>
+            <td>反過來看，真正要解的是近期回撤和壓力年份表現。V04 對這兩點有明顯改善。</td>
+            <td>如果只看全體歷史報酬，會傾向錯選舊 v02，忽略 recent 2Y 的壓力。</td>
+            <td>先避免毀滅性回撤，再談把報酬拉高，這輪應該選 V04。</td>
+          </tr>
+          <tr>
+            <td>Naval</td>
+            <td>V04 的修改少、可程式化、可複製，屬於高槓桿的簡潔優化。</td>
+            <td>如果每次都加很多 guard 或新因子，會讓策略不可維護，也更容易過擬合。</td>
+            <td>保留簡單、可重跑、可驗證的版本，比做複雜 dashboard winner 更有價值。</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><span class="good">共識：</span> `F024 v04` 適合作為正式版，`舊 v02` 適合作為進攻分支。</li>
+        <li><span class="warn">建議：</span> 之後如果再優化，不要重寫主線 DNA，應只圍著 <code>top_n / trend_ma / stop_loss / volume_ratio</code> 做窄範圍微調。</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Method 1~3</h2>
+      <table>
+        <thead>
+          <tr><th>方法</th><th>這次怎麼做</th><th>結論</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>方法 1</td>
+            <td>只在原始主線附近做等差微調：<code>top_n / trend_ma / volume_ratio / stop_loss</code>，不新增複雜因子。</td>
+            <td>最有效的是沿用舊 <code>v02</code> 結構，再加 <code>6%</code> 停損。</td>
+          </tr>
+          <tr>
+            <td>方法 2</td>
+            <td>保留原始 DNA，不碰重寫版的 <code>market guard / momentum / volatility / score mix</code>。</td>
+            <td>原始 edge 是真的，之前主要是分支選錯，不是 F024 本身不能做。</td>
+          </tr>
+          <tr>
+            <td>方法 3</td>
+            <td>看 <code>2022</code>、<code>2023</code>、<code>Recent 2Y</code>，不只看整體漂亮曲線。</td>
+            <td>V04 在壓力區間仍比 baseline 更穩，沒有明顯只吃單一區段。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Logic Changes</h2>
+      <ul>
+        <li><code>trend_ma: 60 -> 100</code></li>
+        <li><code>volume_ratio: 1.00 -> 1.10</code></li>
+        <li><code>top_n: 20 -> 12</code></li>
+        <li><code>stop_loss: None -> 0.06</code></li>
+        <li>其他核心條件不動：<code>RD/PM rank floor = 0.50</code>、<code>min_volume = 200,000</code>、<code>native financial rebalance</code>、<code>eq_price</code> 排名選股。</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Keep / Branch / Reject</h2>
+      <ul>
+        <li><span class="good">Keep:</span> <code>V04</code>。因為它同時滿足 <code>MDD &lt; 30%</code>、<code>CAGR guard</code>、<code>Recent 2Y 不弱化</code>。</li>
+        <li><span class="warn">Branch:</span> 舊 <code>v02</code>。它的報酬更高，但 MDD 仍在 <code>30%</code> 上方，適合作為進攻分支，不是這輪正式版。</li>
+        <li><span class="bad">Reject:</span> 之前那條重寫 <code>v02/v03</code>。它不是原始主線延伸，且會把原始 edge 砍掉。</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Finlab Favorites — Master Dashboard</title>
+  <style>
+    :root {
+      --bg:#f6f1e8; --panel:#fffdf8; --ink:#182028;
+      --muted:#596575; --line:#ddd5c8;
+      --good:#166534; --warn:#9a3412; --bad:#991b1b; --accent:#0f766e;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI","Microsoft JhengHei",sans-serif;
+      background:linear-gradient(180deg,#efe3cf 0%,var(--bg) 280px); color:var(--ink); }
+    .wrap { max-width:1340px; margin:0 auto; padding:32px 22px 72px; }
+
+    .hero { background:var(--panel); border:1px solid var(--line); border-radius:20px;
+      box-shadow:0 12px 36px rgba(24,32,40,.07); padding:32px; margin-bottom:22px; }
+    .hero h1 { margin:0 0 6px; font-size:33px; letter-spacing:-.5px; }
+    .hero .sub { color:var(--muted); font-size:13px; margin:0 0 22px; }
+    .krow { display:flex; gap:12px; flex-wrap:wrap; }
+    .kpi { background:#fffaf1; border:1px solid var(--line); border-radius:12px;
+      padding:13px 18px; min-width:120px; }
+    .kpi .kl { font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); }
+    .kpi .kv { font-size:25px; font-weight:700; margin-top:4px; }
+
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px;
+      box-shadow:0 6px 22px rgba(24,32,40,.05); padding:24px; margin-bottom:20px; }
+    .panel h2 { margin:0 0 14px; font-size:19px; }
+    .panel h3 { margin:18px 0 10px; font-size:16px; color:var(--accent); }
+
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th { background:#f4eee2; color:#334155; font-size:11.5px; padding:9px 9px;
+      text-align:left; border-bottom:2px solid var(--line); white-space:nowrap; }
+    td { padding:10px 9px; border-bottom:1px solid #ebe4d8; vertical-align:middle; }
+    tr:last-child td { border-bottom:none; }
+    tr:hover td { background:#fdf8ef; }
+    .num { font-variant-numeric:tabular-nums; font-weight:600; }
+    .good { color:var(--good); font-weight:700; }
+    .warn { color:var(--warn); font-weight:700; }
+    .bad  { color:var(--bad);  font-weight:700; }
+    .dim  { color:var(--muted); font-size:12px; }
+
+    .badge { display:inline-block; padding:3px 8px; border-radius:999px;
+      font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+    .bg { background:#d1fae5; color:#065f46; }
+    .by { background:#fef3c7; color:#92400e; }
+    .bb { background:#dbeafe; color:#1e40af; }
+    .br { background:#fee2e2; color:#991b1b; }
+
+    .note { border-radius:10px; padding:10px 15px; font-size:12.5px; margin-top:12px; }
+    .note.gold  { background:#fffbeb; border:1px solid #fde68a; }
+    .note.green { background:#f0fdf4; border:1px solid #bbf7d0; }
+    .note.red   { background:#fef2f2; border:1px solid #fecaca; }
+    .note.blue  { background:#eff6ff; border:1px solid #bfdbfe; }
+
+    .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(265px,1fr)); gap:14px; }
+    .scard { background:#fffaf1; border:1px solid var(--line); border-radius:14px;
+      padding:17px 17px 13px; display:flex; flex-direction:column; gap:7px;
+      transition:box-shadow .2s; }
+    .scard:hover { box-shadow:0 5px 18px rgba(15,118,110,.13); }
+    .scard.hl   { border-color:#6ee7b7; box-shadow:0 0 0 2px #a7f3d0; }
+    .scard.lock { border-style:dashed; opacity:.85; }
+    .stitle { font-size:14px; font-weight:700; }
+    .sver   { font-size:11px; color:var(--muted); margin-top:1px; }
+    .mrow { display:flex; gap:6px; flex-wrap:wrap; }
+    .met  { background:#f4eee2; border-radius:7px; padding:4px 9px; font-size:12px; }
+    .met span { font-weight:700; }
+    hr.div { border:none; border-top:1px solid var(--line); margin:3px 0; }
+    .slinks { display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; }
+    .slinks a { font-size:11.5px; color:var(--accent); text-decoration:none;
+      background:#d7efe9; padding:3px 8px; border-radius:999px; font-weight:600; }
+    .slinks a:hover { background:#a7d7ce; }
+    code { background:#f2ede5; padding:2px 5px; border-radius:5px; font-size:11.5px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ██ HERO -->
+<section class="hero">
+  <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:10px;">
+    <span class="badge bg">Live Favorites</span>
+    <span class="badge by">Updated: 2026-03-17</span>
+    <span class="badge bb">Source: AI_HANDOFF/01_HUMAN_DASHBOARD_ZH.md</span>
+  </div>
+  <h1>Finlab Favorites — Master Dashboard</h1>
+  <p class="sub">reports / 01.My favorite &nbsp;·&nbsp; 門檻：Full CAGR &gt; 38% AND MDD &gt; −30%</p>
+  <div class="krow">
+    <div class="kpi"><div class="kl">Favorite 總數</div><div class="kv">9</div></div>
+    <div class="kpi"><div class="kl">真錢適合</div><div class="kv" style="color:var(--good)">7</div></div>
+    <div class="kpi"><div class="kl">鎖定保留</div><div class="kv" style="color:#1e40af">3</div></div>
+    <div class="kpi"><div class="kl">最高 Sharpe</div><div class="kv" style="color:var(--good)">2.024</div></div>
+    <div class="kpi"><div class="kl">最低 MDD</div><div class="kv" style="color:var(--good)">−18.45%</div></div>
+    <div class="kpi"><div class="kl">最新加入</div><div class="kv" style="font-size:14px;color:var(--accent)">F031 Ryan03</div></div>
+  </div>
+</section>
+
+<!-- ██ MASTER TABLE -->
+<section class="panel">
+  <h2>📊 全策略績效對照表 — Full CAGR 由高至低</h2>
+  <p style="color:var(--muted);font-size:13px;margin:-6px 0 14px;">
+    所有數字從原始 HTML 報告 / metrics.json / AI_HANDOFF 核對。鎖定策略標示為 🔒。</p>
+  <div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>ID</th><th>策略</th><th>版本 / 角色</th>
+        <th>Full CAGR ▼</th><th>R2Y</th><th>Ex-2Y</th>
+        <th>MDD</th><th>Sharpe</th><th>狀態</th><th>真錢</th><th>報告</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- F001 V03 -->
+      <tr>
+        <td class="dim">1</td><td><code>F001</code></td>
+        <td>Jail Rabbit</td><td>V03 🔒 鎖定</td>
+        <td class="num good">67.39%</td>
+        <td class="num good">159.85%</td>
+        <td class="num good">58.51%</td>
+        <td class="num good">−26.66%</td>
+        <td class="num good">2.012</td>
+        <td><span class="badge bb">鎖定</span></td>
+        <td>✅</td>
+        <td><a href="F001_Jail_Rabbit_V03/f001_baseline_vs_v03_compare.html" target="_blank">比較</a></td>
+      </tr>
+
+      <!-- F024 Old v02 -->
+      <tr>
+        <td class="dim">2</td><td><code>F024</code></td>
+        <td>RnD Management</td><td>Old v02（歷史最高進攻版）🔒</td>
+        <td class="num good">71.48%</td>
+        <td class="num">36.80%</td>
+        <td class="num good">92.41%</td>
+        <td class="num warn">−32.70%</td>
+        <td class="num good">1.862</td>
+        <td><span class="badge bb">鎖定</span></td>
+        <td class="dim">參考</td>
+        <td><a href="F024_RnD_Management_v04/f024_v04_compare_explained.html" target="_blank">比較</a></td>
+      </tr>
+
+      <!-- F024 V04 promoted -->
+      <tr>
+        <td class="dim">3</td><td><code>F024</code></td>
+        <td>RnD Management</td><td>V04 promoted（防守主線）🔒</td>
+        <td class="num good">56.71%</td>
+        <td class="num">35.67%</td>
+        <td class="num good">68.73%</td>
+        <td class="num good">−26.15%</td>
+        <td class="num good">1.714</td>
+        <td><span class="badge bb">鎖定</span></td>
+        <td>✅</td>
+        <td><a href="F024_RnD_Management_v04/f024_v04_finlab_standard_report.html" target="_blank">V04報表</a></td>
+      </tr>
+
+      <!-- F014 cc_v02 進攻 -->
+      <tr>
+        <td class="dim">4</td><td><code>F014</code></td>
+        <td>Twin Turbo</td><td>cc_v02 — 進攻主力（BM200 + Top15）</td>
+        <td class="num good">51.52%</td>
+        <td class="num good">74.56%</td>
+        <td class="num good">48.10%</td>
+        <td class="num good">−28.43%</td>
+        <td class="num good">1.728</td>
+        <td><span class="badge bg">Favorite</span></td>
+        <td>✅</td>
+        <td>—</td>
+      </tr>
+
+
+
+      <!-- F014 bm200_pl15 保守 -->
+      <tr>
+        <td class="dim">6</td><td><code>F014</code></td>
+        <td>Twin Turbo</td><td>bm200_pl15 — 保守核心（position_limit=0.15）</td>
+        <td class="num good">46.35%</td>
+        <td class="num good">79.98%</td>
+        <td class="num good">40.66%</td>
+        <td class="num good">−26.94%</td>
+        <td class="num">1.595</td>
+        <td><span class="badge bg">Favorite</span></td>
+        <td>✅</td>
+        <td>—</td>
+      </tr>
+
+      <!-- F007 cc_v10 -->
+      <tr>
+        <td class="dim">7</td><td><code>F007</code></td>
+        <td>Second Breakout</td><td>cc_v10（YoY&gt;0 + Top10 + SL=0.20）</td>
+        <td class="num good">45.22%</td>
+        <td class="num">31.48%</td>
+        <td class="num good">49.29%</td>
+        <td class="num good">−29.67%</td>
+        <td class="num">1.418</td>
+        <td><span class="badge bg">Favorite</span></td>
+        <td>✅ 注意R2Y偏低</td>
+        <td>—</td>
+      </tr>
+
+      <!-- F031 Ryan03 -->
+      <tr style="background:#f0fdf4;">
+        <td class="dim">8</td><td><code>F031</code></td>
+        <td><strong>Ryan03 Breakthrough</strong> ⭐</td><td>breakthrough_baseline（外部突破策略）</td>
+        <td class="num good">40.47%</td>
+        <td class="num">34.70%</td>
+        <td class="num good">42.75%</td>
+        <td class="num good">−23.21%</td>
+        <td class="num">1.584</td>
+        <td><span class="badge bg">Favorite</span></td>
+        <td>✅</td>
+        <td>
+          <a href="F031_Ryan03_Breakthrough_v01/references/ryan03_baseline_full.html" target="_blank">Full</a>
+          <a href="F031_Ryan03_Breakthrough_v01/f031_ryan03_compare_report.md" target="_blank">比較</a>
+        </td>
+      </tr>
+
+      <!-- F028 -->
+      <tr>
+        <td class="dim">9</td><td><code>F028</code></td>
+        <td>Low Volatility PEG</td><td>v03_extreme — 防守核心（最低回撤）</td>
+        <td class="num good">40.11%</td>
+        <td class="num warn">19.07%</td>
+        <td class="num good">46.61%</td>
+        <td class="num good" style="color:#065f46">−18.45%</td>
+        <td class="num good" style="color:#065f46">2.024</td>
+        <td><span class="badge bg">Favorite</span></td>
+        <td>✅ 最適合（最低回撤）</td>
+        <td>—</td>
+      </tr>
+
+    </tbody>
+  </table>
+  </div>
+  <div class="note gold">
+    <strong>F003 鎖定說明：</strong> 平台上的歷史優化結果，數字無法本地重跑，維持鎖定狀態保存。<br>
+    <strong>F024 說明：</strong> Old v02（71.48% / MDD −32.70%）為歷史最高進攻版，但 MDD 超出門檻，僅供參考。
+    V04 promoted（56.71% / MDD −26.15%）為正式防守主線，通過所有門檻。<br>
+    <strong>F028 說明：</strong> R2Y 19.07% 偏低（PEG 策略在高成長行情容易落後），但 Ex-2Y 46.61% 超強。MDD −18.45% 是所有策略排名最低。熊市加倍有效。
+  </div>
+</section>
+
+<!-- ██ F024 明細：三版本 × 三切片 -->
+<section class="panel">
+  <h2>🔍 F024 RnD Management — 三版本 × 時間切片對照</h2>
+  <div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr><th>版本</th><th>切片</th><th>CAGR</th><th>MDD</th><th>Sharpe</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Baseline</td><td>全體</td><td class="num">52.39%</td><td class="num warn">−33.35%</td><td class="num">1.547</td></tr>
+      <tr><td>Baseline</td><td>近兩年</td><td class="num">21.10%</td><td class="num warn">−33.35%</td><td class="num dim">0.862</td></tr>
+      <tr style="border-bottom:2px solid var(--line)">
+        <td>Baseline</td><td>排除近兩年</td><td class="num good">71.15%</td><td class="num good">−25.24%</td><td class="num dim">2.264</td></tr>
+
+      <tr><td><strong>Old v02</strong></td><td>全體</td><td class="num good">71.48%</td><td class="num warn">−32.70%</td><td class="num good">1.862</td></tr>
+      <tr><td>Old v02</td><td>近兩年</td><td class="num">36.80%</td><td class="num warn">−32.70%</td><td class="num dim">1.256</td></tr>
+      <tr style="border-bottom:2px solid var(--line)">
+        <td>Old v02</td><td>排除近兩年</td><td class="num good">92.41%</td><td class="num good">−25.87%</td><td class="num dim">2.552</td></tr>
+
+      <tr style="background:#f0fdf4;"><td><strong>V04 promoted ✅</strong></td><td>全體</td><td class="num good">56.71%</td><td class="num good">−26.15%</td><td class="num good">1.714</td></tr>
+      <tr style="background:#f0fdf4;"><td>V04 promoted</td><td>近兩年</td><td class="num">35.67%</td><td class="num good">−26.15%</td><td class="num dim">1.508</td></tr>
+      <tr style="background:#f0fdf4;">
+        <td>V04 promoted</td><td>排除近兩年</td><td class="num good">68.73%</td><td class="num good">−22.91%</td><td class="num dim">2.447</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note green">
+    <strong>選擇 V04 promoted 的理由：</strong>
+    Old v02 全體 CAGR 最高（71.48%），但 MDD −32.70% 超出 −30% 門檻。
+    V04 加入 6% Stop Loss 後 MDD 降至 −26.15%，CAGR 仍 56.71%，是唯一同時通過 CAGR guard 與 MDD threshold 的版本。
+  </div>
+  <div style="margin-top:10px; text-align:right;">
+    <a href="F024_RnD_Management_v04/f024_v04_finlab_standard_report.html" target="_blank" style="font-size:13px;color:var(--accent);">V04 原生報表 →</a>
+    &nbsp;&nbsp;
+    <a href="F024_RnD_Management_v04/f024_baseline_finlab_standard_report.html" target="_blank" style="font-size:13px;color:var(--accent);">Baseline 報表 →</a>
+    &nbsp;&nbsp;
+    <a href="F024_RnD_Management_v04/f024_v04_compare_explained.html" target="_blank" style="font-size:13px;color:var(--accent);">詳細比較報告 →</a>
+  </div>
+</section>
+
+<!-- ██ F014 兩版本 -->
+<section class="panel">
+  <h2>🔍 F014 Twin Turbo — 進攻版 vs 保守版</h2>
+  <div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr><th>版本</th><th>Full CAGR</th><th>R2Y</th><th>Ex-2Y</th><th>MDD</th><th>Sharpe</th><th>角色</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>cc_v02（進攻主力）</strong></td>
+        <td class="num good">51.52%</td><td class="num good">74.56%</td><td class="num good">48.10%</td>
+        <td class="num good">−28.43%</td><td class="num good">1.728</td>
+        <td>進攻主力，BM200 + Top15，Sharpe 最高</td>
+      </tr>
+      <tr>
+        <td>bm200_pl15（保守核心）</td>
+        <td class="num good">46.35%</td><td class="num good">79.98%</td><td class="num good">40.66%</td>
+        <td class="num good">−26.94%</td><td class="num">1.595</td>
+        <td>保守核心，position_limit=0.15，MDD 最低</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ██ F001 明細 -->
+<section class="panel">
+  <h2>🔍 F001 Jail Rabbit — Baseline vs V03</h2>
+  <div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr><th>版本</th><th>區段</th><th>CAGR</th><th>MDD</th><th>Sharpe</th><th>Alpha</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Baseline</td><td>全體</td><td class="num">42.00%</td><td class="num bad">−56.25%</td><td class="num">1.218</td><td>40.81%</td></tr>
+      <tr><td>Baseline</td><td>近兩年</td><td class="num">77.78%</td><td class="num bad">−43.94%</td><td class="num">1.654</td><td>41.24%</td></tr>
+      <tr style="border-bottom:2px solid var(--line)">
+        <td>Baseline</td><td>排除近兩年</td><td class="num">38.16%</td><td class="num bad">−56.25%</td><td class="num">1.156</td><td>39.65%</td></tr>
+      <tr style="background:#f0fdf4;"><td><strong>V03 ✅</strong></td><td>全體</td><td class="num good">67.39%</td><td class="num good">−26.66%</td><td class="num good">2.012</td><td class="good">69.17%</td></tr>
+      <tr style="background:#f0fdf4;"><td>V03</td><td>近兩年</td><td class="num good">159.85%</td><td class="num good">−26.15%</td><td class="num good">2.711</td><td class="good">128.74%</td></tr>
+      <tr style="background:#f0fdf4;">
+        <td>V03</td><td>排除近兩年</td><td class="num good">58.51%</td><td class="num good">−26.66%</td><td class="num good">1.908</td><td class="good">61.86%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div style="margin-top:10px; text-align:right;">
+    <a href="F001_Jail_Rabbit_V03/reports/f001_jail_rabbit_v03_report.html" target="_blank" style="font-size:13px;color:var(--accent);">V03 原生報表 →</a>
+    &nbsp;&nbsp;
+    <a href="F001_Jail_Rabbit_V03/f001_baseline_vs_v03_compare.html" target="_blank" style="font-size:13px;color:var(--accent);">Baseline vs V03 比較 →</a>
+  </div>
+</section>
+
+<!-- ██ ANTI-CHERRY-PICK 切片 -->
+<section class="panel">
+  <h2>🕐 Anti-Cherry-Pick 時間切片總表</h2>
+  <div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr><th>ID</th><th>版本</th><th>Full CAGR</th><th>R2Y</th><th>Ex-2Y</th><th>R2Y vs Ex-2Y</th><th>Cherry-pick?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>F001 V03</code></td><td>事件驅動</td>
+        <td class="num good">67.39%</td><td class="num good">159.85%</td><td class="num good">58.51%</td>
+        <td>事件密度近期上升，非過擬合</td><td><span class="badge by">Low（事件）</span></td></tr>
+      <tr><td><code>F024 V04</code></td><td>防守主線</td>
+        <td class="num good">56.71%</td><td class="num">35.67%</td><td class="num good">68.73%</td>
+        <td class="good">Ex-2Y &gt;&gt; R2Y ✅</td><td><span class="badge bg">No</span></td></tr>
+      <tr><td><code>F014 cc_v02</code></td><td>進攻</td>
+        <td class="num good">51.52%</td><td class="num good">74.56%</td><td class="num good">48.10%</td>
+        <td class="warn">R2Y 強，但 Ex-2Y &gt; 38% 仍達標</td><td><span class="badge by">Low</span></td></tr>
+      <tr><td><code>F014 bm200</code></td><td>保守</td>
+        <td class="num good">46.35%</td><td class="num good">79.98%</td><td class="num good">40.66%</td>
+        <td class="warn">R2Y 極強，Ex-2Y 達標</td><td><span class="badge by">Low</span></td></tr>
+      <tr><td><code>F007 cc_v10</code></td><td>—</td>
+        <td class="num good">45.22%</td><td class="num">31.48%</td><td class="num good">49.29%</td>
+        <td class="good">Ex-2Y &gt;&gt; R2Y ✅</td><td><span class="badge bg">No</span></td></tr>
+      <tr style="background:#f0fdf4;"><td><code>F031 Ryan03 ⭐</code></td><td>—</td>
+        <td class="num good">40.47%</td><td class="num">34.70%</td><td class="num good">42.75%</td>
+        <td class="good">Ex-2Y &gt; R2Y ✅</td><td><span class="badge bg">No</span></td></tr>
+      <tr><td><code>F028 v03_extreme</code></td><td>防守核心</td>
+        <td class="num good">40.11%</td><td class="num warn">19.07%</td><td class="num good">46.61%</td>
+        <td class="good">Ex-2Y &gt;&gt; R2Y ✅</td><td><span class="badge bg">No</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ██ CARD GRID -->
+<section class="panel">
+  <h2>📁 策略快速索引</h2>
+  <div class="card-grid">
+
+    <!-- F001 -->
+    <div class="scard lock">
+      <div><div class="stitle">F001 Jail Rabbit V03 🔒</div>
+        <div class="sver">買庫藏股事件策略 · 次日進場 · BM200 · MaxVol 7%</div></div>
+      <hr class="div">
+      <div class="mrow">
+        <div class="met">CAGR <span class="good">67.39%</span></div>
+        <div class="met">MDD <span class="good">−26.66%</span></div>
+        <div class="met">Sharpe <span class="good">2.012</span></div>
+      </div>
+      <div class="mrow">
+        <div class="met">R2Y <span class="good">159.85%</span></div>
+        <div class="met">Ex-2Y <span class="good">58.51%</span></div>
+      </div>
+      <div class="slinks">
+        <a href="F001_Jail_Rabbit_V03/reports/f001_jail_rabbit_v03_report.html" target="_blank">V03 報表</a>
+        <a href="F001_Jail_Rabbit_V03/f001_baseline_vs_v03_compare.html" target="_blank">比較報告</a>
+      </div>
+    </div>
+
+    <!-- F024 V04 -->
+    <div class="scard lock">
+      <div><div class="stitle">F024 RnD Management V04 🔒</div>
+        <div class="sver">Old v02 + Stop Loss 6% · 防守主線</div></div>
+      <hr class="div">
+      <div class="mrow">
+        <div class="met">V04 CAGR <span class="good">56.71%</span></div>
+        <div class="met">MDD <span class="good">−26.15%</span></div>
+        <div class="met">Sharpe <span class="good">1.714</span></div>
+      </div>
+      <div class="mrow">
+        <div class="met">Old v02 <span class="good">71.48%</span></div>
+        <div class="met">MDD <span class="warn">−32.70%</span></div>
+      </div>
+      <div class="slinks">
+        <a href="F024_RnD_Management_v04/f024_v04_finlab_standard_report.html" target="_blank">V04 報表</a>
+        <a href="F024_RnD_Management_v04/f024_v04_compare_explained.html" target="_blank">比較報告</a>
+      </div>
+    </div>
+
+    <!-- F014 進攻 -->
+    <div class="scard">
+      <div><div class="stitle">F014 Twin Turbo cc_v02（進攻）</div>
+        <div class="sver">BM200 + Top15 · 進攻主力</div></div>
+      <hr class="div">
+      <div class="mrow">
+        <div class="met">CAGR <span class="good">51.52%</span></div>
+        <div class="met">MDD <span class="good">−28.43%</span></div>
+        <div class="met">Sharpe <span class="good">1.728</span></div>
+      </div>
+      <div class="mrow">
+        <div class="met">R2Y <span class="good">74.56%</span></div>
+        <div class="met">Ex-2Y <span class="good">48.10%</span></div>
+      </div>
+      <div class="slinks"><a href="F014_Revenue_Price_Twin_Turbo_cc_v02/" target="_blank">資料夾</a></div>
+    </div>
+
+
+
+    <!-- F014 保守 -->
+    <div class="scard">
+      <div><div class="stitle">F014 Twin Turbo bm200_pl15（保守）</div>
+        <div class="sver">BM200 + position_limit=0.15 · 保守核心</div></div>
+      <hr class="div">
+      <div class="mrow">
+        <div class="met">CAGR <span class="good">46.35%</span></div>
+        <div class="met">MDD <span class="good">−26.94%</span></div>
+        <div class="met">Sharpe <span>1.595</span></div>
+      </div>
+      <div class="mrow">
+        <div class="met">R2Y <span class="good">79.98%</span></div>
+        <div class="met">Ex-2Y <span class="good">40.66%</span></div>
+      </div>
+      <div class="slinks"><a href="F014_Revenue_Price_Twin_Turbo_bm200_pl15/" target="_blank">資料夾</a></div>
+    </div>
+
+    <!-- F007 -->
+    <div class="scard">
+      <div><div class="stitle">F007 Second Breakout cc_v10</div>
+        <div class="sver">二次突破 + YoY&gt;0 + Top10 + SL=0.20</div></div>
+      <hr class="div">
+      <div class="mrow">
+        <div class="met">CAGR <span class="good">45.22%</span></div>
+        <div class="met">MDD <span class="good">−29.67%</span></div>
+        <div class="met">Sharpe <span>1.418</span></div>
+      </div>
+      <div class="mrow">
+        <div class="met">R2Y <span class="warn">31.48%</span></div>
+        <div class="met">Ex-2Y <span class="good">49.29%</span></div>
+      </div>
+      <div class="slinks"><a href="F007_Second_Breakout_cc_v10/" target="_blank">資料夾</a></div>
+    </div>
+
+    <!-- F031 Ryan03 -->
+    <div class="scard hl">
+      <div><div class="stitle">F031 Ryan03 Breakthrough ⭐ 最新</div>
+        <div class="sver">180d突破+ROE加速+YoY高點+低PE前5</div></div>
+      <hr class="div">
+      <div class="mrow">
+        <div class="met">CAGR <span class="good">40.47%</span></div>
+        <div class="met">MDD <span class="good">−23.21%</span></div>
+        <div class="met">Sharpe <span>1.584</span></div>
+      </div>
+      <div class="mrow">
+        <div class="met">R2Y <span>34.70%</span></div>
+        <div class="met">Ex-2Y <span class="good">42.75%</span></div>
+      </div>
+      <div class="slinks">
+        <a href="F031_Ryan03_Breakthrough_v01/references/ryan03_baseline_full.html" target="_blank">Full 報表</a>
+        <a href="F031_Ryan03_Breakthrough_v01/f031_ryan03_compare_report.md" target="_blank">比較</a>
+      </div>
+    </div>
+
+    <!-- F028 -->
+    <div class="scard">
+      <div><div class="stitle">F028 Low Volatility PEG v03_extreme</div>
+        <div class="sver">10MA動能+量能突破+Top8+SL=0.12 · 防守核心</div></div>
+      <hr class="div">
+      <div class="mrow">
+        <div class="met">CAGR <span class="good">40.11%</span></div>
+        <div class="met">MDD <span class="good" style="color:#065f46">−18.45%</span></div>
+        <div class="met">Sharpe <span class="good" style="color:#065f46">2.024</span></div>
+      </div>
+      <div class="mrow">
+        <div class="met">R2Y <span class="warn">19.07%</span></div>
+        <div class="met">Ex-2Y <span class="good">46.61%</span></div>
+      </div>
+      <div class="slinks"><a href="F028_Low_Volatility_PEG_v03_extreme/" target="_blank">資料夾</a></div>
+    </div>
+
+  </div><!-- end card-grid -->
+</section>
+
+<!-- ██ PORTFOLIO SUGGESTION -->
+<section class="panel">
+  <h2>💼 實盤組合配置建議（上帝視角）</h2>
+  <div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr><th>策略</th><th>角色</th><th>適合市場</th><th>自動保護機制</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>F014 cc_v02</code></td><td>進攻主力（~30%）</td><td>牛市中後期，營收加速</td><td>BM200 大盤自動出場</td></tr>
+      <tr><td><code>F007 cc_v10</code></td><td>突破主力（~20%）</td><td>中小型股輪動活躍</td><td>SL=0.20 個股停損</td></tr>
+      <tr><td><code>F014 bm200_pl15</code></td><td>防守進攻（~25%）</td><td>任何大盤上升趨勢</td><td>BM200 自動出場 + pl=0.15</td></tr>
+      <tr><td><code>F028 v03_extreme</code></td><td>防守核心（~25%）</td><td>任何市況，熊市加倍</td><td>SL=0.12，MDD 設計最優</td></tr>
+      <tr style="background:#f5f5f5;"><td colspan="4" class="dim">補充（維持現狀，不優化）：F001 / F003 / F024 鎖定 · Ryan03 外部系統</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note blue">
+    <strong>不應真錢使用（研究用）：</strong>
+    F018（R2Y 負 / MDD 太深）· Ryan_01 / Ryan_02 / Ryan_04（結構性失敗）
+    · F004 / F010 / F026 / F030 / F032（永不再碰）
+  </div>
+</section>
+
+<!-- ██ RYAN KNOWLEDGE -->
+<section class="panel">
+  <h2>📚 Ryan 系列研究結論</h2>
+  <div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr><th>Ryan</th><th>Full CAGR</th><th>MDD</th><th>R2Y</th><th>Ex-2Y</th><th>判定</th><th>問題</th></tr>
+    </thead>
+    <tbody>
+      <tr style="background:#f0fdf4;">
+        <td><code>Ryan_03 → F031 ⭐</code></td>
+        <td class="good">40.47%</td><td class="good">−23.21%</td>
+        <td>34.70%</td><td class="good">42.75%</td>
+        <td><span class="badge bg">✅ favorite</span></td><td>—</td>
+      </tr>
+      <tr>
+        <td><code>Ryan_01</code></td>
+        <td class="bad">31.17%</td><td class="bad">−55.57%</td>
+        <td class="bad">128.45%</td><td class="bad">16.85%</td>
+        <td><span class="badge br">dead_end</span></td>
+        <td>R2Y=128% cherry-pick；Ex2Y=16.85%；40個變體全失敗</td>
+      </tr>
+      <tr>
+        <td><code>Ryan_02</code></td>
+        <td class="bad">30.90%</td><td class="bad">−52.68%</td>
+        <td>43.22%</td><td>29.22%</td>
+        <td><span class="badge br">dead_end</span></td>
+        <td>MDD 結構性 −52%~−55%，noROE 更差</td>
+      </tr>
+      <tr>
+        <td><code>Ryan_04</code></td>
+        <td class="bad">−3.57%</td><td class="bad">−79.60%</td>
+        <td>8.23%</td><td class="bad">−5.83%</td>
+        <td><span class="badge br">failed</span></td>
+        <td>hold_until_fixed 反模式，接近全損</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<div style="text-align:center;color:var(--muted);font-size:11.5px;margin-top:28px;">
+  Generated 2026-03-17 &nbsp;·&nbsp; Finlab / Ryan Strategy Packaging Editor
+  &nbsp;·&nbsp; 數字來源：原始 HTML + metrics.json + AI_HANDOFF/01_HUMAN_DASHBOARD_ZH.md
+</div>
+
+</div>
+</body>
+</html>
