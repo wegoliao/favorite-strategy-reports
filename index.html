@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,7 +7,7 @@
   <style>
     :root { --bg:#f6f1e8; --panel:#fffdf8; --ink:#182028; --muted:#596575; --line:#ddd5c8; --accent:#0f766e; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:"Segoe UI",sans-serif; background:linear-gradient(180deg,#efe3cf 0%, var(--bg) 260px); color:var(--ink); }
+    body { margin:0; font-family:"Segoe UI","Microsoft JhengHei",sans-serif; background:linear-gradient(180deg,#efe3cf 0%, var(--bg) 260px); color:var(--ink); }
     .wrap { max-width:1100px; margin:0 auto; padding:28px 22px 56px; }
     .hero,.panel { background:var(--panel); border:1px solid var(--line); border-radius:18px; box-shadow:0 10px 30px rgba(24,32,40,.06); }
     .hero { padding:24px; }
@@ -26,17 +26,26 @@
   <div class="wrap">
     <section class="hero">
       <h1>Favorite Strategy Reports</h1>
-      <p>This public site contains report HTML and summary pages only. Strategy code, research scripts, py backups, and internal references remain in the internal team repository.</p>
-      <p>Currently included: <code>2026-04-01 Finlab Wego</code>, <code>F001 Jail Rabbit</code>, and <code>F024 RnD Management v04</code>.</p>
+      <p>這個公開站放的是可閱讀的 HTML 報告，不放策略程式碼、不放研究腳本、不放內部備份。</p>
+      <p>如果你只想看這一輪完整收斂後的版本，請直接進 <code>2026-04-01 Finlab Wego</code>。</p>
+      <p>這一包的重點是：我把 FinLab 策略全掃一遍後，發現想法很多，但真正去重後可部署的股價 / 執行骨架其實只剩 3 到 4 個。</p>
+      <a class="btn" href="./2026-04-01-finlab-wego/">前往 0401 Finlab Wego</a>
+      <a class="btn" href="./2026-04-01-finlab-wego/97.STRATEGY_PIVOT_HUB_ZH_v3.html">直接看 97 策略總樞紐</a>
     </section>
     <section class="panel">
-      <h2>Reports</h2>
+      <h2>Public Packages</h2>
       <div class="grid">
         <div class="card">
           <h3>2026-04-01 Finlab Wego</h3>
-          <p>Public reading entry for the April 1 strategy package. Includes the ordered HTML index, the strategy pivot hub, and 195 interactive backtest reports. Strategy code remains team-only.</p>
+          <p>完整公開整理版。包含主說明頁、198 策略總樞紐，以及 195 份可公開互動的回測報告。</p>
+          <p>這包主要回答：全掃完以後，到底還剩哪些真骨架可用。</p>
           <a class="btn" href="./2026-04-01-finlab-wego/">Open package</a>
           <a class="btn" href="./2026-04-01-finlab-wego/97.STRATEGY_PIVOT_HUB_ZH_v3.html">Open pivot hub</a>
+        </div>
+        <div class="card">
+          <h3>2026-03-17 Final 1M Best Allocation</h3>
+          <p>較早一版的 favorites allocation package，保留作為前一階段的對照參考。</p>
+          <a class="btn" href="./2026-03-17-final-1m-best-allocation/">Open package</a>
         </div>
         <div class="card">
           <h3>F001 Jail Rabbit</h3>
@@ -57,9 +66,9 @@
     <section class="panel">
       <h2>Public / Internal Boundary</h2>
       <ul>
-        <li>This public site keeps HTML reports and reading entry points only.</li>
-        <li>Strategy code, optimization scripts, py backups, and internal references are not published here.</li>
-        <li>Push this folder to your own GitHub repo and enable GitHub Pages to share it publicly.</li>
+        <li>公開站只放 HTML 報告與閱讀入口。</li>
+        <li>Strategy code、optimization scripts、py 備份與內部路徑不公開。</li>
+        <li>需要 code 的部分，保留在 team private local。</li>
       </ul>
     </section>
   </div>

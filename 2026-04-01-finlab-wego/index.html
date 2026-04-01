@@ -3,61 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>0401 Finlab Wego Index</title>
+<title>0401 Finlab Wego</title>
 <style>
-:root{--bg:#0d1321;--panel:#15213a;--panel2:#1e2d4b;--line:#30486e;--text:#eef4ff;--muted:#9fb3d8;--gold:#efc55b;--cyan:#6fd5eb;--green:#73d6a1}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0a1120 0%,#10192d 100%);color:var(--text);font-family:'Segoe UI','Microsoft JhengHei',sans-serif;line-height:1.6}.wrap{max-width:1180px;margin:0 auto;padding:28px}.hero{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}h1{margin:0 0 10px;font-size:34px;color:var(--gold)}h2{margin:24px 0 10px;color:var(--cyan)}p{margin:0 0 10px}.small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.card:hover{border-color:var(--cyan);background:#1a2742}.order{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(239,197,91,.15);color:var(--gold);font-weight:700;font-size:12px}.title{margin-top:10px;font-size:18px;font-weight:700}.desc{margin-top:8px;color:var(--muted);font-size:14px}.meta{margin-top:10px;color:var(--green);font-size:13px}ul{margin:8px 0 0 20px;padding:0}li{margin:0 0 6px}
+:root{--bg:#0d1321;--panel:#15213a;--line:#30486e;--text:#eef4ff;--muted:#9fb3d8;--gold:#efc55b;--cyan:#6fd5eb;--green:#73d6a1}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0a1120 0%,#10192d 100%);color:var(--text);font-family:'Segoe UI','Microsoft JhengHei',sans-serif;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:28px}
+.hero,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.hero{padding:24px}
+h1,h2{margin:0 0 12px}
+h1{font-size:34px;color:var(--gold)}
+h2{margin-top:24px;color:var(--cyan)}
+p{margin:0 0 10px}
+.small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.card{display:block;text-decoration:none;color:inherit;padding:16px}
+.card:hover{border-color:var(--cyan);background:#1a2742}
+.order{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(239,197,91,.15);color:var(--gold);font-weight:700;font-size:12px}
+.title{margin-top:10px;font-size:18px;font-weight:700}
+.desc{margin-top:8px;color:var(--muted);font-size:14px}
+.meta{margin-top:10px;color:var(--green);font-size:13px}
+ul{margin:8px 0 0 20px;padding:0}
+li{margin:0 0 6px}
+a.inline{color:var(--cyan)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
     <h1>0401 Finlab Wego</h1>
-    <p>?????????????????????????????????????????????????</p>
-    <p><strong>???</strong><a href="./97.STRATEGY_PIVOT_HUB_ZH_v3.html" style="color:var(--cyan)">97.STRATEGY_PIVOT_HUB_ZH_v3.html</a>????????????????????????Code ???? Teams only?</p>
-    <p class="small">????? <strong>6</strong> ???? HTML??? <strong>195</strong> ??? backtest HTML?</p>
+    <p>這份頁面是 2026-04-01 的公開閱讀入口。我把 FinLab 候選池完整掃過一遍，最後把真正有用的結論收斂成可以直接閱讀的幾份頁面。</p>
+    <p><strong>核心頁面：</strong><a class="inline" href="./97.STRATEGY_PIVOT_HUB_ZH_v3.html">97.STRATEGY_PIVOT_HUB_ZH_v3.html</a>。這裡整理了 198 支策略、195 份可公開互動的回測報告，程式碼欄位只標示 <strong>Teams only</strong>，不在公開站提供。</p>
+    <p class="small">重點不是策略想法少，而是去重之後，真正獨立可部署的股價 / 執行骨架其實只剩 3 到 4 個。</p>
   </div>
 
-  <h2>????</h2>
+  <h2>這次整理後的核心結論</h2>
+  <ul>
+    <li>全掃範圍：198 支策略卡。</li>
+    <li>想法層：大約 50 個不同 idea / 敘事。</li>
+    <li>執行層：實際上只收斂成少數共用骨架。</li>
+    <li>可部署層：去重後真正獨立的核心，大致只剩 3 到 4 個。</li>
+    <li>公開站可看回測 HTML；程式碼保留在 team private local。</li>
+  </ul>
+
+  <h2>閱讀順序</h2>
   <div class="grid">
     <a class="card" href="./01.FINAL_STRATEGY_PLAYBOOK.html">
-  <div class="order">01</div>
-  <div class="title">FINAL STRATEGY PLAYBOOK — 6 支精選</div>
-  <div class="desc">?????????????</div>
-  
-</a><a class="card" href="./02.HONEST_3_STRATEGIES.html">
-  <div class="order">02</div>
-  <div class="title">誠實的答案：只有 3 個獨立策略</div>
-  <div class="desc">??????????????? 3 ????</div>
-  
-</a><a class="card" href="./06.UNIFIED_PLAYBOOK.html">
-  <div class="order">06</div>
-  <div class="title">UNIFIED PLAYBOOK — 最終版策略手冊</div>
-  <div class="desc">???????????????????</div>
-  
-</a><a class="card" href="./10_BACKBONE_FAMILY_REPORT.html">
-  <div class="order">10</div>
-  <div class="title">198 策略 × 14 骨幹家族 完整解析</div>
-  <div class="desc">???????????????????</div>
-  
-</a><a class="card" href="./53.F028_DECONSTRUCTION.html">
-  <div class="order">53</div>
-  <div class="title">F028 完整解構 — 每道規則為什麼存在</div>
-  <div class="desc">?? F028???????????????</div>
-  
-</a><a class="card" href="./97.STRATEGY_PIVOT_HUB_ZH_v3.html">
-  <div class="order">97</div>
-  <div class="title">策略總樞紐 v3 — 看得懂差異</div>
-  <div class="desc">198 ?????????????? 195 ????????Code ???? Teams only?</div>
-  <div class="meta">? <strong>195</strong> ??????? backtest HTML?Code ??????</div>
-</a>
+      <div class="order">01</div>
+      <div class="title">FINAL STRATEGY PLAYBOOK</div>
+      <div class="desc">先看最終部署口徑，理解目前主策略與最終保留名單。</div>
+    </a>
+    <a class="card" href="./02.HONEST_3_STRATEGIES.html">
+      <div class="order">02</div>
+      <div class="title">HONEST 3 STRATEGIES</div>
+      <div class="desc">把看似很多策略收斂成真正獨立的 3 個核心方向。</div>
+    </a>
+    <a class="card" href="./06.UNIFIED_PLAYBOOK.html">
+      <div class="order">06</div>
+      <div class="title">UNIFIED PLAYBOOK</div>
+      <div class="desc">把研究、部署、風險和說法整合成一套一致版本。</div>
+    </a>
+    <a class="card" href="./10_BACKBONE_FAMILY_REPORT.html">
+      <div class="order">10</div>
+      <div class="title">BACKBONE FAMILY REPORT</div>
+      <div class="desc">看 198 策略如何其實大量共用同一套骨架。</div>
+    </a>
+    <a class="card" href="./53.F028_DECONSTRUCTION.html">
+      <div class="order">53</div>
+      <div class="title">F028 DECONSTRUCTION</div>
+      <div class="desc">專拆 F028，說清楚它為什麼能當防守核心。</div>
+    </a>
+    <a class="card" href="./97.STRATEGY_PIVOT_HUB_ZH_v3.html">
+      <div class="order">97</div>
+      <div class="title">STRATEGY PIVOT HUB v3</div>
+      <div class="desc">198 策略總樞紐，內含 195 份可公開互動的 backtest HTML。</div>
+      <div class="meta">Code 欄位已改成 Teams only，不公開原始程式碼路徑。</div>
+    </a>
   </div>
 
-  <h2>??</h2>
+  <h2>怎麼看這包</h2>
   <ul>
-    <li><strong>97 ??</strong> ????????? 198 ???? 195 ????????</li>
-    <li><strong>Backtest report</strong> ???????????? GitHub Pages ?????????</li>
-    <li><strong>Code ?</strong> ???????????????????????? code ?? Teams ?????</li>
+    <li>如果你只想看結論，先看 01、02、06。</li>
+    <li>如果你想看全掃後到底剩下哪些可用骨架，直接看 97 和 10。</li>
+    <li>如果你想理解為什麼「想法很多，但最後可用股價骨架很少」，這包就是答案。</li>
   </ul>
 </div>
 </body>
