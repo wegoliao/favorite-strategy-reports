@@ -6,6 +6,10 @@ It contains HTML reports only and does not include any strategy code.
 ## Included
 
 - `index.html`
+- `2026-04-01-finlab-wego/`
+  - ordered public index
+  - `97.STRATEGY_PIVOT_HUB_ZH_v3.html`
+  - `97_reports/` with 195 interactive backtest HTML files
 - `f001/`
   - `index.html`
   - `f001_jail_rabbit_baseline_report.html`

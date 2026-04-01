@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F007 | Favorite Core 教學頁</title>
+<style>
+:root{--bg:#0a111a;--panel:#101a28;--line:#223347;--text:#e8eef7;--muted:#9fb0c5;--gold:#f3c969;--green:#34d399;--yellow:#fbbf24;--blue:#60a5fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:#0a111a;color:var(--text);line-height:1.7}
+a{color:var(--blue);text-decoration:none}.wrap{max-width:1020px;margin:0 auto;padding:0 24px}.nav{padding:14px 24px;border-bottom:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap}.hero{padding:40px 0 20px}h1{color:var(--gold);font-size:2rem;margin-bottom:8px}h2{color:var(--gold);margin:26px 0 12px;font-size:1.18rem}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;background:rgba(52,211,153,.14);color:var(--green)}table{width:100%;border-collapse:collapse}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--gold)}ul{padding-left:18px}li{margin:6px 0}.green{color:var(--green)}.yellow{color:var(--yellow)}
+</style>
+</head>
+<body>
+<div class="nav"><a href="../../index.html">首頁</a><a href="../../manual_order_ticket_100w.html">100 萬入口頁</a><a href="../../v7_strategy_factory_conclusion.html">工廠結論</a></div>
+<div class="wrap">
+  <section class="hero">
+    <span class="pill">LOCKED</span>
+    <h1>F007</h1>
+    <p>第二次突破 baseline 主攻版。這支的價值不是一直加料，而是證據已經證明它的乾淨骨架夠強。</p>
+  </section>
+
+  <div class="card">
+    <h2>核心指標</h2>
+    <p class="green">CAGR 47.83% | MDD -31.27% | Sharpe 1.666 | 平均持股約 8.3 檔</p>
+  </div>
+
+  <div class="card">
+    <h2>大白話</h2>
+    <p>F007 賺的是第二次突破真的站穩後，市場願意繼續追的那段。它的 edge 來自乾淨的突破骨架與營收確認，不是來自一堆額外的 enhancement factor。</p>
+  </div>
+
+  <div class="card">
+    <h2>不要再做的事</h2>
+    <ul>
+      <li>不要加 BM200 guard。</li>
+      <li>不要亂改成 monthly resample。</li>
+      <li>不要加一堆品質 / overlay / 複合 gate。</li>
+    </ul>
+  </div>
+
+  <h2>Code Map</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>區塊</th><th>行號</th><th>大白話</th><th>寫錯會怎樣</th></tr></thead>
+      <tbody>
+        <tr><td>data</td><td>38-43</td><td>價格、量、營收、YoY 全要讀</td><td>DNA 會從突破股變成其他東西</td></tr>
+        <tr><td>breakout skeleton</td><td>45-55</td><td>抓真正站穩的第二次突破</td><td>會變成追高或追弱</td></tr>
+        <tr><td>ranking</td><td>59-62</td><td>用營收動能排前 10 名</td><td>排名反向就買錯人</td></tr>
+        <tr><td>sim</td><td>66-77</td><td>週調整 + 20% stop</td><td>月調整或過緊 stop 都會毀掉 edge</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Overfitting 結論</h2>
+    <p>這支的 overfitting risk 是 <span class="green">LOW</span>。原因不是它永遠最好，而是你往鄰近控制點移動時，真正扣分的都是那些「看起來更聰明」的 enhancement。</p>
+  </div>
+
+  <div class="card">
+    <h2>部署結論</h2>
+    <p>F007 是核心主攻，很適合納入 100 萬測試，但不要單兵重壓，最好搭 F028 或 F014_BM200 一起用。</p>
+  </div>
+
+  <div class="card">
+    <h2>最終裁決句</h2>
+    <p>F007 的價值不是你還能把它改多花，而是你終於願意承認它應該保持 baseline。</p>
+  </div>
+</div>
+</body>
+</html>

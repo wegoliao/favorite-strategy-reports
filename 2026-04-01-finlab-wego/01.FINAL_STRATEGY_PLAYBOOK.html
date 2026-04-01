@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<title>FINAL STRATEGY PLAYBOOK — 6 支精選</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI','Microsoft JhengHei',sans-serif;background:#0d1117;color:#c9d1d9;line-height:1.7}
+.wrap{max-width:1200px;margin:0 auto;padding:24px}
+h1{color:#ffd700;text-align:center;font-size:2em;padding:18px 0;border-bottom:3px solid #ffd700;margin-bottom:6px}
+.sub{text-align:center;color:#8b949e;margin-bottom:24px;font-size:.95em}
+h2{color:#00d4ff;margin:32px 0 12px;border-left:4px solid #00d4ff;padding-left:12px;font-size:1.35em}
+h3{color:#ff9f43;margin:16px 0 8px;font-size:1.05em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);border-bottom:1px solid #30363d;padding:8px 20px;display:flex;gap:6px;overflow-x:auto;font-size:.8em}
+nav a{color:#8b949e;text-decoration:none;padding:4px 10px;border-radius:4px;white-space:nowrap}
+nav a:hover{color:#fff;background:#161b22}
+
+/* hero stats */
+.hero{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.hc{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;text-align:center}
+.hc .n{font-size:2em;font-weight:800;color:#ffd700}
+.hc .l{font-size:.78em;color:#8b949e;margin-top:2px}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.86em;margin:12px 0}
+th{background:#161b22;color:#ffd700;padding:8px 6px;border:1px solid #30363d;text-align:center;position:sticky;top:42px;z-index:1}
+td{padding:7px 6px;border:1px solid #30363d;text-align:center}
+tr:nth-child(even){background:#161b22}
+.g{color:#00ff88;font-weight:700}.w{color:#ffaa00;font-weight:700}.b{color:#ff6b6b;font-weight:700}.n2{color:#8b949e}
+
+/* strategy section */
+.strat{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:22px;margin:16px 0;position:relative;overflow:hidden}
+.strat::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;border-radius:10px 0 0 10px}
+.strat.s-core::before{background:#00ff88}
+.strat.s-def::before{background:#58a6ff}
+.strat.s-cag::before{background:#ffd700}
+.strat.s-snp::before{background:#ff9f43}
+.strat.s-ovl::before{background:#bc8cff}
+.strat-h{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.strat-id{font-size:1.3em;font-weight:700;color:#fff}
+.badge{font-size:.75em;padding:3px 10px;border-radius:12px;font-weight:600}
+.bv{background:#003d1a;color:#00ff88;border:1px solid #00ff88}
+.story{padding:8px 12px;background:#0d1117;border-left:3px solid #ffd700;border-radius:0 4px 4px 0;margin-bottom:10px;color:#e6edf3}
+
+/* metrics bar */
+.mb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.m{background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:4px 10px;text-align:center;min-width:70px}
+.m .l{color:#8b949e;font-size:.68em;display:block;text-transform:uppercase}.m .v{font-weight:700;font-size:1.05em}
+
+/* yearly heatmap */
+.yr{display:flex;gap:3px;flex-wrap:wrap;margin:8px 0}
+.yc{padding:3px 6px;border-radius:4px;font-size:.75em;font-weight:600;min-width:60px;text-align:center}
+
+/* gates */
+.gt{font-size:.84em;margin:8px 0;width:100%;border-collapse:collapse}
+.gt th{background:#0d1117;color:#8b949e;padding:4px 6px;text-align:left;border-bottom:1px solid #30363d;font-size:.76em;text-transform:uppercase}
+.gt td{padding:4px 6px;border-bottom:1px solid #21262d}
+.gn{color:#58a6ff;font-weight:600;white-space:nowrap}
+.gc{font-family:'Cascadia Code',monospace;font-size:.82em;color:#7ee787;background:#0d1117;padding:1px 4px;border-radius:3px}
+
+/* links */
+.links{margin:8px 0;font-size:.84em;padding:8px 12px;background:#0d1117;border:1px solid #30363d;border-radius:6px}
+.links a{color:#58a6ff;text-decoration:none;margin-right:14px}
+.links a:hover{text-decoration:underline}
+
+.risk{background:#1a0000;border:1px solid #3d0a0a;border-radius:6px;padding:6px 10px;margin:6px 0;color:#ff9f9f;font-size:.84em}
+.finding{background:#001a0a;border:1px solid #00ff88;border-radius:6px;padding:6px 10px;margin:6px 0;color:#a0ffcc;font-size:.84em}
+.sep{border:0;border-top:1px dashed #30363d;margin:30px 0}
+.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px;margin:12px 0}
+.footer{text-align:center;color:#484f58;margin-top:30px;padding:16px;border-top:1px solid #30363d;font-size:.82em}
+</style>
+</head>
+<body>
+<nav>
+<a href="#summary">總覽</a>
+<a href="#rev3">Rev_Accel 3代表</a>
+<a href="#tp_003">tp_003</a>
+<a href="#tc_002">tc_002</a>
+<a href="#sq_006">sq_006</a>
+<a href="#F028">F028</a>
+<a href="#F064">F064</a>
+<a href="#OV004">OV004</a>
+<a href="#compare">前輪對照</a>
+<a href="#portfolio">Portfolio</a>
+</nav>
+
+<div class="wrap">
+<h1>FINAL STRATEGY PLAYBOOK</h1>
+<p class="sub">558 支 → 73 支同骨幹 → 精簡 6 支 | 全部 VERIFIED | 逐年拆解 | 2026-04-01</p>
+
+<div class="hero">
+<div class="hc"><div class="n">3</div><div class="l">Rev_Accel 代表<br>(Sharpe王 / MDD王 / CAGR王)</div></div>
+<div class="hc"><div class="n">2</div><div class="l">跨骨幹獨立策略<br>(F028 防守 / F064 狙擊)</div></div>
+<div class="hc"><div class="n">1</div><div class="l">壓力切換 Overlay<br>(OV004 危機護甲)</div></div>
+</div>
+
+<!-- ═══ SUMMARY TABLE ═══ -->
+<h2 id="summary">精簡總覽</h2>
+<table>
+<tr><th>#</th><th>策略</th><th>骨幹</th><th>角色</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>2022 Stress</th><th>持股</th><th>選它的唯一理由</th></tr>
+<tr><td>1</td><td><b>tp_003</b></td><td>rev_accel</td><td>Sharpe 王</td><td class="g">2.403</td><td>65.0%</td><td>-19.7%</td><td>0.755</td><td>7.2</td><td>全池最高 Sharpe</td></tr>
+<tr><td>2</td><td><b>tc_002</b></td><td>rev_accel</td><td>MDD 王</td><td>2.217</td><td>41.3%</td><td class="g">-13.1%</td><td class="g">2.629</td><td class="w">2.7</td><td>最低 MDD + 最強 Stress</td></tr>
+<tr><td>3</td><td><b>sq_006</b></td><td>rev_accel</td><td>CAGR 王</td><td>2.236</td><td class="g">62.3%</td><td>-23.1%</td><td>0.796</td><td>7.2</td><td>rank-only 評分 = 不同選股角度</td></tr>
+<tr><td>4</td><td><b>F028 v04</b></td><td>tree_model</td><td>防守錨</td><td>1.687</td><td>33.4%</td><td>-16.0%</td><td>0.744</td><td>7.6</td><td>唯一獨立防守骨幹</td></tr>
+<tr><td>5</td><td><b>F064</b></td><td>multi_gate_6</td><td>精選狙擊</td><td>1.617</td><td>34.6%</td><td class="g">-15.1%</td><td class="g">2.337</td><td>4.3</td><td>獨立骨幹 + 壓力期極強</td></tr>
+<tr><td>—</td><td><b>OV004</b></td><td>overlay</td><td>壓力切換</td><td>1.888</td><td class="w">21.0%</td><td class="g">-7.8%</td><td class="g">3.751</td><td>4.5</td><td>油價危機時切換用</td></tr>
+</table>
+
+<!-- ═══ REV_ACCEL 3 PICKS ═══ -->
+<h2 id="rev3">Rev_Accel 73 支 → 3 支代表</h2>
+<div class="card">
+<p><b>問題：</b>73 支策略共用同一個信號（營收加速 + OPM品質 + BK120 + 量能），只是品質閘門、持股數、評分函數不同。持股重疊 60-80%。</p>
+<p><b>解法：</b>選 3 支覆蓋不同維度的「最佳代表」：</p>
+<table style="font-size:.88em">
+<tr><th>維度</th><th>代表</th><th>差異在哪</th><th>淘汰了誰</th></tr>
+<tr><td>Sharpe 最高</td><td class="g">tp_003</td><td>N=10, qp=40, tp=0.40</td><td>rg_005(Sh 2.411但幾乎相同)、hp_006、ro_009、ra_005</td></tr>
+<tr><td>MDD 最低 + Stress 最強</td><td class="g">tc_002</td><td>N=<b>3</b>, qp=30（極集中）</td><td>tc_001/003/005（同邏輯但稍差）</td></tr>
+<tr><td>CAGR 最高 + 不同評分</td><td class="g">sq_006</td><td>rank-only 評分（不用原始營收值）</td><td>rx_033（雙閘門但本質同）、mf_038、mx_001</td></tr>
+</table>
+<p style="color:#ffaa00;margin-top:8px"><b>特別說明 rg_005 為什麼淘汰：</b>rg_005（Sharpe 2.411）與 tp_003（Sharpe 2.403）差距只有 0.008，但 tp_003 的 take_profit=0.40 比 rg_005 的 0.50 更保守。兩支的閘門、資料、排名邏輯完全一樣，只差停利點。留一支就夠。</p>
+</div>
+
+<hr class="sep">
+
+<!-- ═══ STRATEGY 1: tp_003 ═══ -->
+<div class="strat s-core" id="tp_003">
+<div class="strat-h"><span class="strat-id">#1 tp_003 — Sharpe 王</span><span class="badge bv">VERIFIED</span></div>
+<div class="story">營收加速 + OPM 品質 + 價格突破 + 量能 → 選前 10 名（綜合分數）</div>
+<div class="mb">
+<div class="m"><span class="l">Sharpe</span><span class="v" style="color:#00ff88">2.403</span></div>
+<div class="m"><span class="l">CAGR</span><span class="v">65.0%</span></div>
+<div class="m"><span class="l">MDD</span><span class="v">-19.7%</span></div>
+<div class="m"><span class="l">Stress</span><span class="v">0.755</span></div>
+</div>
+<h3>逐年報酬</h3>
+<div class="yr">
+<span class="yc" style="background:#003d1a;color:#00ff88">2015 +53%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2016 +40%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2017 +98%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2018 +38%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2019 +72%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2020 +87%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2021 +61%</span>
+<span class="yc" style="background:#1a1a00;color:#ffaa00">2022 +15%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2023 +88%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2024 +129%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2025 +32%</span>
+</div>
+<div class="finding">11 年全部正報酬。最弱是 2022（+15%），但仍為正。2024 爆發（+129%）。</div>
+<table class="gt">
+<tr><th>#</th><th>閘門</th><th>Code</th><th>白話</th></tr>
+<tr><td>G1</td><td class="gn">營收加速</td><td class="gc">rev_yoy > shift(1) & >5</td><td>營收年增率比上月高且>5%</td></tr>
+<tr><td>G2</td><td class="gn">OPM品質</td><td class="gc">opm.rank(pct)>=0.60</td><td>營業利益成長率前40%</td></tr>
+<tr><td>G3</td><td class="gn">BK120</td><td class="gc">close>=close.rolling(120).max()</td><td>120日新高</td></tr>
+<tr><td>G4</td><td class="gn">量能</td><td class="gc">vol.avg(5)>500K</td><td>流動性</td></tr>
+<tr><td>排名</td><td class="gn">綜合 Top10</td><td class="gc">(rev_yoy*opm_rank).rank.is_largest(10)</td><td>營收x利潤品質分數</td></tr>
+</table>
+<div style="font-size:.82em;color:#8b949e">SL=8% | TP=40% | PL=15% | 月頻</div>
+<div class="links"><a href="file:///D:/AI_Finlab7/warehouse_batch_004/03_executable/tp_003_bk120_q40_h10_tp40/01_strategy/strategy.py">strategy.py</a> <a href="file:///D:/AI_Finlab7/04.QualifiedCandidates/qualified_set_batch_004/00.ToBeNamed/tp_003_bk120_q40_h10_tp40_M_temp/02_backtest/backtest_official.html">官方回測</a></div>
+</div>
+
+<!-- ═══ STRATEGY 2: tc_002 ═══ -->
+<div class="strat s-def" id="tc_002">
+<div class="strat-h"><span class="strat-id">#2 tc_002 — MDD 王 / 壓力王</span><span class="badge bv">VERIFIED</span></div>
+<div class="story">與 tp_003 相同閘門，但只選前 3 名。極致集中 = 壓力期最穩。2022 年居然 +48%。</div>
+<div class="mb">
+<div class="m"><span class="l">Sharpe</span><span class="v">2.217</span></div>
+<div class="m"><span class="l">CAGR</span><span class="v">41.3%</span></div>
+<div class="m"><span class="l">MDD</span><span class="v" style="color:#00ff88">-13.1%</span></div>
+<div class="m"><span class="l">Stress</span><span class="v" style="color:#00ff88">2.629</span></div>
+<div class="m"><span class="l">AvgH</span><span class="v" style="color:#ff6b6b">2.7</span></div>
+</div>
+<h3>逐年報酬</h3>
+<div class="yr">
+<span class="yc" style="background:#003d1a;color:#00ff88">2015 +34%</span>
+<span class="yc" style="background:#1a1a00;color:#ffaa00">2016 +13%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2017 +69%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2018 +26%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2019 +32%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2020 +57%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2021 +56%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2022 +48%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2023 +33%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2024 +61%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2025 +25%</span>
+</div>
+<div class="finding">2022 年 +48%！其他策略在 2022 只有 +15%。這就是 tc_002 被選為「壓力王」的原因。</div>
+<div style="font-size:.82em;color:#8b949e">差異：N=3（極集中）| qp=30（更嚴格） | 其餘同 tp_003</div>
+<div class="risk">AvgH=2.7 支，單股爆雷 = 30%+ 損失。不適合單獨全倉。</div>
+<div class="links"><a href="file:///D:/AI_Finlab7/warehouse_batch_004/03_executable/tc_002_bk120_q30_h10/01_strategy/strategy.py">strategy.py</a> <a href="file:///D:/AI_Finlab7/04.QualifiedCandidates/qualified_set_batch_004/00.ToBeNamed/tc_002_bk120_q30_h10_M_temp/02_backtest/backtest_official.html">官方回測</a></div>
+</div>
+
+<!-- ═══ STRATEGY 3: sq_006 ═══ -->
+<div class="strat s-cag" id="sq_006">
+<div class="strat-h"><span class="strat-id">#3 sq_006 — CAGR 王</span><span class="badge bv">VERIFIED</span></div>
+<div class="story">與 tp_003 相同閘門，但評分用 rank-only（營收排名 x OPM排名），不用原始營收值。結果 CAGR 最高。</div>
+<div class="mb">
+<div class="m"><span class="l">Sharpe</span><span class="v">2.236</span></div>
+<div class="m"><span class="l">CAGR</span><span class="v" style="color:#ffd700">62.3%</span></div>
+<div class="m"><span class="l">MDD</span><span class="v">-23.1%</span></div>
+<div class="m"><span class="l">Stress</span><span class="v">0.796</span></div>
+</div>
+<h3>逐年報酬</h3>
+<div class="yr">
+<span class="yc" style="background:#003d1a;color:#00ff88">2015 +51%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2016 +40%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2017 +94%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2018 +34%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2019 +76%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2020 +100%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2021 +57%</span>
+<span class="yc" style="background:#1a1a00;color:#ffaa00">2022 +16%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2023 +84%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2024 +99%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2025 +34%</span>
+</div>
+<div style="font-size:.82em;color:#8b949e">差異：評分 = rev_yoy.rank(pct) * opm_rank（rank-only，不被極端營收值主導）| tp=0.50 | 其餘同 tp_003</div>
+<div class="risk">MDD=-23.1% 是 rev_accel 3 代表中最差。rank-only 評分的理論基礎較弱。</div>
+<div class="links"><a href="file:///D:/AI_Finlab7/warehouse_batch_004/03_executable/sq_006_bk120_q40_h10_rankonly/01_strategy/strategy.py">strategy.py</a> <a href="file:///D:/AI_Finlab7/04.QualifiedCandidates/qualified_set_batch_004/00.ToBeNamed/sq_006_bk120_q40_h10_rankonly_M_temp/02_backtest/backtest_official.html">官方回測</a></div>
+</div>
+
+<hr class="sep">
+
+<!-- ═══ STRATEGY 4: F028 ═══ -->
+<div class="strat s-def" id="F028">
+<div class="strat-h"><span class="strat-id">#4 F028 v04 — 防守錨（唯一獨立防守骨幹）</span><span class="badge bv">VERIFIED</span></div>
+<div class="story">營收動能 + 低融資 + 低波動 + 短期動量 → PEG 最小 8 支 = 找便宜又穩定的成長股</div>
+<div class="mb">
+<div class="m"><span class="l">Sharpe</span><span class="v">1.687</span></div>
+<div class="m"><span class="l">CAGR</span><span class="v">33.4%</span></div>
+<div class="m"><span class="l">MDD</span><span class="v" style="color:#00ff88">-16.0%</span></div>
+<div class="m"><span class="l">Stress</span><span class="v">0.744</span></div>
+</div>
+<h3>逐年報酬</h3>
+<div class="yr">
+<span class="yc" style="background:#003d1a;color:#00ff88">2015 +19%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2016 +19%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2017 +34%</span>
+<span class="yc" style="background:#1a1a00;color:#ffaa00">2018 +2%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2019 +26%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2020 +51%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2021 +73%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2022 +13%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2023 +89%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2024 +50%</span>
+<span class="yc" style="background:#1a1a00;color:#ffaa00">2025 +4%</span>
+</div>
+<table class="gt">
+<tr><th>#</th><th>閘門</th><th>Code</th><th>白話</th></tr>
+<tr><td>G1</td><td class="gn">營收動能</td><td class="gc">rev_ma3/rev_ma12 > 1.1</td><td>近3月vs近12月</td></tr>
+<tr><td>G2</td><td class="gn">融資低</td><td class="gc">margin <= 34</td><td>散戶沒追買</td></tr>
+<tr><td>G3</td><td class="gn">低波動</td><td class="gc">ATR/price <= 0.032</td><td>穩定的好學生</td></tr>
+<tr><td>G4</td><td class="gn">短期動量</td><td class="gc">close>10MA & vol>20MA</td><td>趨勢確認</td></tr>
+<tr><td>排名</td><td class="gn">PEG最小8支</td><td class="gc">peg.is_smallest(8)</td><td>最被低估的</td></tr>
+</table>
+<div class="finding">v04 優化：移除「業外收入<5.2%」閘門（ablation 證明有害），Sharpe +12%。</div>
+<div style="font-size:.82em;color:#8b949e">SL=12% | PL=15% | 與 rev_accel 相關性 ~0.20 = 真正分散</div>
+<div class="links"><a href="file:///D:/AI_GO/Claude_max_0410/F028_v04_strategy.py">v04 strategy.py</a> <a href="file:///D:/AI_GO/Claude_max/06_strategies/F028/strategy.py">v03 原版</a> <a href="file:///D:/AI_GO/Claude_max_0410/F028_DECONSTRUCTION.html">F028 解構報告</a></div>
+</div>
+
+<!-- ═══ STRATEGY 5: F064 ═══ -->
+<div class="strat s-snp" id="F064">
+<div class="strat-h"><span class="strat-id">#5 F064 — 精選狙擊（6 閘門）</span><span class="badge bv">VERIFIED</span></div>
+<div class="story">營收創高 + 180日突破(sustain) + 量能 + 毛利率 + 營收驚喜 + 低融資 = 6道閘門極嚴選</div>
+<div class="mb">
+<div class="m"><span class="l">Sharpe</span><span class="v">1.617</span></div>
+<div class="m"><span class="l">CAGR</span><span class="v">34.6%</span></div>
+<div class="m"><span class="l">MDD</span><span class="v" style="color:#00ff88">-15.1%</span></div>
+<div class="m"><span class="l">Stress</span><span class="v" style="color:#00ff88">2.337</span></div>
+</div>
+<h3>逐年報酬</h3>
+<div class="yr">
+<span class="yc" style="background:#003d1a;color:#00ff88">2015 +20%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2016 +16%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2017 +31%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2018 +31%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2019 +11%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2020 +109%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2021 +30%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2022 +44%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2023 +40%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2024 +66%</span>
+<span class="yc" style="background:#1a1a00;color:#ffaa00">2025 +9%</span>
+</div>
+<div class="finding">2022 年 +44%！ Stress=2.337。6 閘門的嚴格篩選在危機中反而選到最強的少數股票。</div>
+
+<h3>F064 簡化版比較（移除毛利率閘門）</h3>
+<table style="font-size:.86em">
+<tr><th>版本</th><th>閘門</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>AvgH</th></tr>
+<tr><td><b>6-gate 原版</b></td><td>6</td><td>1.617</td><td>34.6%</td><td class="g">-15.1%</td><td class="g">2.337</td><td>4.3</td></tr>
+<tr><td><b>5-gate 簡化</b></td><td>5</td><td class="g">1.895</td><td class="g">46.9%</td><td>-17.6%</td><td>1.832</td><td>6.1</td></tr>
+</table>
+<p style="color:#ffaa00;font-size:.88em;margin:8px 0"><b>選擇建議：</b>追求穩定 → 用 6-gate（MDD -15.1%，Stress 2.337）。追求報酬 → 用 5-gate（Sharpe +17%，CAGR +12ppt）。</p>
+<div class="links"><a href="file:///D:/AI_GO/Claude_max/06_strategies/F064/strategy.py">strategy.py</a> <a href="file:///D:/AI_Finlab/96.eBook_v2/02_strategies/F064/index.html">官方回測</a></div>
+</div>
+
+<!-- ═══ STRATEGY 6: OV004 ═══ -->
+<div class="strat s-ovl" id="OV004">
+<div class="strat-h"><span class="strat-id">OV004 — 壓力切換（tp_003 + 毛利率）</span><span class="badge bv">VERIFIED</span></div>
+<div class="story">= tp_003 + 毛利率 Top 50%。危機時切換使用。MDD -7.8% 和 Stress 3.751 全池第一。</div>
+<div class="mb">
+<div class="m"><span class="l">Sharpe</span><span class="v">1.888</span></div>
+<div class="m"><span class="l">CAGR</span><span class="v" style="color:#ffaa00">21.0%</span></div>
+<div class="m"><span class="l">MDD</span><span class="v" style="color:#00ff88">-7.8%</span></div>
+<div class="m"><span class="l">Stress</span><span class="v" style="color:#ffd700">3.751</span></div>
+</div>
+<h3>逐年報酬</h3>
+<div class="yr">
+<span class="yc" style="background:#003d1a;color:#00ff88">2015 +26%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2016 +16%</span>
+<span class="yc" style="background:#1a1a00;color:#ffaa00">2017 +14%</span>
+<span class="yc" style="background:#1a1a00;color:#ffaa00">2018 +8%</span>
+<span class="yc" style="background:#1a1a00;color:#ffaa00">2019 +14%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2020 +44%</span>
+<span class="yc" style="background:#1a1a00;color:#ffaa00">2021 +10%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2022 +51%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2023 +38%</span>
+<span class="yc" style="background:#003d1a;color:#00ff88">2024 +25%</span>
+<span class="yc" style="background:#1a0000;color:#ff6b6b">2025 -3%</span>
+</div>
+<div class="finding">2022 年 +51%！但 2025 年是唯一負報酬年（-3%）。正常年份 CAGR 偏低。只適合壓力期切換。</div>
+<div class="links"><a href="file:///D:/AI_GO/Claude_max_0410/07_overlay_tests/overlays/OV004_tp003_gross_profit.py">OV004 code</a></div>
+</div>
+
+<hr class="sep">
+
+<!-- ═══ COMPARISON WITH PREVIOUS ═══ -->
+<h2 id="compare">與前輪 CLAUDE_FINAL_DECISION_MANUAL 對照</h2>
+<table style="font-size:.86em">
+<tr><th>前輪(3/31) Core 5</th><th>Sharpe</th><th>現在狀態</th><th>變動原因</th></tr>
+<tr><td>F007（Core Attack）</td><td>1.666</td><td class="b">淘汰</td><td>MDD=-31.3% 太高。tp_003（Sh 2.403）全面超越。週頻在壓力期交易成本過高。</td></tr>
+<tr><td>F028（Core Defense）</td><td>1.666</td><td class="g">保留 → 升級 v04</td><td>移除有害閘門後 Sharpe +12%。唯一防守骨幹不可替代。</td></tr>
+<tr><td>F064（Core Sniper）</td><td>2.106</td><td class="g">保留 + VERIFIED</td><td>Stress=2.337 確認。從 PENDING 升級為 VERIFIED。</td></tr>
+<tr><td>rg_005（Satellite）</td><td>2.411</td><td class="b">淘汰（被 tp_003 取代）</td><td>與 tp_003 幾乎完全相同（Sharpe 差 0.008），留一支就夠。</td></tr>
+<tr><td>rx_033（Satellite）</td><td>2.124</td><td class="b">淘汰</td><td>雙閘門 ROE+OPM，但本質仍是 rev_accel 變體。</td></tr>
+<tr><td colspan="4" style="background:#1a1a00;color:#ffd700;text-align:center"><b>新增</b></td></tr>
+<tr><td>tp_003（新）</td><td>2.403</td><td class="g">新增 Core</td><td>取代 rg_005，全池 Sharpe 最高。</td></tr>
+<tr><td>tc_002（新）</td><td>2.217</td><td class="g">新增 Crisis</td><td>MDD 最低 + Stress 最強。</td></tr>
+<tr><td>sq_006（新）</td><td>2.236</td><td class="g">新增 CAGR</td><td>rank-only 評分提供不同選股角度。</td></tr>
+<tr><td>OV004（新）</td><td>1.888</td><td class="g">新增 Overlay</td><td>壓力期切換。VERIFIED overlay。</td></tr>
+</table>
+
+<!-- ═══ PORTFOLIO ═══ -->
+<h2 id="portfolio">Portfolio 建議</h2>
+<table>
+<tr><th></th><th>保守型</th><th>平衡型</th><th>積極型</th></tr>
+<tr><td class="g"><b>tp_003</b></td><td>30%</td><td>35%</td><td>40%</td></tr>
+<tr><td><b>tc_002</b></td><td>25%</td><td>15%</td><td>10%</td></tr>
+<tr><td><b>F028 v04</b></td><td>25%</td><td>20%</td><td>15%</td></tr>
+<tr><td><b>F064</b></td><td>15%</td><td>15%</td><td>15%</td></tr>
+<tr><td><b>sq_006</b></td><td>5%</td><td>15%</td><td>20%</td></tr>
+<tr><td class="n2">OV004（壓力時切換）</td><td colspan="3" style="text-align:center;color:#8b949e">油價 >$120 時從 tp_003 切換</td></tr>
+<tr style="background:#1a1a00"><td><b>獨立倉位數</b></td><td colspan="3" style="text-align:center;color:#ffd700"><b>3 個</b>（rev_accel + tree_model + multi_gate_6）</td></tr>
+</table>
+
+<div class="card" style="border-color:#ffd700">
+<p style="color:#ffd700;font-weight:700;font-size:1.05em">注意：tp_003 + tc_002 + sq_006 是同骨幹，在 portfolio 中只算 ~1 個獨立倉位。真正的分散來自 F028（相關 0.20）和 F064（相關 0.35）。</p>
+</div>
+
+<div class="footer">
+FINAL STRATEGY PLAYBOOK | 558→73→6 支精選 | 全部 VERIFIED | 2026-04-01<br>
+每一個數字都從 sim() 跑出來 | 每一道閘門都從 source code 提取
+</div>
+
+</div>
+</body>
+</html>

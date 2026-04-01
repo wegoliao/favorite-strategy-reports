@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F064 | Favorite Core 教學頁</title>
+<style>
+:root{--bg:#0a111a;--panel:#101a28;--line:#223347;--text:#e8eef7;--muted:#9fb0c5;--gold:#f3c969;--green:#34d399;--yellow:#fbbf24;--red:#f87171;--blue:#60a5fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI","Microsoft JhengHei",sans-serif;background:#0a111a;color:var(--text);line-height:1.7}
+a{color:var(--blue);text-decoration:none}.wrap{max-width:1020px;margin:0 auto;padding:0 24px}.nav{padding:14px 24px;border-bottom:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap}.hero{padding:40px 0 20px}h1{color:var(--gold);font-size:2rem;margin-bottom:8px}h2{color:var(--gold);margin:26px 0 12px;font-size:1.18rem}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700}.pending{background:rgba(251,191,36,.14);color:var(--yellow)}table{width:100%;border-collapse:collapse}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--gold)}ul{padding-left:18px}li{margin:6px 0}.green{color:var(--green)}.yellow{color:var(--yellow)}.red{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="nav"><a href="../../index.html">首頁</a><a href="../../manual_order_ticket_100w.html">100 萬入口頁</a><a href="../../v7_strategy_factory_conclusion.html">工廠結論</a></div>
+<div class="wrap">
+  <section class="hero">
+    <span class="pill pending">PENDING_LOCK</span>
+    <h1>F064</h1>
+    <p>BK180 + M36 + GP50 的稀疏 sniper。官方表現很強，但 validator / dataset 還沒完全對齊。</p>
+  </section>
+
+  <div class="card">
+    <h2>核心指標</h2>
+    <p class="green">CAGR 45.58% | MDD -13.69% | Sharpe 2.106 | 平均持股 3.87 檔</p>
+  </div>
+
+  <div class="card">
+    <h2>大白話</h2>
+    <p>F064 像狙擊手。條件不乾淨時它寧可不開槍，一旦開槍通常打得很準。它賺的是長期強勢股的高品質延伸，不是天天找機會亂打。</p>
+  </div>
+
+  <div class="card">
+    <h2>你該知道的 blocker</h2>
+    <ul>
+      <li>official HTML 很強，這點沒問題。</li>
+      <li>validator rerun 指標卻嚴重失配，這不是小誤差。</li>
+      <li>所以 favorite 庫只能把它標成 `PENDING_LOCK`。</li>
+    </ul>
+  </div>
+
+  <h2>Code Map</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>區塊</th><th>行號</th><th>大白話</th><th>寫錯會怎樣</th></tr></thead>
+      <tbody>
+        <tr><td>lock 與 blocker</td><td>32-41</td><td>先擋住假鎖定</td><td>別人會誤把這版當 live baseline</td></tr>
+        <tr><td>data / GP</td><td>45-53</td><td>最大 blocker 就在 GP 欄位</td><td>欄位一錯，整支策略失真</td></tr>
+        <tr><td>BK180 + M36</td><td>54-60</td><td>找強勢且長趨勢未壞的股票</td><td>會把假強勢混進來</td></tr>
+        <tr><td>GP50 + top10</td><td>62-82</td><td>只留成長品質前段班</td><td>可能買到排名反向的股票</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Overfitting 結論</h2>
+  <div class="card">
+    <ul>
+      <li>Full / 近 2Y / 歷史 ex2Y 幾乎同級，沒有時間切片崩壞。</li>
+      <li>17 組鄰近參數 plateau 很寬，不像單點尖峰。</li>
+      <li>綜合風險仍列 `MEDIUM`，因為 validation chain 還沒關。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>部署結論</h2>
+    <p>角色是 sniper 核心，理論上很適合 100 萬配置。但在 validator 對齊前，只能研究，不能裝作已完全放行。</p>
+  </div>
+
+  <div class="card">
+    <h2>最終裁決句</h2>
+    <p>F064 很像核心中的王牌，但現在仍要先過「證據鏈完整」這關，否則一律不准自稱 LOCKED。</p>
+  </div>
+</div>
+</body>
+</html>

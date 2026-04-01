@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>198 策略 × 14 骨幹家族 完整解析</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+TC:wght@300;400;500;600;700;900&display=swap');
+
+:root {
+  --bg: #0a0e1a;
+  --card-bg: #111827;
+  --card-border: #1e293b;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --accent: #38bdf8;
+  --accent2: #818cf8;
+  --accent3: #a78bfa;
+  --green: #34d399;
+  --red: #f87171;
+  --orange: #fb923c;
+  --yellow: #fbbf24;
+  --header-bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+  --glass: rgba(255,255,255,0.03);
+  --radius: 16px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', 'Noto Sans TC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Header */
+.hero {
+  background: var(--header-bg);
+  padding: 60px 40px 40px;
+  text-align: center;
+  border-bottom: 1px solid var(--card-border);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(56,189,248,0.08) 0%, transparent 50%),
+              radial-gradient(circle at 70% 50%, rgba(129,140,248,0.06) 0%, transparent 50%);
+  animation: pulse 8s ease-in-out infinite alternate;
+}
+@keyframes pulse { 0%{opacity:.5} 100%{opacity:1} }
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  margin-bottom: 8px;
+}
+.hero .subtitle {
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  position: relative;
+}
+
+/* Nav */
+.nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px 40px;
+  background: rgba(17,24,39,0.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--card-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  justify-content: center;
+}
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--glass);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.nav-pill:hover {
+  background: rgba(56,189,248,0.12);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.pill-count {
+  background: rgba(56,189,248,0.15);
+  color: var(--accent);
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Cards */
+.content { padding: 30px 40px; max-width: 1400px; margin: 0 auto; }
+.family-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  margin-bottom: 32px;
+  overflow: hidden;
+  transition: border-color .3s;
+}
+.family-card:hover { border-color: rgba(56,189,248,0.3); }
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 28px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.card-rank {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--accent);
+  opacity: 0.5;
+  min-width: 48px;
+}
+.card-emoji { font-size: 1.8rem; margin-right: 4px; }
+.card-name { font-size: 1.4rem; font-weight: 800; }
+.card-en { color: var(--text-dim); font-size: 0.85rem; margin-left: 8px; font-weight: 400; }
+.card-count {
+  margin-left: auto;
+  background: rgba(56,189,248,0.1);
+  color: var(--accent);
+  padding: 4px 14px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.card-plain {
+  padding: 0 28px 16px;
+  color: var(--yellow);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.7;
+  border-left: 3px solid var(--yellow);
+  margin: 0 28px 16px;
+  padding: 8px 16px;
+  background: rgba(251,191,36,0.04);
+  border-radius: 0 8px 8px 0;
+}
+.section-label {
+  padding: 12px 28px 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.steps-box { padding: 0 28px 16px; }
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+.step-num {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Conditions grid */
+.conditions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  padding: 8px 28px 20px;
+}
+.cond-item {
+  background: var(--glass);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+.cond-icon { font-size: 1.4rem; margin-bottom: 4px; }
+.cond-label { font-size: 0.75rem; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+.cond-val { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+.gates-val { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 4px; }
+.gate-tag {
+  background: rgba(129,140,248,0.12);
+  color: var(--accent2);
+  padding: 2px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+/* Sub-theme table */
+.table-wrap { padding: 0 28px 20px; overflow-x: auto; }
+.sub-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.sub-table th {
+  background: rgba(56,189,248,0.08);
+  color: var(--accent);
+  padding: 10px 8px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 2px solid rgba(56,189,248,0.2);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: .3px;
+}
+.sub-table td {
+  padding: 8px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  vertical-align: top;
+}
+.sub-table tr:hover td { background: rgba(56,189,248,0.03); }
+.theme-badge {
+  background: linear-gradient(135deg, var(--accent2), var(--accent3));
+  color: #fff;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.theme-cnt { color: var(--text-dim); font-size: 0.72rem; margin-left: 4px; }
+.gate-cell { color: var(--green); font-weight: 500; max-width: 160px; }
+.twist-cell { color: var(--text-dim); max-width: 200px; font-size: 0.8rem; }
+.mono { font-family: 'Inter', monospace; font-size: 0.78rem; white-space: nowrap; }
+.num { text-align: right; font-weight: 600; font-family: 'Inter', monospace; }
+.neg { color: var(--red) !important; }
+.accent { color: var(--accent) !important; font-weight: 800 !important; }
+.cap-good { color: var(--green); font-weight: 600; }
+.cap-mid { color: var(--orange); font-weight: 600; }
+.cap-bad { color: var(--red); font-weight: 600; }
+
+/* Best strips */
+.best-strip {
+  margin: 0 28px 12px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, rgba(56,189,248,0.06), rgba(129,140,248,0.06));
+  border: 1px solid rgba(56,189,248,0.15);
+  border-radius: 12px;
+}
+.stress-strip {
+  background: linear-gradient(135deg, rgba(52,211,153,0.06), rgba(56,189,248,0.04));
+  border-color: rgba(52,211,153,0.15);
+  margin-bottom: 24px;
+}
+.best-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.stress-strip .best-label { color: var(--green); }
+.best-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+.best-item { text-align: center; }
+.best-key { font-size: 0.7rem; color: var(--text-dim); font-weight: 600; text-transform: uppercase; }
+.best-val { font-size: 1.05rem; font-weight: 700; }
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--card-border);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero { padding: 30px 16px; }
+  .hero h1 { font-size: 1.6rem; }
+  .nav-bar { padding: 12px 16px; }
+  .content { padding: 16px; }
+  .card-header { flex-wrap: wrap; padding: 16px; }
+  .card-count { margin-left: 0; margin-top: 8px; }
+  .conditions-grid { grid-template-columns: repeat(2, 1fr); padding: 8px 16px; }
+  .best-strip { margin: 0 16px 12px; }
+  .table-wrap { padding: 0 16px 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>198 策略 × 19 骨幹家族</h1>
+  <div class="subtitle">完整解析：大白話 → 核心流程 → 品質閘門 → 策略條件 → 最佳代表</div>
+</div>
+
+<div class="nav-bar">
+<a href="#fam-0" class="nav-pill">🚀 營收加速＋品質閘門<span class="pill-count">73</span></a>
+<a href="#fam-1" class="nav-pill">📡 新型態信號<span class="pill-count">21</span></a>
+<a href="#fam-2" class="nav-pill">🔬 深層財報指標<span class="pill-count">18</span></a>
+<a href="#fam-3" class="nav-pill">🧮 複合財報指標<span class="pill-count">12</span></a>
+<a href="#fam-4" class="nav-pill">⚙️ 第九輪探索<span class="pill-count">15</span></a>
+<a href="#fam-5" class="nav-pill">🔧 第十輪探索<span class="pill-count">25</span></a>
+<a href="#fam-6" class="nav-pill">🔩 第十一輪探索<span class="pill-count">4</span></a>
+<a href="#fam-7" class="nav-pill">🔄 第十二輪探索<span class="pill-count">12</span></a>
+<a href="#fam-8" class="nav-pill">🎯 六門狙擊手<span class="pill-count">2</span></a>
+<a href="#fam-9" class="nav-pill">🎯 五門狙擊手<span class="pill-count">2</span></a>
+<a href="#fam-10" class="nav-pill">🌳 決策樹模型<span class="pill-count">2</span></a>
+<a href="#fam-11" class="nav-pill">⚡ 雙渦輪<span class="pill-count">2</span></a>
+<a href="#fam-12" class="nav-pill">📢 事件驅動<span class="pill-count">1</span></a>
+<a href="#fam-13" class="nav-pill">📊 季報因子<span class="pill-count">1</span></a>
+<a href="#fam-14" class="nav-pill">🏰 九門堡壘<span class="pill-count">1</span></a>
+<a href="#fam-15" class="nav-pill">🚪 雙門衛<span class="pill-count">1</span></a>
+<a href="#fam-16" class="nav-pill">📐 效率指標<span class="pill-count">3</span></a>
+<a href="#fam-17" class="nav-pill">👑 VIP 信號<span class="pill-count">2</span></a>
+<a href="#fam-18" class="nav-pill">❓ dual_factor<span class="pill-count">1</span></a>
+
+</div>
+
+<div class="content">
+
+<div class="family-card" id="fam-0">
+  <div class="card-header">
+    <div class="card-rank">#1</div>
+    <div class="card-title">
+      <span class="card-emoji">🚀</span>
+      <span class="card-name">營收加速＋品質閘門</span>
+      <span class="card-en">Revenue Acceleration + Quality Gate</span>
+      <span class="card-count">73 支策略 · 15 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">找「營收年增率正在加速」的股票，再用一道財報品質關卡篩掉體質差的。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>每月營收公布後，計算每支股票的「營收年增率」</div>
+<div class="step"><span class="step-num">2</span>用突破回看窗口(BK)判斷營收是否創近期新高 → 產生買入信號</div>
+<div class="step"><span class="step-num">3</span>通過品質閘門(QP)：只留下財報指標排名前 30~50% 的公司</div>
+<div class="step"><span class="step-num">4</span>依信號強度排序，取 Top-N 支建倉，等權配置</div>
+<div class="step"><span class="step-num">5</span>設停損(SL)/ 停利(TP) 自動出場</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly / weekly＋週頻</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">3 / 5 / 8 / 10 / 12 / 15 / 20 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">20 / 40 / 60 / 120 / 180 / 252 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top 0 / 30 / 40 / 50%</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"><span class="gate-tag">收盤價</span><span class="gate-tag">成交股數</span><span class="gate-tag">去年同月增減(%)</span><span class="gate-tag">營業利益成長率</span></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">TP</span><span class="theme-cnt">×6</span></td>
+<td class="gate-cell">營業利益成長率</td>
+<td class="twist-cell">測試不同停利比例(20%~100%)，找最佳出場點</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">tp_003_bk120_q40_h10_tp40</td>
+<td class="num">2.449</td>
+<td class="num">62.2%</td>
+<td class="num neg">-19.8%</td>
+<td class="num">1.221</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">RG</span><span class="theme-cnt">×9</span></td>
+<td class="gate-cell">營業利益成長率</td>
+<td class="twist-cell">原版，不同BK/QP參數掃描</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">rg_005_bk120_q40_h10</td>
+<td class="num">2.411</td>
+<td class="num">65.2%</td>
+<td class="num neg">-19.7%</td>
+<td class="num">0.872</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">HP</span><span class="theme-cnt">×6</span></td>
+<td class="gate-cell">營業利益成長率</td>
+<td class="twist-cell">測試不同持股數量(3~20支)，找最佳集中度</td>
+<td class="mono">月 / 20支 / BK120</td>
+<td class="mono">hp_006_bk120_q40_h20</td>
+<td class="num">2.398</td>
+<td class="num">61.5%</td>
+<td class="num neg">-20.4%</td>
+<td class="num">0.715</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">SQ</span><span class="theme-cnt">×6</span></td>
+<td class="gate-cell">營業利益成長率</td>
+<td class="twist-cell">用非線性評分(power/sqrt/rankonly)替代線性排名</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">sq_006_bk120_q40_h10_rankonly</td>
+<td class="num">2.397</td>
+<td class="num">69.5%</td>
+<td class="num neg">-24.6%</td>
+<td class="num">0.961</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">RO</span><span class="theme-cnt">×5</span></td>
+<td class="gate-cell">營業利益率(水準)</td>
+<td class="twist-cell">改看營益率「水準」而非成長率，選已經賺錢的公司</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">ro_009_bk120_q40_h10</td>
+<td class="num">2.348</td>
+<td class="num">66.0%</td>
+<td class="num neg">-19.2%</td>
+<td class="num">0.335</td>
+<td><span class="cap-bad">受限</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">TC</span><span class="theme-cnt">×5</span></td>
+<td class="gate-cell">營業利益成長率</td>
+<td class="twist-cell">極端集中持股 Top-3，重押最強信號</td>
+<td class="mono">月 / 3支 / BK120</td>
+<td class="mono">tc_002_bk120_q30_h10</td>
+<td class="num">2.326</td>
+<td class="num">41.8%</td>
+<td class="num neg">-12.6%</td>
+<td class="num">2.642</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">RA</span><span class="theme-cnt">×5</span></td>
+<td class="gate-cell">ROE稅後</td>
+<td class="twist-cell">用 ROE 當品質閘門，選資本效率高的公司</td>
+<td class="mono">月 / 10支 / BK180</td>
+<td class="mono">ra_005_bk180_q40_h10</td>
+<td class="num">2.281</td>
+<td class="num">62.4%</td>
+<td class="num neg">-19.8%</td>
+<td class="num">1.028</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">RX</span><span class="theme-cnt">×9</span></td>
+<td class="gate-cell">ROE+營業利益率(雙閘門)</td>
+<td class="twist-cell">同時要求 ROE 和營益率都過關，五道關卡最嚴格</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">rx_033_bk120_q50_h10</td>
+<td class="num">2.124</td>
+<td class="num">54.7%</td>
+<td class="num neg">-15.9%</td>
+<td class="num">0.513</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">MX</span><span class="theme-cnt">×5</span></td>
+<td class="gate-cell">營業利益成長率</td>
+<td class="twist-cell">月營收信號 + 週頻換股執行，反應更快</td>
+<td class="mono">週 / 10支 / BK180</td>
+<td class="mono">mx_001_bk180_q30_h10</td>
+<td class="num">2.007</td>
+<td class="num">50.2%</td>
+<td class="num neg">-20.7%</td>
+<td class="num">-0.093</td>
+<td><span class="cap-bad">受限</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">RMP</span><span class="theme-cnt">×5</span></td>
+<td class="gate-cell">融資使用率</td>
+<td class="twist-cell">用融資使用率當閘門，避開散戶過度槓桿的股票</td>
+<td class="mono">月 / 10支 / BK252</td>
+<td class="mono">rmp_001_bk252_q40_h10</td>
+<td class="num">1.927</td>
+<td class="num">48.8%</td>
+<td class="num neg">-20.3%</td>
+<td class="num">0.619</td>
+<td><span class="cap-bad">受限</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">RM</span><span class="theme-cnt">×2</span></td>
+<td class="gate-cell">融資使用率</td>
+<td class="twist-cell">融資使用率控制，不同BK參數</td>
+<td class="mono">月 / 10支 / BK180</td>
+<td class="mono">rm_025_bk180_q40_h10</td>
+<td class="num">1.794</td>
+<td class="num">45.6%</td>
+<td class="num neg">-20.2%</td>
+<td class="num">0.454</td>
+<td><span class="cap-bad">受限</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">MF</span><span class="theme-cnt">×1</span></td>
+<td class="gate-cell">ROE稅後</td>
+<td class="twist-cell">月營收信號 + 週頻執行 + ROE閘門</td>
+<td class="mono">週 / 10支 / BK120</td>
+<td class="mono">mf_038_bk120_q50_h10_W</td>
+<td class="num">1.574</td>
+<td class="num">42.3%</td>
+<td class="num neg">-21.6%</td>
+<td class="num">-0.021</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">RB</span><span class="theme-cnt">×4</span></td>
+<td class="gate-cell">淨值除資產(資產輕量)</td>
+<td class="twist-cell">選「輕資產」公司，淨值/資產比高</td>
+<td class="mono">月 / 10支 / BK180</td>
+<td class="mono">rb_018_bk180_q50_h10</td>
+<td class="num">1.529</td>
+<td class="num">34.9%</td>
+<td class="num neg">-19.9%</td>
+<td class="num">-0.255</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">MDE</span><span class="theme-cnt">×1</span></td>
+<td class="gate-cell">ROE+營業利益率(雙閘門)</td>
+<td class="twist-cell">多頻率+雙品質延伸，最複雜版本</td>
+<td class="mono">週 / 10支 / BK180</td>
+<td class="mono">mde_006_bk180_q50_h10</td>
+<td class="num">1.412</td>
+<td class="num">34.9%</td>
+<td class="num neg">-29.0%</td>
+<td class="num">-0.449</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">BW</span><span class="theme-cnt">×4</span></td>
+<td class="gate-cell">營業利益成長率</td>
+<td class="twist-cell">雙週再平衡，介於月頻和週頻之間</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">bw_002_bk120_q40_h10</td>
+<td class="num">1.367</td>
+<td class="num">38.5%</td>
+<td class="num neg">-28.4%</td>
+<td class="num">-0.091</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">tp_003_bk120_q40_h10_tp40</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">2.449</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">62.2%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-19.8%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">3.136</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">1.221</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">2.958</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">2.326</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">tc_002_bk120_q30_h10</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">2.642</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">2.326</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-12.6%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-1">
+  <div class="card-header">
+    <div class="card-rank">#2</div>
+    <div class="card-title">
+      <span class="card-emoji">📡</span>
+      <span class="card-name">新型態信號</span>
+      <span class="card-en">New Signal Architecture</span>
+      <span class="card-count">21 支策略 · 5 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">在營收加速的基礎上，額外加入「大盤體制」「景氣循環」「EPS驚喜」「毛利擴張」「月月加速」等新維度信號。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>基底同 rev_accel：營收年增率突破回看窗口</div>
+<div class="step"><span class="step-num">2</span>疊加第二層信號（各子主題不同）</div>
+<div class="step"><span class="step-num">3</span>同樣通過品質閘門篩選</div>
+<div class="step"><span class="step-num">4</span>排序取 Top-N 建倉</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">10 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">60 / 120 / 180 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top 0 / 40%</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"><span class="gate-tag">收盤價</span><span class="gate-tag">成交股數</span><span class="gate-tag">去年同月增減(%)</span><span class="gate-tag">營業利益成長率</span><span class="gate-tag">收盤指數</span></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">MR</span><span class="theme-cnt">×6</span></td>
+<td class="gate-cell">營業利益成長率 + 大盤指數</td>
+<td class="twist-cell">加入加權指數均線守衛，大盤弱勢時不進場</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">mr_006_bk120_rma120</td>
+<td class="num">2.204</td>
+<td class="num">51.6%</td>
+<td class="num neg">-19.7%</td>
+<td class="num">0.000</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">BC</span><span class="theme-cnt">×2</span></td>
+<td class="gate-cell">營業利益成長率 + 景氣對策信號</td>
+<td class="twist-cell">只在景氣燈號≥18/20分時進場</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">bc_001_bk120_bci18</td>
+<td class="num">2.145</td>
+<td class="num">50.3%</td>
+<td class="num neg">-19.7%</td>
+<td class="num">0.441</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">EP</span><span class="theme-cnt">×2</span></td>
+<td class="gate-cell">每股盈餘(EPS)</td>
+<td class="twist-cell">EPS 季報出來後有驚喜(超預期)才買</td>
+<td class="mono">月 / 10支 / BK180</td>
+<td class="mono">ep_006_bk180_eps20</td>
+<td class="num">1.774</td>
+<td class="num">42.4%</td>
+<td class="num neg">-26.5%</td>
+<td class="num">-0.045</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">MM5</span><span class="theme-cnt">×6</span></td>
+<td class="gate-cell">月營收月增率</td>
+<td class="twist-cell">不只看年增，還要「月月都在加速」</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">mm5_005_bk120_mom5</td>
+<td class="num">1.660</td>
+<td class="num">39.4%</td>
+<td class="num neg">-24.0%</td>
+<td class="num">0.259</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">GM</span><span class="theme-cnt">×5</span></td>
+<td class="gate-cell">營業毛利</td>
+<td class="twist-cell">毛利率正在擴張的公司</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">gm_004_bk120_gp10</td>
+<td class="num">1.574</td>
+<td class="num">30.2%</td>
+<td class="num neg">-17.9%</td>
+<td class="num">0.000</td>
+<td><span class="cap-bad">受限</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">mr_006_bk120_rma120</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">2.204</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">51.6%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-19.7%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">2.624</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">2.918</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">2.019</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">bc_001_bk120_bci18</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.441</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">2.145</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-19.7%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-2">
+  <div class="card-header">
+    <div class="card-rank">#3</div>
+    <div class="card-title">
+      <span class="card-emoji">🔬</span>
+      <span class="card-name">深層財報指標</span>
+      <span class="card-en">Deep Fundamental Metrics</span>
+      <span class="card-count">18 支策略 · 6 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">不只看營收和營益率，深入挖掘「現金流」「週轉率」「負債比」「速動比率」「淨利成長」等第二層財報數據。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>基底信號：營收年增率突破</div>
+<div class="step"><span class="step-num">2</span>品質閘門改用深層財報指標（非營益率/ROE）</div>
+<div class="step"><span class="step-num">3</span>排序取 Top-N 建倉</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">10 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">60 / 120 / 180 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top 0%</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"><span class="gate-tag">收盤價</span><span class="gate-tag">成交股數</span><span class="gate-tag">去年同月增減(%)</span><span class="gate-tag">稅前淨利成長率</span></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">LQ</span><span class="theme-cnt">×5</span></td>
+<td class="gate-cell">稅前淨利成長率/速動比率</td>
+<td class="twist-cell">流動性高且獲利成長</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">lq_005_bk120_qr150</td>
+<td class="num">1.881</td>
+<td class="num">42.6%</td>
+<td class="num neg">-26.6%</td>
+<td class="num">-0.300</td>
+<td><span class="cap-bad">受限</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">NI</span><span class="theme-cnt">×6</span></td>
+<td class="gate-cell">稅後淨利成長率</td>
+<td class="twist-cell">稅後淨利直接成長</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">ni_006_bk120_ni30</td>
+<td class="num">1.766</td>
+<td class="num">33.9%</td>
+<td class="num neg">-14.9%</td>
+<td class="num">0.000</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">AT</span><span class="theme-cnt">×1</span></td>
+<td class="gate-cell">總資產週轉次數</td>
+<td class="twist-cell">資產週轉率改善 = 用同樣資產賺更多錢</td>
+<td class="mono">月 / 10支 / BK60</td>
+<td class="mono">at_003_bk60_ato40</td>
+<td class="num">1.754</td>
+<td class="num">43.2%</td>
+<td class="num neg">-25.2%</td>
+<td class="num">1.279</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">DR</span><span class="theme-cnt">×1</span></td>
+<td class="gate-cell">負債比率</td>
+<td class="twist-cell">負債比率正在下降的公司</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">dr_006_bk120_dr40</td>
+<td class="num">1.514</td>
+<td class="num">33.8%</td>
+<td class="num neg">-23.5%</td>
+<td class="num">-0.025</td>
+<td><span class="cap-bad">受限</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">CF</span><span class="theme-cnt">×3</span></td>
+<td class="gate-cell">營運現金流</td>
+<td class="twist-cell">選現金流持續成長的公司</td>
+<td class="mono">月 / 10支 / BK60</td>
+<td class="mono">cf_003_bk60_ocf15</td>
+<td class="num">1.401</td>
+<td class="num">21.5%</td>
+<td class="num neg">-14.4%</td>
+<td class="num">0.000</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">FC</span><span class="theme-cnt">×2</span></td>
+<td class="gate-cell">自由現金流/應收帳款週轉率</td>
+<td class="twist-cell">現金品質好、收款快</td>
+<td class="mono">月 / 10支 / BK180</td>
+<td class="mono">fc_002_bk180_fcf20</td>
+<td class="num">1.362</td>
+<td class="num">21.3%</td>
+<td class="num neg">-16.1%</td>
+<td class="num">0.000</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">lq_005_bk120_qr150</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.881</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">42.6%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-26.6%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">1.597</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">-0.300</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">2.611</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">1.416</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">at_003_bk60_ato40</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">1.279</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.754</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-25.2%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-3">
+  <div class="card-header">
+    <div class="card-rank">#4</div>
+    <div class="card-title">
+      <span class="card-emoji">🧮</span>
+      <span class="card-name">複合財報指標</span>
+      <span class="card-en">Composite Fundamental Metrics</span>
+      <span class="card-count">12 支策略 · 3 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">把多個財報維度組合起來——EBITDA利潤率、低槓桿、毛利成長率——建構更全面的品質篩選。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>基底信號：營收年增率突破</div>
+<div class="step"><span class="step-num">2</span>品質閘門採用「複合型」指標</div>
+<div class="step"><span class="step-num">3</span>排序取 Top-N 建倉</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">10 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">60 / 120 / 180 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top 0%</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"><span class="gate-tag">收盤價</span><span class="gate-tag">成交股數</span><span class="gate-tag">去年同月增減(%)</span><span class="gate-tag">稅前息前折舊前淨利率</span></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">EB</span><span class="theme-cnt">×2</span></td>
+<td class="gate-cell">稅前息前折舊前淨利率(EBITDA Margin)</td>
+<td class="twist-cell">EBITDA利潤率高 = 核心賺錢能力強</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">eb_003_bk120_eb50</td>
+<td class="num">1.851</td>
+<td class="num">45.8%</td>
+<td class="num neg">-20.9%</td>
+<td class="num">0.264</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">MG</span><span class="theme-cnt">×6</span></td>
+<td class="gate-cell">營業毛利成長率</td>
+<td class="twist-cell">毛利成長率持續擴張</td>
+<td class="mono">月 / 10支 / BK180</td>
+<td class="mono">mg_005_bk180_mg15</td>
+<td class="num">1.726</td>
+<td class="num">28.2%</td>
+<td class="num neg">-12.6%</td>
+<td class="num">0.000</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">LV</span><span class="theme-cnt">×4</span></td>
+<td class="gate-cell">總負債除總淨值</td>
+<td class="twist-cell">低槓桿公司，財務穩健</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">lv_005_bk120_lv80</td>
+<td class="num">1.646</td>
+<td class="num">38.5%</td>
+<td class="num neg">-19.3%</td>
+<td class="num">-0.036</td>
+<td><span class="cap-bad">受限</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">eb_003_bk120_eb50</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.851</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">45.8%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-20.9%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">2.192</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.264</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">3.389</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">1.468</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">eb_003_bk120_eb50</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.264</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.851</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-20.9%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-4">
+  <div class="card-header">
+    <div class="card-rank">#5</div>
+    <div class="card-title">
+      <span class="card-emoji">⚙️</span>
+      <span class="card-name">第九輪探索</span>
+      <span class="card-en">Round 9 Exploration</span>
+      <span class="card-count">15 支策略 · 4 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">第九輪實驗：用「營業利益絕對值」「稅前淨利率」「管理費用率」「營收成長率」等不常見指標當品質閘門。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>基底信號：營收年增率突破</div>
+<div class="step"><span class="step-num">2</span>品質閘門採用較冷門的財報指標</div>
+<div class="step"><span class="step-num">3</span>排序取 Top-N 建倉</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">10 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">60 / 120 / 180 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top 0%</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"><span class="gate-tag">收盤價</span><span class="gate-tag">成交股數</span><span class="gate-tag">去年同月增減(%)</span><span class="gate-tag">營業利益</span></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">OI</span><span class="theme-cnt">×6</span></td>
+<td class="gate-cell">營業利益(絕對值)</td>
+<td class="twist-cell">要求營業利益金額達標，排除微利公司</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">oi_003_bk120_oi15</td>
+<td class="num">1.770</td>
+<td class="num">34.1%</td>
+<td class="num neg">-14.1%</td>
+<td class="num">0.000</td>
+<td><span class="cap-bad">受限</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">NP</span><span class="theme-cnt">×2</span></td>
+<td class="gate-cell">稅前淨利率</td>
+<td class="twist-cell">稅前淨利率高 = 本業+業外都賺</td>
+<td class="mono">月 / 10支 / BK180</td>
+<td class="mono">np_005_bk180_np50</td>
+<td class="num">1.578</td>
+<td class="num">25.9%</td>
+<td class="num neg">-14.3%</td>
+<td class="num">0.000</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">AE</span><span class="theme-cnt">×4</span></td>
+<td class="gate-cell">管理費用率</td>
+<td class="twist-cell">管理費用率低且下降 = 公司越來越精實</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">ae_004_bk120_ae50</td>
+<td class="num">1.526</td>
+<td class="num">25.4%</td>
+<td class="num neg">-14.4%</td>
+<td class="num">0.000</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">RG2</span><span class="theme-cnt">×3</span></td>
+<td class="gate-cell">營收成長率(季報)</td>
+<td class="twist-cell">用季報營收成長率交叉驗證月營收信號</td>
+<td class="mono">月 / 10支 / BK180</td>
+<td class="mono">rg2_005_bk180_rg15</td>
+<td class="num">1.461</td>
+<td class="num">24.9%</td>
+<td class="num neg">-17.5%</td>
+<td class="num">0.000</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">oi_003_bk120_oi15</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.770</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">34.1%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-14.1%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">2.427</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">0.000</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">oi_003_bk120_oi15</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.000</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.770</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-14.1%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-5">
+  <div class="card-header">
+    <div class="card-rank">#6</div>
+    <div class="card-title">
+      <span class="card-emoji">🔧</span>
+      <span class="card-name">第十輪探索</span>
+      <span class="card-en">Round 10 Exploration</span>
+      <span class="card-count">25 支策略 · 5 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">第十輪實驗：「經常稅後淨利」「EPS+毛利雙成長」「歸屬母公司淨利」「大盤過濾」等更進階的組合。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>基底信號：營收年增率突破</div>
+<div class="step"><span class="step-num">2</span>品質閘門採用進階組合指標</div>
+<div class="step"><span class="step-num">3</span>部分子主題有雙重閘門(5-gate)</div>
+<div class="step"><span class="step-num">4</span>排序取 Top-N 建倉</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">10 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">60 / 120 / 180 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top 0%</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"><span class="gate-tag">收盤價</span><span class="gate-tag">成交股數</span><span class="gate-tag">去年同月增減(%)</span><span class="gate-tag">歸屬母公司淨利</span></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">NI2</span><span class="theme-cnt">×6</span></td>
+<td class="gate-cell">歸屬母公司淨利</td>
+<td class="twist-cell">看歸屬母公司的淨利，排除少數股權稀釋</td>
+<td class="mono">月 / 10支 / BK180</td>
+<td class="mono">ni2_006_bk180_ni225</td>
+<td class="num">1.737</td>
+<td class="num">28.8%</td>
+<td class="num neg">-15.0%</td>
+<td class="num">0.000</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">CE</span><span class="theme-cnt">×6</span></td>
+<td class="gate-cell">經常稅後淨利</td>
+<td class="twist-cell">只看「經常性」獲利，排除一次性業外收入</td>
+<td class="mono">月 / 10支 / BK180</td>
+<td class="mono">ce_006_bk180_ce25</td>
+<td class="num">1.664</td>
+<td class="num">27.8%</td>
+<td class="num neg">-13.4%</td>
+<td class="num">0.000</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">TX</span><span class="theme-cnt">×4</span></td>
+<td class="gate-cell">大盤指數過濾</td>
+<td class="twist-cell">加入台股指數體制判斷</td>
+<td class="mono">月 / 10支 / BK60</td>
+<td class="mono">tx_002_bk60_tx20</td>
+<td class="num">1.596</td>
+<td class="num">24.8%</td>
+<td class="num neg">-19.2%</td>
+<td class="num">0.000</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">EM</span><span class="theme-cnt">×6</span></td>
+<td class="gate-cell">每股盈餘 + 營業毛利成長率</td>
+<td class="twist-cell">EPS和毛利同時成長，雙引擎驗證</td>
+<td class="mono">月 / 10支 / BK180</td>
+<td class="mono">em_006_bk180_em15</td>
+<td class="num">1.531</td>
+<td class="num">32.0%</td>
+<td class="num neg">-17.4%</td>
+<td class="num">0.000</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">RA2</span><span class="theme-cnt">×3</span></td>
+<td class="gate-cell">ROA稅後</td>
+<td class="twist-cell">用 ROA 當閘門</td>
+<td class="mono">月 / 10支 / BK180</td>
+<td class="mono">ra2_006_bk180_ra25</td>
+<td class="num">1.352</td>
+<td class="num">32.9%</td>
+<td class="num neg">-19.4%</td>
+<td class="num">0.382</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">ni2_006_bk180_ni225</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.737</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">28.8%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-15.0%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">1.919</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">0.000</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">ra2_006_bk180_ra25</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.382</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.352</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-19.4%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-6">
+  <div class="card-header">
+    <div class="card-rank">#7</div>
+    <div class="card-title">
+      <span class="card-emoji">🔩</span>
+      <span class="card-name">第十一輪探索</span>
+      <span class="card-en">Round 11 Exploration</span>
+      <span class="card-count">4 支策略 · 1 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">第十一輪：測試「月增率(MoM)」搭配 EBITDA 雙閘門，換一種營收動能定義。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>信號改用「月增率」(上月比較增減)取代年增率</div>
+<div class="step"><span class="step-num">2</span>EBITDA利潤率當品質閘門</div>
+<div class="step"><span class="step-num">3</span>排序取 Top-N 建倉</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">10 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">120 / 180 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top 0%</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"><span class="gate-tag">收盤價</span><span class="gate-tag">成交股數</span><span class="gate-tag">上月比較增減(%)</span><span class="gate-tag">稅前息前折舊前淨利率</span></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">EM2</span><span class="theme-cnt">×4</span></td>
+<td class="gate-cell">稅前息前折舊前淨利率(EBITDA)</td>
+<td class="twist-cell">月增率+EBITDA雙重過濾</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">em2_003_bk120_10</td>
+<td class="num">1.591</td>
+<td class="num">35.3%</td>
+<td class="num neg">-25.4%</td>
+<td class="num">-0.299</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">em2_003_bk120_10</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.591</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">35.3%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-25.4%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">1.388</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">-0.299</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">3.056</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">1.261</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">em2_005_bk180_10</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">-0.190</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.340</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-25.0%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-7">
+  <div class="card-header">
+    <div class="card-rank">#8</div>
+    <div class="card-title">
+      <span class="card-emoji">🔄</span>
+      <span class="card-name">第十二輪探索</span>
+      <span class="card-en">Round 12 Exploration</span>
+      <span class="card-count">12 支策略 · 3 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">第十二輪：「加速度排名」「動量分數」「波動率調整」等新的排序方式實驗。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>基底信號：營收突破</div>
+<div class="step"><span class="step-num">2</span>改變排序邏輯或加入波動率調整</div>
+<div class="step"><span class="step-num">3</span>排序取 Top-N 建倉</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">10 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">60 / 120 / 180 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top 0%</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"><span class="gate-tag">收盤價</span><span class="gate-tag">成交股數</span><span class="gate-tag">去年同月增減(%)</span></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">AC</span><span class="theme-cnt">×6</span></td>
+<td class="gate-cell">營收加速度</td>
+<td class="twist-cell">用營收加速度排名，不只看絕對值</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">ac_004_bk120_15</td>
+<td class="num">1.950</td>
+<td class="num">50.4%</td>
+<td class="num neg">-19.0%</td>
+<td class="num">0.215</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">SM</span><span class="theme-cnt">×2</span></td>
+<td class="gate-cell">綜合評分</td>
+<td class="twist-cell">多因子綜合評分</td>
+<td class="mono">月 / 10支 / BK60</td>
+<td class="mono">sm_001_bk60_15</td>
+<td class="num">1.765</td>
+<td class="num">30.3%</td>
+<td class="num neg">-20.4%</td>
+<td class="num">1.260</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">MV</span><span class="theme-cnt">×4</span></td>
+<td class="gate-cell">波動率調整</td>
+<td class="twist-cell">考慮波動率的動量排序</td>
+<td class="mono">月 / 10支 / BK180</td>
+<td class="mono">mv_006_bk180_30</td>
+<td class="num">1.683</td>
+<td class="num">42.8%</td>
+<td class="num neg">-21.3%</td>
+<td class="num">0.510</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">ac_004_bk120_15</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.950</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">50.4%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-19.0%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">2.651</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.215</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">2.685</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">1.721</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">sm_002_bk60_20</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">1.309</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.638</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-19.5%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-8">
+  <div class="card-header">
+    <div class="card-rank">#9</div>
+    <div class="card-title">
+      <span class="card-emoji">🎯</span>
+      <span class="card-name">六門狙擊手</span>
+      <span class="card-en">6-Gate Sniper (F064)</span>
+      <span class="card-count">2 支策略 · 1 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">同時通過 6 道關卡才能入選：營收突破 + 價格突破 + 多重財報品質篩選，最嚴格的策略。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>營收年增率突破 + 股價技術突破（雙重確認）</div>
+<div class="step"><span class="step-num">2</span>通過 6 道品質閘門（具體條件為手工設計）</div>
+<div class="step"><span class="step-num">3</span>極少數股票能同時滿足，自然集中持股</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">— 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">— 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top %</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">Revenue+Breakout</span><span class="theme-cnt">×2</span></td>
+<td class="gate-cell">—</td>
+<td class="twist-cell">—</td>
+<td class="mono">月 / —支 / BK—</td>
+<td class="mono">F064</td>
+<td class="num">2.002</td>
+<td class="num">45.5%</td>
+<td class="num neg">-13.7%</td>
+<td class="num">0.000</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F064</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">2.002</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">45.5%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-13.7%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">3.324</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">0.000</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F064</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.000</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">2.002</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-13.7%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-9">
+  <div class="card-header">
+    <div class="card-rank">#10</div>
+    <div class="card-title">
+      <span class="card-emoji">🎯</span>
+      <span class="card-name">五門狙擊手</span>
+      <span class="card-en">5-Gate Sniper (F063)</span>
+      <span class="card-count">2 支策略 · 1 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">F064 的前身，通過 5 道關卡。少一道閘門，候選池稍大。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>營收突破 + 價格突破</div>
+<div class="step"><span class="step-num">2</span>通過 5 道品質閘門</div>
+<div class="step"><span class="step-num">3</span>取 Top-N 建倉</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">— 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">— 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top %</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">Revenue+Breakout</span><span class="theme-cnt">×2</span></td>
+<td class="gate-cell">—</td>
+<td class="twist-cell">—</td>
+<td class="mono">月 / —支 / BK—</td>
+<td class="mono">F063</td>
+<td class="num">1.883</td>
+<td class="num">49.3%</td>
+<td class="num neg">-17.1%</td>
+<td class="num">0.000</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F063</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.883</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">49.3%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-17.1%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">2.876</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">0.000</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F063</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.000</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.883</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-17.1%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-10">
+  <div class="card-header">
+    <div class="card-rank">#11</div>
+    <div class="card-title">
+      <span class="card-emoji">🌳</span>
+      <span class="card-name">決策樹模型</span>
+      <span class="card-en">Tree Model (F028v2)</span>
+      <span class="card-count">2 支策略 · 1 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">用決策樹/機器學習模型判斷「這支股票未來會漲嗎？」，防禦型價值策略。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>用歷史數據訓練決策樹模型</div>
+<div class="step"><span class="step-num">2</span>模型根據多維財報+技術特徵打分</div>
+<div class="step"><span class="step-num">3</span>選出模型認為最有上漲機率的股票建倉</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">— 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">— 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top %</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">Defensive/Value</span><span class="theme-cnt">×2</span></td>
+<td class="gate-cell">—</td>
+<td class="twist-cell">—</td>
+<td class="mono">月 / —支 / BK—</td>
+<td class="mono">F028v2</td>
+<td class="num">1.788</td>
+<td class="num">27.0%</td>
+<td class="num neg">-13.7%</td>
+<td class="num">0.000</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F028v2</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.788</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">27.0%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-13.7%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">1.970</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">0.000</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F028v2</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.000</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.788</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-13.7%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-11">
+  <div class="card-header">
+    <div class="card-rank">#12</div>
+    <div class="card-title">
+      <span class="card-emoji">⚡</span>
+      <span class="card-name">雙渦輪</span>
+      <span class="card-en">Dual Turbo (F014cc)</span>
+      <span class="card-count">2 支策略 · 1 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">營收突破 + 股價突破「同時發生」才進場，雙重動能確認。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>營收年增率創新高（基本面動能）</div>
+<div class="step"><span class="step-num">2</span>股價同時突破技術關卡（技術面動能）</div>
+<div class="step"><span class="step-num">3</span>兩個引擎同時點火才買</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">— 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">— 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top %</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">Revenue+Price</span><span class="theme-cnt">×2</span></td>
+<td class="gate-cell">—</td>
+<td class="twist-cell">—</td>
+<td class="mono">月 / —支 / BK—</td>
+<td class="mono">F014cc</td>
+<td class="num">1.512</td>
+<td class="num">43.1%</td>
+<td class="num neg">-32.0%</td>
+<td class="num">0.000</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F014cc</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.512</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">43.1%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-32.0%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">1.349</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">0.000</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F014cc</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.000</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.512</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-32.0%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-12">
+  <div class="card-header">
+    <div class="card-rank">#13</div>
+    <div class="card-title">
+      <span class="card-emoji">📢</span>
+      <span class="card-name">事件驅動</span>
+      <span class="card-en">Event Trigger (F001)</span>
+      <span class="card-count">1 支策略 · 1 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">等待特定事件（如法說會、營收爆發、籌碼異動）觸發後才進場。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>監控特定事件信號</div>
+<div class="step"><span class="step-num">2</span>事件觸發後立即進場</div>
+<div class="step"><span class="step-num">3</span>設定出場條件（時間或價格）</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">event</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">— 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">— 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top %</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">Event-Driven</span><span class="theme-cnt">×1</span></td>
+<td class="gate-cell">—</td>
+<td class="twist-cell">—</td>
+<td class="mono">月 / —支 / BK—</td>
+<td class="mono">F001</td>
+<td class="num">1.498</td>
+<td class="num">45.6%</td>
+<td class="num neg">-36.7%</td>
+<td class="num">0.000</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F001</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.498</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">45.6%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-36.7%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">1.243</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">0.000</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F001</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.000</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.498</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-36.7%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-13">
+  <div class="card-header">
+    <div class="card-rank">#14</div>
+    <div class="card-title">
+      <span class="card-emoji">📊</span>
+      <span class="card-name">季報因子</span>
+      <span class="card-en">Quarterly Factor (F024)</span>
+      <span class="card-count">1 支策略 · 1 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">用季報財報因子（如研發費用/營收比）找被低估的研發型價值股。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>季報公布後計算因子分數</div>
+<div class="step"><span class="step-num">2</span>篩選因子排名前段的股票</div>
+<div class="step"><span class="step-num">3</span>按因子強度排序建倉</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">quarterly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">— 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">— 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top %</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">R&D Value</span><span class="theme-cnt">×1</span></td>
+<td class="gate-cell">—</td>
+<td class="twist-cell">—</td>
+<td class="mono">月 / —支 / BK—</td>
+<td class="mono">F024</td>
+<td class="num">1.438</td>
+<td class="num">37.9%</td>
+<td class="num neg">-26.9%</td>
+<td class="num">0.000</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F024</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.438</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">37.9%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-26.9%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">1.411</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">0.000</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F024</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.000</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.438</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-26.9%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-14">
+  <div class="card-header">
+    <div class="card-rank">#15</div>
+    <div class="card-title">
+      <span class="card-emoji">🏰</span>
+      <span class="card-name">九門堡壘</span>
+      <span class="card-en">9-Gate Fortress (F007)</span>
+      <span class="card-count">1 支策略 · 1 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">通過 9 道關卡的極致版本，幾乎不可能有假信號，但候選池極小。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>營收 + 價格 + 多維品質，共 9 道閘門</div>
+<div class="step"><span class="step-num">2</span>能通過的股票極少</div>
+<div class="step"><span class="step-num">3</span>高確信度集中持股</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">weekly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">— 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">— 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top %</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">Multi-Breakout</span><span class="theme-cnt">×1</span></td>
+<td class="gate-cell">—</td>
+<td class="twist-cell">—</td>
+<td class="mono">月 / —支 / BK—</td>
+<td class="mono">F007</td>
+<td class="num">1.425</td>
+<td class="num">45.9%</td>
+<td class="num neg">-36.8%</td>
+<td class="num">0.000</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F007</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.425</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">45.9%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-36.8%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">1.239</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">0.000</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F007</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.000</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.425</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-36.8%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-15">
+  <div class="card-header">
+    <div class="card-rank">#16</div>
+    <div class="card-title">
+      <span class="card-emoji">🚪</span>
+      <span class="card-name">雙門衛</span>
+      <span class="card-en">Dual Gate (F003)</span>
+      <span class="card-count">1 支策略 · 1 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">營收突破 + 價格突破的基礎雙門版本（平台策略）。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>營收年增率突破</div>
+<div class="step"><span class="step-num">2</span>股價突破技術關卡</div>
+<div class="step"><span class="step-num">3</span>雙重確認後建倉</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">— 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">— 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top %</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">Revenue+Breakout</span><span class="theme-cnt">×1</span></td>
+<td class="gate-cell">—</td>
+<td class="twist-cell">—</td>
+<td class="mono">月 / —支 / BK—</td>
+<td class="mono">F003</td>
+<td class="num">1.392</td>
+<td class="num">35.6%</td>
+<td class="num neg">-27.9%</td>
+<td class="num">0.000</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F003</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.392</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">35.6%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-27.9%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">1.274</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">0.000</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F003</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.000</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.392</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-27.9%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-16">
+  <div class="card-header">
+    <div class="card-rank">#17</div>
+    <div class="card-title">
+      <span class="card-emoji">📐</span>
+      <span class="card-name">效率指標</span>
+      <span class="card-en">Efficiency Metric</span>
+      <span class="card-count">3 支策略 · 2 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">用經營效率類指標（速動比率、現金流品質）當閘門的衍生版本。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>基底信號：營收年增率突破</div>
+<div class="step"><span class="step-num">2</span>品質閘門：效率類財報指標</div>
+<div class="step"><span class="step-num">3</span>排序取 Top-N 建倉</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">10 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">120 / 180 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top 0%</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"><span class="gate-tag">收盤價</span><span class="gate-tag">成交股數</span><span class="gate-tag">去年同月增減(%)</span><span class="gate-tag">稅前淨利成長率</span></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">LQ</span><span class="theme-cnt">×2</span></td>
+<td class="gate-cell">稅前淨利成長率</td>
+<td class="twist-cell">獲利成長</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">lq_005_bk120_qr150</td>
+<td class="num">1.717</td>
+<td class="num">38.6%</td>
+<td class="num neg">-26.5%</td>
+<td class="num">-0.300</td>
+<td><span class="cap-bad">受限</span></td>
+</tr>
+<tr>
+<td><span class="theme-badge">FC</span><span class="theme-cnt">×1</span></td>
+<td class="gate-cell">應收帳款週轉率</td>
+<td class="twist-cell">收款快的公司</td>
+<td class="mono">月 / 10支 / BK120</td>
+<td class="mono">fc_006_bk120_fcf20</td>
+<td class="num">1.344</td>
+<td class="num">20.8%</td>
+<td class="num neg">-17.0%</td>
+<td class="num">0.000</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">lq_005_bk120_qr150</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.717</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">38.6%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-26.5%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">1.460</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">-0.300</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">2.611</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">1.416</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">lq_001_bk180_qr150</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.526</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.476</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-21.8%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-17">
+  <div class="card-header">
+    <div class="card-rank">#18</div>
+    <div class="card-title">
+      <span class="card-emoji">👑</span>
+      <span class="card-name">VIP 信號</span>
+      <span class="card-en">VIP Signal</span>
+      <span class="card-count">2 支策略 · 1 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">加入「盤後零股交易量」和「非製造業NMI」等稀有數據源，捕捉散戶/法人看好信號。</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"><div class="step"><span class="step-num">1</span>基底信號：營收突破</div>
+<div class="step"><span class="step-num">2</span>額外加入盤後零股成交量（散戶關注度）</div>
+<div class="step"><span class="step-num">3</span>加入台灣非製造業NMI（總經指標）</div>
+<div class="step"><span class="step-num">4</span>三重過濾後建倉</div>
+</div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">monthly</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">10 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">120 / 180 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top 0%</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"><span class="gate-tag">收盤價</span><span class="gate-tag">成交股數</span><span class="gate-tag">去年同月增減(%)</span><span class="gate-tag">成交股數</span><span class="gate-tag">臺灣非製造業NMI</span></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">OL2</span><span class="theme-cnt">×2</span></td>
+<td class="gate-cell">盤後零股成交量 + 非製造業NMI</td>
+<td class="twist-cell">稀有數據源組合</td>
+<td class="mono">月 / 10支 / BK180</td>
+<td class="mono">ol2_003_bk180</td>
+<td class="num">1.698</td>
+<td class="num">44.5%</td>
+<td class="num neg">-23.1%</td>
+<td class="num">0.000</td>
+<td><span class="cap-mid">普通</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">ol2_003_bk180</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">1.698</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">44.5%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-23.1%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">1.925</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">2.247</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">1.554</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">ol2_003_bk180</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.000</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">1.698</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">-23.1%</div></div>
+</div>
+</div>
+</div>
+
+<div class="family-card" id="fam-18">
+  <div class="card-header">
+    <div class="card-rank">#99</div>
+    <div class="card-title">
+      <span class="card-emoji">❓</span>
+      <span class="card-name">dual_factor</span>
+      <span class="card-en">dual_factor</span>
+      <span class="card-count">1 支策略 · 1 子主題</span>
+    </div>
+  </div>
+  <div class="card-plain">未分類策略</div>
+  <div class="section-label">🔧 核心流程</div>
+  <div class="steps-box"></div>
+  <div class="section-label">📋 實際策略條件</div>
+  <div class="conditions-grid">
+<div class="cond-item">
+  <div class="cond-icon">📅</div>
+  <div class="cond-label">換股週期</div>
+  <div class="cond-val">conditional</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">📦</div>
+  <div class="cond-label">最大持股</div>
+  <div class="cond-val">— 支</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔭</div>
+  <div class="cond-label">回看窗口(BK)</div>
+  <div class="cond-val">— 天</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🚦</div>
+  <div class="cond-label">品質分位(QP)</div>
+  <div class="cond-val">Top %</div>
+</div>
+<div class="cond-item">
+  <div class="cond-icon">🔗</div>
+  <div class="cond-label">閘門指標</div>
+  <div class="cond-val gates-val"></div>
+</div>
+</div>
+  <div class="section-label">📊 子主題與品質閘門差異</div><div class="table-wrap">
+<table class="sub-table">
+<thead><tr>
+<th>子主題</th><th>品質閘門</th><th>差異點</th><th>週期/持股/BK</th>
+<th>最佳代表</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>胃納</th>
+</tr></thead>
+<tbody><tr>
+<td><span class="theme-badge">Growth+Value</span><span class="theme-cnt">×1</span></td>
+<td class="gate-cell">—</td>
+<td class="twist-cell">—</td>
+<td class="mono">月 / —支 / BK—</td>
+<td class="mono">F031</td>
+<td class="num">0.000</td>
+<td class="num">0.0%</td>
+<td class="num neg">0.0%</td>
+<td class="num">0.000</td>
+<td><span class="cap-good">充裕</span></td>
+</tr>
+</tbody>
+</table></div>
+  <div class="best-strip">
+<div class="best-label">👑 整體最佳代表</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F031</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val accent">0.000</div></div>
+  <div class="best-item"><div class="best-key">CAGR</div><div class="best-val">0.0%</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">0.0%</div></div>
+  <div class="best-item"><div class="best-key">Calmar</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">近2年超額</div><div class="best-val">0.000</div></div>
+</div>
+</div>
+<div class="best-strip stress-strip">
+<div class="best-label">🛡️ 壓力之王</div>
+<div class="best-grid">
+  <div class="best-item"><div class="best-key">策略 ID</div><div class="best-val">F031</div></div>
+  <div class="best-item"><div class="best-key">Stress Sharpe</div><div class="best-val accent">0.000</div></div>
+  <div class="best-item"><div class="best-key">Sharpe</div><div class="best-val">0.000</div></div>
+  <div class="best-item"><div class="best-key">MDD</div><div class="best-val neg">0.0%</div></div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="footer">
+  Generated from strategy_pivot_data.json + strategy_params_db.json · 198 strategies · 19 backbone families
+</div>
+
+</body>
+</html>

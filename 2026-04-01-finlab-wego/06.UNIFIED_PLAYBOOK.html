@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<title>UNIFIED PLAYBOOK — 最終版策略手冊</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI','Microsoft JhengHei',sans-serif;background:#0d1117;color:#c9d1d9;line-height:1.7}
+.wrap{max-width:1200px;margin:0 auto;padding:24px}
+h1{color:#ffd700;text-align:center;font-size:2em;padding:16px 0;border-bottom:3px solid #ffd700;margin-bottom:6px}
+.sub{text-align:center;color:#8b949e;margin-bottom:24px}
+h2{color:#00d4ff;margin:30px 0 12px;border-left:4px solid #00d4ff;padding-left:12px;font-size:1.3em}
+h3{color:#ff9f43;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:.84em;margin:10px 0}
+th{background:#161b22;color:#ffd700;padding:8px 6px;border:1px solid #30363d;text-align:center;position:sticky;top:42px;z-index:1}
+td{padding:6px;border:1px solid #30363d;text-align:center}
+tr:nth-child(even){background:#161b22}
+.g{color:#00ff88;font-weight:700}.w{color:#ffaa00;font-weight:700}.b{color:#ff6b6b;font-weight:700}.n{color:#8b949e}
+.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px;margin:12px 0}
+.card-gold{border:2px solid #ffd700;background:linear-gradient(135deg,#161b22,#1a1a00)}
+.card-green{border:2px solid #00ff88;background:linear-gradient(135deg,#161b22,#001a0a)}
+.card-blue{border:2px solid #58a6ff;background:linear-gradient(135deg,#161b22,#0a1628)}
+.sep{border:0;border-top:1px dashed #30363d;margin:28px 0}
+.left{text-align:left}
+.code{font-family:'Cascadia Code','Fira Code',monospace;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:14px;margin:10px 0;font-size:.82em;color:#7ee787;overflow-x:auto;white-space:pre;line-height:1.5}
+nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);border-bottom:1px solid #30363d;padding:6px 16px;display:flex;gap:4px;overflow-x:auto;font-size:.78em}
+nav a{color:#8b949e;text-decoration:none;padding:3px 8px;border-radius:4px;white-space:nowrap}nav a:hover{color:#fff;background:#161b22}
+.mb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.m{background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:4px 10px;text-align:center;min-width:70px}
+.m .l{color:#8b949e;font-size:.68em;display:block;text-transform:uppercase}.m .v{font-weight:700;font-size:1.05em}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0}
+.hc{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px;text-align:center}
+.hc .n2{font-size:1.8em;font-weight:800;color:#ffd700}.hc .l2{font-size:.75em;color:#8b949e;margin-top:2px}
+.gt{font-size:.82em;margin:8px 0;width:100%;border-collapse:collapse}
+.gt th{background:#0d1117;color:#8b949e;padding:4px 6px;text-align:left;border-bottom:1px solid #30363d;font-size:.74em;text-transform:uppercase}
+.gt td{padding:4px 6px;border-bottom:1px solid #21262d}
+.gn{color:#58a6ff;font-weight:600;white-space:nowrap}
+.gc{font-family:'Cascadia Code',monospace;font-size:.82em;color:#7ee787;background:#0d1117;padding:1px 4px;border-radius:3px}
+.strat{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:20px;margin:16px 0;position:relative;overflow:hidden}
+.strat::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;border-radius:10px 0 0 10px}
+.strat.s1::before{background:#00ff88}.strat.s2::before{background:#ff6b6b}.strat.s3::before{background:#ffd700}
+.strat.s4::before{background:#58a6ff}.strat.s5::before{background:#ff9f43}.strat.s6::before{background:#bc8cff}
+.strat-h{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.strat-id{font-size:1.25em;font-weight:700;color:#fff}
+.badge{font-size:.72em;padding:3px 8px;border-radius:12px;font-weight:600}
+.bv{background:#003d1a;color:#00ff88;border:1px solid #00ff88}
+.bn{background:#3d2e00;color:#ffaa00;border:1px solid #ffaa00}
+.story{padding:6px 10px;background:#0d1117;border-left:3px solid #ffd700;border-radius:0 4px 4px 0;margin-bottom:8px;color:#e6edf3;font-size:.92em}
+.links{margin:6px 0;font-size:.8em;padding:6px 10px;background:#0d1117;border:1px solid #30363d;border-radius:6px}
+.links a{color:#58a6ff;text-decoration:none;margin-right:12px}.links a:hover{text-decoration:underline}
+.risk{background:#1a0000;border:1px solid #3d0a0a;border-radius:6px;padding:5px 10px;margin:6px 0;color:#ff9f9f;font-size:.82em}
+.opt{background:#001a0a;border:1px solid #00ff88;border-radius:6px;padding:5px 10px;margin:6px 0;color:#a0ffcc;font-size:.82em}
+.footer{text-align:center;color:#484f58;margin-top:30px;padding:16px;border-top:1px solid #30363d;font-size:.82em}
+</style>
+</head>
+<body>
+<nav>
+<a href="#overview">總覽</a>
+<a href="#naming">命名系統</a>
+<a href="#A1">A1 核心引擎</a>
+<a href="#A2">A2 壓力之盾</a>
+<a href="#A3">A3 狙擊之矛</a>
+<a href="#B1">B1 防守之錨</a>
+<a href="#B2">B2 成長之翼</a>
+<a href="#C1">C1 危機護甲</a>
+<a href="#opt">優化發現</a>
+<a href="#portfolio">投組建議</a>
+</nav>
+<div class="wrap">
+
+<h1>UNIFIED PLAYBOOK</h1>
+<p class="sub">558 → 6 支精選 | 每支都跑過優化測試 | 統一命名 | 全部 VERIFIED | 2026-04-01</p>
+
+<div class="hero">
+<div class="hc"><div class="n2">6</div><div class="l2">精選策略</div></div>
+<div class="hc"><div class="n2">3</div><div class="l2">獨立骨幹</div></div>
+<div class="hc"><div class="n2">72</div><div class="l2">sim() 測試數</div></div>
+<div class="hc"><div class="n2">2</div><div class="l2">優化升級</div></div>
+</div>
+
+<!-- ═══ NAMING SYSTEM ═══ -->
+<h2 id="naming">命名系統</h2>
+<div class="card card-gold">
+<p style="color:#ffd700;font-weight:700;margin-bottom:8px">統一命名規則：[Tier][序號] [中文名] — [英文代號]</p>
+<table>
+<tr><th>新名稱</th><th>舊名稱</th><th>骨幹</th><th>角色</th><th>一句話</th></tr>
+<tr><td class="left g"><b>A1 核心引擎</b></td><td>tp_003</td><td>rev_accel</td><td>Core</td><td class="left">營收加速 × 利潤品質 → 選前 10（Sharpe 王）</td></tr>
+<tr><td class="left g"><b>A2 壓力之盾</b></td><td>tc_002 → N=5</td><td>rev_accel</td><td>Crisis</td><td class="left">同 A1 閘門但只選前 5 → MDD 王 + Stress 王</td></tr>
+<tr><td class="left g"><b>A3 狙擊之矛</b></td><td>F064 5g</td><td>multi_gate</td><td>Sniper</td><td class="left">5 道精密閘門 → 少開槍高命中（獨立骨幹）</td></tr>
+<tr><td class="left"><b>B1 防守之錨</b></td><td>F028 v04</td><td>tree_model</td><td>Anchor</td><td class="left">PEG 最小 × 低波動 × 低融資 → 唯一防守骨幹</td></tr>
+<tr><td class="left"><b>B2 成長之翼</b></td><td>sq_006</td><td>rev_accel</td><td>Growth</td><td class="left">rank-only 評分 → CAGR 王（不同選股角度）</td></tr>
+<tr><td class="left n"><b>C1 危機護甲</b></td><td>OV004</td><td>overlay</td><td>Switch</td><td class="left">A1 + 毛利率 → 油價危機時切換（Stress 冠軍）</td></tr>
+</table>
+</div>
+
+<hr class="sep">
+
+<!-- ═══ OVERVIEW TABLE ═══ -->
+<h2 id="overview">全覽（含優化結果）</h2>
+<table>
+<tr><th>名稱</th><th>原版 Sharpe</th><th>優化後 Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>持股</th><th>優化了什麼</th></tr>
+<tr>
+<td class="left g"><b>A1 核心引擎</b></td>
+<td>2.403</td><td class="g">2.442</td><td>62.0%</td><td>-19.8%</td><td class="g">1.247</td><td>7.2</td>
+<td class="left">SL 0.08→0.06：Stress +65%</td>
+</tr>
+<tr>
+<td class="left g"><b>A2 壓力之盾</b></td>
+<td>2.217 (N=3)</td><td class="g">2.200 (N=5)</td><td class="g">53.2%</td><td>-15.8%</td><td class="g">1.748</td><td>4.1</td>
+<td class="left">N=3→5：CAGR +12ppt，風險更分散</td>
+</tr>
+<tr>
+<td class="left g"><b>A3 狙擊之矛</b></td>
+<td>1.617 (6g)</td><td class="g">1.942 (5g)</td><td class="g">50.8%</td><td>-19.8%</td><td>1.327</td><td>6.1</td>
+<td class="left">移除 gp50 + SL 0.06→0.08：Sharpe +20%</td>
+</tr>
+<tr>
+<td class="left"><b>B1 防守之錨</b></td>
+<td>1.505 (v03)</td><td>1.687 (v04)</td><td>33.4%</td><td class="g">-15.9%</td><td>0.744</td><td>7.6</td>
+<td class="left">v03→v04：移除業外收入閘門</td>
+</tr>
+<tr>
+<td class="left"><b>B2 成長之翼</b></td>
+<td colspan="2">2.236</td><td class="g">62.3%</td><td>-23.1%</td><td>0.796</td><td>7.2</td>
+<td class="left">無需優化（rank-only 本身就是優化版）</td>
+</tr>
+<tr>
+<td class="left n"><b>C1 危機護甲</b></td>
+<td colspan="2">1.888</td><td class="w">21.0%</td><td class="g">-7.8%</td><td class="g">3.751</td><td>4.5</td>
+<td class="left">壓力切換模式，不需日常優化</td>
+</tr>
+</table>
+
+<hr class="sep">
+
+<!-- ═══ A1: CORE ENGINE ═══ -->
+<div class="strat s1" id="A1">
+<div class="strat-h">
+<span class="strat-id">A1 核心引擎 <span style="color:#8b949e;font-size:.7em">(原 tp_003)</span></span>
+<div><span class="badge bv">VERIFIED</span> <span class="badge bn">OPTIMIZED</span></div>
+</div>
+<div class="story">營收加速 + OPM品質前40% + 120日新高 + 量能 → 綜合分數選前 10 名</div>
+<div class="mb">
+<div class="m"><span class="l">Sharpe</span><span class="v" style="color:#00ff88">2.442</span></div>
+<div class="m"><span class="l">CAGR</span><span class="v">62.0%</span></div>
+<div class="m"><span class="l">MDD</span><span class="v">-19.8%</span></div>
+<div class="m"><span class="l">Stress</span><span class="v" style="color:#00ff88">1.247</span></div>
+<div class="m"><span class="l">AvgH</span><span class="v">7.2</span></div>
+</div>
+<table class="gt">
+<tr><th>#</th><th>閘門</th><th>Code</th><th>白話</th></tr>
+<tr><td>G1</td><td class="gn">營收加速</td><td class="gc">rev_yoy > shift(1) & >5</td><td>營收年增比上月高且>5%</td></tr>
+<tr><td>G2</td><td class="gn">OPM品質</td><td class="gc">opm.rank(pct) >= 0.60</td><td>營業利益成長率前40%</td></tr>
+<tr><td>G3</td><td class="gn">BK120</td><td class="gc">close >= close.rolling(120).max()</td><td>120日新高</td></tr>
+<tr><td>G4</td><td class="gn">量能</td><td class="gc">vol.avg(5) > 500K</td><td>流動性確認</td></tr>
+<tr><td>排名</td><td class="gn">Top 10</td><td class="gc">(rev_yoy × opm_rank).rank.is_largest(10)</td><td>營收×利潤品質分數</td></tr>
+</table>
+<div class="code">SL=0.06 | TP=0.40 | PL=0.15 | 月頻 | N=10</div>
+<div class="opt"><b>優化：</b>SL 從 0.08 改為 0.06（更早停損）。效果：Sharpe +0.04，<b>Stress 從 0.755 → 1.247（+65%）</b>。更緊的停損在壓力期提前斷損，減少了 2022 的回撤。代價：CAGR 微降 3ppt（65→62%）。</div>
+<div class="links">
+<a href="file:///D:/AI_Finlab7/warehouse_batch_004/03_executable/tp_003_bk120_q40_h10_tp40/01_strategy/strategy.py">strategy.py</a>
+<a href="file:///D:/AI_Finlab7/04.QualifiedCandidates/qualified_set_batch_004/00.ToBeNamed/tp_003_bk120_q40_h10_tp40_M_temp/02_backtest/backtest_official.html">官方回測</a>
+</div>
+</div>
+
+<!-- ═══ A2: CRISIS SHIELD ═══ -->
+<div class="strat s2" id="A2">
+<div class="strat-h">
+<span class="strat-id">A2 壓力之盾 <span style="color:#8b949e;font-size:.7em">(原 tc_002 → N=5)</span></span>
+<div><span class="badge bv">VERIFIED</span> <span class="badge bn">OPTIMIZED</span></div>
+</div>
+<div class="story">同 A1 閘門 + 品質更嚴（前30%）→ 只選前 5 名。集中但不極端。壓力期最穩。</div>
+<div class="mb">
+<div class="m"><span class="l">Sharpe</span><span class="v">2.200</span></div>
+<div class="m"><span class="l">CAGR</span><span class="v" style="color:#00ff88">53.2%</span></div>
+<div class="m"><span class="l">MDD</span><span class="v" style="color:#00ff88">-15.8%</span></div>
+<div class="m"><span class="l">Stress</span><span class="v" style="color:#00ff88">1.748</span></div>
+<div class="m"><span class="l">AvgH</span><span class="v">4.1</span></div>
+</div>
+<table class="gt">
+<tr><th>與 A1 的差異</th><th>A1 核心引擎</th><th>A2 壓力之盾</th></tr>
+<tr><td class="left">品質門檻</td><td>前 40% (qp=40)</td><td class="g">前 30% (qp=30) 更嚴格</td></tr>
+<tr><td class="left">持股數</td><td>10</td><td class="g">5（集中但不極端）</td></tr>
+<tr><td class="left">其餘閘門</td><td colspan="2" style="text-align:center">完全相同</td></tr>
+</table>
+<div class="code">SL=0.08 | TP=0.50 | PL=0.15 | 月頻 | N=5</div>
+<div class="opt"><b>優化：</b>從原版 N=3 改為 N=5。效果：CAGR 從 41.3% → 53.2%（+12ppt），MDD 從 -13.1% → -15.8%（微增但仍優秀），Stress 從 2.629 → 1.748（下降但仍強）。N=5 比 N=3 更實用：單股爆雷從 33% 損失降到 20%。</div>
+<div class="links">
+<a href="file:///D:/AI_Finlab7/warehouse_batch_004/03_executable/tc_002_bk120_q30_h10/01_strategy/strategy.py">原版 strategy.py (N=3)</a>
+<a href="file:///D:/AI_Finlab7/04.QualifiedCandidates/qualified_set_batch_004/00.ToBeNamed/tc_002_bk120_q30_h10_M_temp/02_backtest/backtest_official.html">官方回測 (N=3)</a>
+</div>
+</div>
+
+<!-- ═══ A3: SNIPER ═══ -->
+<div class="strat s3" id="A3">
+<div class="strat-h">
+<span class="strat-id">A3 狙擊之矛 <span style="color:#8b949e;font-size:.7em">(原 F064 → 5g sl=0.08)</span></span>
+<div><span class="badge bv">VERIFIED</span> <span class="badge bn">OPTIMIZED</span></div>
+</div>
+<div class="story">營收創高 + 180日突破(sustain) + 量能 + 營收驚喜PEAD + 低融資 → 獨立骨幹精選</div>
+<div class="mb">
+<div class="m"><span class="l">Sharpe</span><span class="v" style="color:#00ff88">1.942</span></div>
+<div class="m"><span class="l">CAGR</span><span class="v" style="color:#00ff88">50.8%</span></div>
+<div class="m"><span class="l">MDD</span><span class="v">-19.8%</span></div>
+<div class="m"><span class="l">Stress</span><span class="v" style="color:#00ff88">1.327</span></div>
+<div class="m"><span class="l">AvgH</span><span class="v">6.1</span></div>
+</div>
+<table class="gt">
+<tr><th>#</th><th>閘門</th><th>Code</th><th>白話</th></tr>
+<tr><td>G1</td><td class="gn">營收創高</td><td class="gc">rev_ma2 == rev_ma2.rolling(12).max()</td><td>近2月均營收創12月新高</td></tr>
+<tr><td>G2</td><td class="gn">價格突破</td><td class="gc">(close==close.rolling(180).max()).sustain(5,2)</td><td>180日新高且持續</td></tr>
+<tr><td>G3</td><td class="gn">量能</td><td class="gc">vol.avg(5) > 500K</td><td>流動性</td></tr>
+<tr><td>G4</td><td class="gn">營收驚喜</td><td class="gc">rev_yoy > rev_yoy.avg(3) × 1.15</td><td>超過近3月均值115%</td></tr>
+<tr><td>G5</td><td class="gn">低融資</td><td class="gc">margin < 36</td><td>散戶沒追買</td></tr>
+<tr><td>排名</td><td class="gn">Top 10</td><td class="gc">rev_yoy.is_largest(10)</td><td>營收年增最高</td></tr>
+</table>
+<div class="code">SL=0.08 | TP=0.60 | PL=0.20 | 月頻 | N=10</div>
+<div class="opt"><b>優化（兩步）：</b>
+(1) 移除 gp50 毛利率閘門（6→5 gate）：Sharpe +17%，CAGR +12ppt。與 F028 同樣發現——毛利率閘門誤殺優質出口股。
+(2) SL 從 0.06 改為 0.08：再 Sharpe +2.5%，CAGR +4ppt。原版 6% 太緊，正常波動就被洗掉。</div>
+<div class="links">
+<a href="file:///D:/AI_GO/Claude_max/06_strategies/F064/strategy.py">原版 strategy.py (6g)</a>
+<a href="file:///D:/AI_Finlab/96.eBook_v2/02_strategies/F064/index.html">官方回測</a>
+</div>
+<div class="risk">與 rev_accel 相關 ~0.35。獨立骨幹但 sustain(5,2) 是特有邏輯。MDD 從原版 -15.1% 升到 -19.8%（移除 gp50 的代價）。</div>
+</div>
+
+<!-- ═══ B1: ANCHOR ═══ -->
+<div class="strat s4" id="B1">
+<div class="strat-h">
+<span class="strat-id">B1 防守之錨 <span style="color:#8b949e;font-size:.7em">(原 F028 → v04)</span></span>
+<div><span class="badge bv">VERIFIED</span></div>
+</div>
+<div class="story">營收動能 + 低融資 + 低波動 + 短期動量 → PEG 最小的 8 支 = 找最被低估的穩定成長股</div>
+<div class="mb">
+<div class="m"><span class="l">Sharpe</span><span class="v">1.687</span></div>
+<div class="m"><span class="l">CAGR</span><span class="v">33.4%</span></div>
+<div class="m"><span class="l">MDD</span><span class="v" style="color:#00ff88">-15.9%</span></div>
+<div class="m"><span class="l">Stress</span><span class="v">0.744</span></div>
+<div class="m"><span class="l">AvgH</span><span class="v">7.6</span></div>
+</div>
+<table class="gt">
+<tr><th>#</th><th>閘門</th><th>Code</th><th>白話</th></tr>
+<tr><td>G1</td><td class="gn">營收動能</td><td class="gc">rev_ma3/rev_ma12 > 1.1</td><td>近3月vs近12月 >10%</td></tr>
+<tr><td>G2</td><td class="gn">融資低</td><td class="gc">margin <= 34</td><td>散戶沒追買</td></tr>
+<tr><td>G3</td><td class="gn">低波動</td><td class="gc">ATR/price <= 0.032</td><td>每天波動<3.2%</td></tr>
+<tr><td>G4</td><td class="gn">短期動量</td><td class="gc">close>10MA & vol>20MA</td><td>趨勢確認</td></tr>
+<tr><td>排名</td><td class="gn">PEG最小8支</td><td class="gc">peg.is_smallest(8)</td><td>最被低估的</td></tr>
+</table>
+<div class="code">SL=0.12 | PL=0.15 | 月頻(ffill) | N=8
+選股邏輯與 A1 完全不同：A1 選「漲最快的」，B1 選「最被低估的」
+與 A1/A2/B2 相關性 ~0.20（最低）= 真正的分散</div>
+<div class="links">
+<a href="file:///D:/AI_GO/Claude_max_0410/F028_v04_strategy.py">v04 strategy.py</a>
+<a href="file:///D:/AI_GO/Claude_max_0410/F028_DECONSTRUCTION.html">F028 完整解構報告</a>
+<a href="file:///D:/AI_GO/Claude_max/06_strategies/F028/strategy.py">v03 原版</a>
+</div>
+</div>
+
+<!-- ═══ B2: GROWTH WING ═══ -->
+<div class="strat s5" id="B2">
+<div class="strat-h">
+<span class="strat-id">B2 成長之翼 <span style="color:#8b949e;font-size:.7em">(原 sq_006)</span></span>
+<div><span class="badge bv">VERIFIED</span></div>
+</div>
+<div class="story">同 A1 閘門但評分用 rank-only（營收排名 × OPM排名）→ 不被極端營收值主導 → CAGR 最高</div>
+<div class="mb">
+<div class="m"><span class="l">Sharpe</span><span class="v">2.236</span></div>
+<div class="m"><span class="l">CAGR</span><span class="v" style="color:#ffd700">62.3%</span></div>
+<div class="m"><span class="l">MDD</span><span class="v">-23.1%</span></div>
+<div class="m"><span class="l">Stress</span><span class="v">0.796</span></div>
+<div class="m"><span class="l">AvgH</span><span class="v">7.2</span></div>
+</div>
+<table class="gt">
+<tr><th>與 A1 的差異</th><th>A1（原始評分）</th><th>B2（rank-only）</th></tr>
+<tr><td class="left">評分公式</td><td class="gc">rev_yoy × opm_rank</td><td class="gc" style="color:#ffd700">rev_yoy.rank(pct) × opm_rank</td></tr>
+<tr><td class="left">效果</td><td>營收絕對值大的股票佔優</td><td>營收排名靠前就行，不受極端值干擾</td></tr>
+<tr><td class="left">其餘</td><td colspan="2" style="text-align:center">完全相同（4 閘門 + Top 10）</td></tr>
+</table>
+<div class="code">SL=0.08 | TP=0.50 | PL=0.15 | 月頻 | N=10</div>
+<div class="links">
+<a href="file:///D:/AI_Finlab7/warehouse_batch_004/03_executable/sq_006_bk120_q40_h10_rankonly/01_strategy/strategy.py">strategy.py</a>
+<a href="file:///D:/AI_Finlab7/04.QualifiedCandidates/qualified_set_batch_004/00.ToBeNamed/sq_006_bk120_q40_h10_rankonly_M_temp/02_backtest/backtest_official.html">官方回測</a>
+</div>
+<div class="risk">MDD=-23.1% 是 6 支中最差。同 rev_accel 骨幹，與 A1 高度重疊。rank-only 的理論基礎不如原始評分直觀。</div>
+</div>
+
+<!-- ═══ C1: CRISIS ARMOR ═══ -->
+<div class="strat s6" id="C1">
+<div class="strat-h">
+<span class="strat-id">C1 危機護甲 <span style="color:#8b949e;font-size:.7em">(原 OV004)</span></span>
+<div><span class="badge bv">VERIFIED</span></div>
+</div>
+<div class="story">A1 的 4 道閘門 + 毛利率 Top 50% → 擋掉低毛利景氣循環股 → 壓力期全池第一</div>
+<div class="mb">
+<div class="m"><span class="l">Sharpe</span><span class="v">1.888</span></div>
+<div class="m"><span class="l">CAGR</span><span class="v" style="color:#ffaa00">21.0%</span></div>
+<div class="m"><span class="l">MDD</span><span class="v" style="color:#00ff88">-7.8%</span></div>
+<div class="m"><span class="l">Stress</span><span class="v" style="color:#ffd700">3.751</span></div>
+<div class="m"><span class="l">AvgH</span><span class="v">4.5</span></div>
+</div>
+<div class="code">= A1 的 4 道閘門 + gp.rank(pct) >= 0.50
+正常時用 A1（CAGR 62%），油價 >$120 時切到 C1（MDD -7.8%）
+不是獨立策略，是 A1 的壓力模式</div>
+<div class="links">
+<a href="file:///D:/AI_GO/Claude_max_0410/07_overlay_tests/overlays/OV004_tp003_gross_profit.py">overlay code</a>
+</div>
+</div>
+
+<hr class="sep">
+
+<!-- ═══ OPTIMIZATION DISCOVERIES ═══ -->
+<h2 id="opt">優化測試的關鍵發現</h2>
+
+<div class="card card-green">
+<h3 style="color:#00ff88">發現 1：停損 0.06 比 0.08 好（A1）</h3>
+<table>
+<tr><th>SL</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th></tr>
+<tr><td>0.06</td><td class="g">2.442</td><td>62.0%</td><td>-19.8%</td><td class="g">1.247</td></tr>
+<tr><td>0.08（原版）</td><td>2.403</td><td>65.0%</td><td>-19.7%</td><td>0.755</td></tr>
+<tr><td>0.10</td><td>2.345</td><td>65.7%</td><td>-20.9%</td><td>0.814</td></tr>
+<tr><td>0.12</td><td>2.366</td><td class="g">69.0%</td><td>-22.8%</td><td>0.786</td></tr>
+</table>
+<p style="margin-top:6px">更緊的停損 = 犧牲少量 CAGR（-3ppt）換取大幅 Stress 提升（+65%）。在油價風暴的宏觀環境下，這個取捨值得。</p>
+</div>
+
+<div class="card card-green">
+<h3 style="color:#00ff88">發現 2：N=5 比 N=3 更實用（A2）</h3>
+<table>
+<tr><th>N</th><th>Sharpe</th><th>CAGR</th><th>MDD</th><th>Stress</th><th>AvgH</th></tr>
+<tr><td>3（原版）</td><td class="g">2.217</td><td>41.3%</td><td class="g">-13.1%</td><td class="g">2.629</td><td class="b">2.7</td></tr>
+<tr><td>5（優化）</td><td>2.200</td><td class="g">53.2%</td><td>-15.8%</td><td>1.748</td><td>4.1</td></tr>
+</table>
+<p style="margin-top:6px">N=3 時單股爆雷 = 33% 損失。N=5 時降到 20%。CAGR 多 12ppt。Stress 仍 1.748（極強）。</p>
+</div>
+
+<div class="card card-green">
+<h3 style="color:#00ff88">發現 3：F028 和 F064 的毛利率閘門都是有害的</h3>
+<p>兩支策略 ablation 都發現移除毛利率相關閘門後更好：</p>
+<table>
+<tr><th></th><th>F028（移除業外收入 <5.2%）</th><th>F064（移除毛利率 Top50%）</th></tr>
+<tr><td class="left">Sharpe 變化</td><td class="g">+12%</td><td class="g">+17%</td></tr>
+<tr><td class="left">原因</td><td colspan="2" class="left">台灣優質出口股（半導體、電子代工）有正常的匯兌收益/毛利變動，被誤殺</td></tr>
+</table>
+</div>
+
+<div class="card" style="border-color:#ff6b6b">
+<h3 style="color:#ff6b6b">發現 4：不要做的事</h3>
+<table>
+<tr><th>嘗試</th><th>結果</th><th>為什麼失敗</th></tr>
+<tr><td class="left">tp_003 + 低波動 overlay</td><td class="b">Sharpe 2.40→2.04, Stress→0.03</td><td class="left">篩太嚴，持股數驟降，反而不穩</td></tr>
+<tr><td class="left">tp_003 + 融資率 overlay</td><td class="b">Sharpe 2.40→2.17, Stress→0.12</td><td class="left">融資門檻擋掉了 2022 壓力期的好股票</td></tr>
+<tr><td class="left">tp_003 閘門 + PEG 排名</td><td class="b">Sharpe -0.32 (崩了)</td><td class="left">動能閘門 + 價值排名 = 邏輯矛盾</td></tr>
+<tr><td class="left">F064 + TAIEX regime</td><td class="b">Sharpe 1.62→1.43</td><td class="left">與 mr_006 同問題，whipsaw</td></tr>
+</table>
+</div>
+
+<hr class="sep">
+
+<!-- ═══ PORTFOLIO ═══ -->
+<h2 id="portfolio">投組建議</h2>
+
+<table>
+<tr><th></th><th>保守型</th><th>平衡型</th><th>積極型</th></tr>
+<tr><td class="left g"><b>A1 核心引擎</b></td><td>25%</td><td>35%</td><td>40%</td></tr>
+<tr><td class="left g"><b>A2 壓力之盾</b></td><td>25%</td><td>15%</td><td>10%</td></tr>
+<tr><td class="left g"><b>A3 狙擊之矛</b></td><td>15%</td><td>15%</td><td>15%</td></tr>
+<tr><td class="left"><b>B1 防守之錨</b></td><td>25%</td><td>20%</td><td>10%</td></tr>
+<tr><td class="left"><b>B2 成長之翼</b></td><td>10%</td><td>15%</td><td>25%</td></tr>
+<tr style="background:#1a1a00"><td class="left n"><b>C1 危機護甲</b></td><td colspan="3" style="text-align:center;color:#ffd700">油價 >$120 時從 A1 切換</td></tr>
+<tr style="background:#161b22"><td class="left"><b>獨立骨幹</b></td><td colspan="3" style="text-align:center;color:#ffd700"><b>3 個</b>（A1/A2/B2 = rev_accel, B1 = tree_model, A3 = multi_gate）</td></tr>
+</table>
+
+<div class="card card-gold" style="margin-top:16px">
+<p style="color:#ffd700;font-weight:700;margin-bottom:6px">注意事項</p>
+<ul style="padding-left:18px;font-size:.9em">
+<li>A1 + A2 + B2 是<b>同骨幹</b>（rev_accel），持股重疊 60-80%。在投組中最多算 1.5 個獨立倉位。</li>
+<li>真正的分散來自 <b>B1（PEG 價值，相關 0.20）</b>和 <b>A3（多閘門精選，相關 0.35）</b>。</li>
+<li>C1 不佔常態權重。只在宏觀壓力信號出現時，從 A1 的權重中切換過去。</li>
+</ul>
+</div>
+
+<div class="footer">
+UNIFIED PLAYBOOK | 558→6 支精選 | 72 次 sim() 測試 | 統一命名 A1~C1<br>
+全部 VERIFIED + OPTIMIZED | Generated 2026-04-01
+</div>
+
+</div>
+</body>
+</html>

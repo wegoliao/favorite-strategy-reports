@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F062 PEAD x115 MC 緊風控版 - eBook V2</title>
+<style>
+:root {
+  --bg: #0a0e1a; --panel: #111827; --panel2: #1a1f2e;
+  --text: #e2e8f0; --muted: #94a3b8; --dim: #6b7280;
+  --blue: #60a5fa; --green: #34d399; --yellow: #fbbf24;
+  --red: #f87171; --purple: #a78bfa; --orange: #fb923c;
+  --line: #1f2937; --gold: #fcd34d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, "Microsoft JhengHei", "PingFang TC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+.topbar { background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 24px; display: flex; gap: 16px; flex-wrap: wrap; }
+.topbar a { color: var(--blue); text-decoration: none; font-size: .88rem; }
+.topbar a:hover { text-decoration: underline; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+h1 { font-size: 2rem; color: var(--gold); margin-bottom: 8px; }
+h2 { font-size: 1.3rem; color: var(--gold); margin: 36px 0 14px; border-left: 4px solid var(--yellow); padding-left: 12px; }
+h3 { font-size: 1.05rem; color: #fde68a; margin: 20px 0 8px; }
+p { color: #cbd5e1; margin-bottom: 12px; font-size: .92rem; }
+.hero { padding: 40px 24px 28px; border-bottom: 1px solid var(--line); }
+.hero .tag { display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: .78rem; font-weight: 700; margin-bottom: 10px; }
+
+.metrics-row { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 16px; }
+.metric-big { text-align: center; min-width: 80px; }
+.metric-big .val { font-size: 1.6rem; font-weight: 900; }
+.metric-big .lbl { font-size: .72rem; color: var(--dim); }
+
+.card { background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin: 14px 0; }
+.card-header { font-size: 1rem; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+
+.badge { display: inline-block; padding: 3px 10px; border-radius: 8px; font-size: .78rem; font-weight: 700; }
+.badge-green { background: rgba(52,211,153,.15); color: var(--green); border: 1px solid rgba(52,211,153,.3); }
+.badge-yellow { background: rgba(251,191,36,.12); color: var(--yellow); border: 1px solid rgba(251,191,36,.3); }
+.badge-red { background: rgba(248,113,113,.12); color: var(--red); border: 1px solid rgba(248,113,113,.3); }
+.badge-gray { background: rgba(148,163,191,.1); color: var(--muted); border: 1px solid rgba(148,163,191,.2); }
+.badge-blue { background: rgba(96,165,250,.12); color: var(--blue); border: 1px solid rgba(96,165,250,.3); }
+.badge-purple { background: rgba(167,139,250,.12); color: var(--purple); border: 1px solid rgba(167,139,250,.3); }
+
+table { width: 100%; border-collapse: collapse; font-size: .88rem; margin: 10px 0; }
+th { background: #12203a; color: var(--blue); padding: 10px 12px; text-align: left; border-bottom: 2px solid rgba(96,165,250,.3); font-weight: 700; }
+td { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+tr:hover td { background: rgba(255,255,255,.02); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+.upgrade-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.upgrade-num { width: 26px; height: 26px; background: rgba(251,191,36,.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .82rem; color: var(--gold); flex-shrink: 0; }
+.upgrade-text { font-size: .88rem; color: #cbd5e1; }
+.upgrade-prereq { font-size: .78rem; color: var(--dim); margin-top: 2px; }
+
+.footer { text-align: center; padding: 28px 24px; color: var(--dim); font-size: .82rem; border-top: 1px solid var(--line); margin-top: 48px; }
+
+.green { color: var(--green); } .red { color: var(--red); } .yellow { color: var(--yellow); }
+.blue { color: var(--blue); } .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../../index.html">eBook V2 Home</a>
+  <a href="../../01_truth_dashboard/index.html">Truth Dashboard</a>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="tag" style="background:#2d1b4e;color:#60a5fa">狙擊型 / 參照</span>
+    <h1>F062 - PEAD x115 MC 緊風控版</h1>
+    <p class="muted">PEAD / PEAD x115 MC</p>
+    <div class="metrics-row">
+      <div class="metric-big"><div class="val green">42.26%</div><div class="lbl">CAGR (Full)</div></div>
+      <div class="metric-big"><div class="val green">-14.14%</div><div class="lbl">MDD</div></div>
+      <div class="metric-big"><div class="val green">1.90</div><div class="lbl">Sharpe</div></div>
+      <div class="metric-big"><div class="val blue">37.70%</div><div class="lbl">Alpha</div></div>
+      <div class="metric-big"><div class="val muted">0.28</div><div class="lbl">Beta</div></div>
+      <div class="metric-big"><div class="val muted">3.6</div><div class="lbl">Avg Holdings</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:24px;padding-bottom:48px;">
+
+  <!-- MODULE A: Truth Card -->
+  <h2>A. Truth Card</h2>
+  <div class="card">
+    <div class="grid-2">
+      <div>
+        <div class="card-header">Verification <span class="badge badge-green">VERIFIED</span></div>
+        <p><strong>Truth Source:</strong> <span class="muted">SP1.90_空倉__finlab_PEADx115MC_M36_TP60_SL6_GP50_top10.html</span></p>
+        <p><strong>Code Status:</strong> <span class="badge badge-gray">no_code</span></p>
+        <p><strong>Data Completeness:</strong> <span class="green">100%</span></p>
+      </div>
+      <div>
+        <div class="card-header">Deployment <span class="badge badge-gray">REFERENCE ONLY</span></div>
+        <p><strong>Portfolio Tier:</strong> Not Allocated</p>
+        <p><strong>Recommended %:</strong> 0%</p>
+        <p><strong>Pair Guard:</strong> N/A</p>
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- MODULE B: Metrics Matrix -->
+  <h2>B. Metrics Matrix</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Period</th><th>CAGR</th><th>MDD</th><th>Sharpe</th><th>Sortino</th><th>Date Range</th></tr></thead>
+      <tbody>
+        <tr>
+      <td>Full Period</td>
+      <td class="green">42.26%</td>
+      <td class="green">-14.14%</td>
+      <td class="green">2.01</td>
+      <td>3.24</td>
+      <td class="muted">2015-01-12 ~ 2026-03-19</td>
+    </tr>
+        <tr>
+      <td>Recent 2Y</td>
+      <td class="green">46.59%</td>
+      <td class="green">-10.57%</td>
+      <td class="green">2.09</td>
+      <td>3.49</td>
+      <td class="muted">2024-03-19 ~ 2026-03-19</td>
+    </tr>
+        <tr>
+      <td>Historical (ex-2Y)</td>
+      <td class="green">41.07%</td>
+      <td class="green">-14.14%</td>
+      <td class="green">1.98</td>
+      <td>3.17</td>
+      <td class="muted">2015-01-12 ~ 2024-03-18</td>
+    </tr>
+        <tr>
+      <td>Pre-COVID</td>
+      <td class="red">22.18%</td>
+      <td class="green">-14.14%</td>
+      <td class="red">1.39</td>
+      <td>2.17</td>
+      <td class="muted">2015-01-12 ~ 2020-02-27</td>
+    </tr>
+        <tr>
+      <td>COVID Recovery</td>
+      <td class="green">89.06%</td>
+      <td class="green">-9.69%</td>
+      <td class="green">2.87</td>
+      <td>4.68</td>
+      <td class="muted">2020-03-02 ~ 2021-12-30</td>
+    </tr>
+        <tr>
+      <td>Rate-Hike Era</td>
+      <td class="green">51.04%</td>
+      <td class="green">-12.65%</td>
+      <td class="green">2.21</td>
+      <td>3.61</td>
+      <td class="muted">2022-01-03 ~ 2026-03-19</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MODULE C: Code Lineage -->
+  <h2>C. Code Lineage</h2>
+  <div class="card">
+    <div class="card-header">Status <span class="badge badge-gray">no_code</span></div>
+    <p><strong>Repo Files (0):</strong> <span class="muted">none</span></p>
+    <p><strong>Backup Files (0):</strong> <span class="muted">none</span></p>
+    
+  </div>
+
+  <!-- MODULE D: Robustness Card -->
+  <h2>D. Robustness Card</h2>
+  <div class="card">
+    <div class="grid-3">
+      <div><strong>Overfit Tier:</strong> <span class="badge badge-yellow">B</span></div>
+      <div><strong>NRI Score:</strong> 100 (usable)</div>
+      <div><strong>Variants:</strong> 47</div>
+    </div>
+    <table style="margin-top:14px">
+      <thead><tr><th>Test</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Walk-forward / Rolling OOS</td><td><span class="muted">--</span></td></tr>
+        <tr><td>PBO (Prob. Backtest Overfitting)</td><td><span class="muted">--</span></td></tr>
+        <tr><td>DSR (Deflated Sharpe Ratio)</td><td><span class="muted">--</span></td></tr>
+        <tr><td>Sensitivity Heatmap</td><td><span class="muted">--</span></td></tr>
+        <tr><td>Cost / Slippage Stress</td><td><span class="muted">--</span></td></tr>
+        <tr><td>Capacity Test</td><td><span class="muted">--</span></td></tr>
+        <tr><td>Regime Split</td><td><span class="muted">--</span></td></tr>
+        <tr><td>Bootstrap</td><td><span class="muted">--</span></td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top:10px;font-size:.82rem">Blocker: D004: strategy logic frozen; need sim() access to compute robustness tests</p>
+  </div>
+
+  <!-- MODULE E: Structure Upgrade Map -->
+  <h2>E. Structure Upgrade Map</h2>
+  <div class="card">
+    <div class="upgrade-item">
+          <div class="upgrade-num">1</div>
+          <div><div class="upgrade-text">放寬篩選條件或增加備選因子，減少空倉期</div>
+          <div class="upgrade-prereq">需要多組篩選參數回測</div></div>
+        </div><div class="upgrade-item">
+          <div class="upgrade-num">2</div>
+          <div><div class="upgrade-text">加入 BM Guard 降低市場曝險</div>
+          <div class="upgrade-prereq">需 benchmark overlay 模組</div></div>
+        </div><div class="upgrade-item">
+          <div class="upgrade-num">3</div>
+          <div><div class="upgrade-text">加入 regime gate 在熊市自動減倉</div>
+          <div class="upgrade-prereq">需定義 regime 指標</div></div>
+        </div><div class="upgrade-item">
+          <div class="upgrade-num">4</div>
+          <div><div class="upgrade-text">與 HUNTER_PEAD, F064, F061 高度重疊，需 overlap control</div>
+          <div class="upgrade-prereq">需持股交叉比對</div></div>
+        </div>
+  </div>
+
+  <!-- MODULE F: Deployment Card -->
+  <h2>F. Deployment Card</h2>
+  <div class="card">
+    <div class="grid-2">
+      <div>
+        <p><strong>Can Deploy:</strong> <span class="badge badge-gray">REFERENCE ONLY</span></p>
+        <p><strong>Verdict:</strong> <span class="badge badge-gray">REFERENCE_ONLY</span></p>
+        <p><strong>Current Status:</strong> INACTIVE (0 holdings)</p>
+        <p><strong>Signal Date:</strong> N/A</p>
+      </div>
+      <div>
+        <strong>Stop Conditions:</strong>
+        <ul style="margin:6px 0 0 18px">
+          <li style="font-size:.85rem;color:#cbd5e1">MDD exceeds 21% -> halt</li><li style="font-size:.85rem;color:#cbd5e1">Underperform benchmark 3 consecutive months -> reduce weight</li><li style="font-size:.85rem;color:#cbd5e1">Zero holdings > 60 days -> review</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  AI Finlab eBook V2 | Strategy Truth Audit System | Generated 2026-03-24 10:13
+</div>
+</body>
+</html>
